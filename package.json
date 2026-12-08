@@ -1,0 +1,13 @@
+{
+  "name": "bharvadnidhi9.github.io",
+  "version": "2.0.0",
+  "description": "Nidhi Bharvad - Developer Portfolio built with TypeScript, Tailwind CSS, and vanilla JS. Hosted on GitHub Pages.",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
