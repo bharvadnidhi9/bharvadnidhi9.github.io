@@ -3,28 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nidhi Bharvad | React Developer Portfolio - Building high-performance digital experiences" />
-  <title>Nidhi Bharvad | Developer Portfolio</title>
+  <meta name="description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
+  <title>Nidhi Bharvad — AI Developer Portfolio</title>
 
-  <!-- Tailwind CSS (CDN) - Slate & Bronze theme -->
+  <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            slate: {
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-              50: '#f8fafc',
-              400: '#94a3b8',
+            'midnight-velvet': '#191A32',
+            'blue-velvet': '#292A50',
+            'soft-periwinkle': '#8886B5',
+            'rose-silk': '#D9A6B5',
+            'dusty-rose': '#B97891',
+            'silk-white': '#F4EDF1',
+            'muted-lavender': '#B8B4C9',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          animation: {
+            'sway': 'sway 3s ease-in-out infinite',
+            'sway-reverse': 'sway 3s ease-in-out infinite reverse',
+            'float': 'float 4s ease-in-out infinite',
+            'float-delayed': 'float 4s ease-in-out infinite 2s',
+            'glow': 'glow 2s ease-in-out infinite',
+            'flutter': 'flutter 2s ease-in-out infinite',
+            'buzz': 'buzz 3s ease-in-out infinite',
+            'crawl': 'crawl 4s ease-in-out infinite',
+          },
+          keyframes: {
+            sway: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
             },
-            amber: {
-              500: '#f59e0b',
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
             },
-            sky: {
-              400: '#38bdf8',
+            glow: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.2)' },
+            },
+            flutter: {
+              '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+              '25%': { transform: 'translateY(-8px) rotate(10deg)' },
+              '50%': { transform: 'translateY(0) rotate(-10deg)' },
+              '75%': { transform: 'translateY(-6px) rotate(10deg)' },
+            },
+            buzz: {
+              '0%, 100%': { transform: 'translate(0, 0)' },
+              '33%': { transform: 'translate(-6px, -4px)' },
+              '66%': { transform: 'translate(6px, 4px)' },
+            },
+            crawl: {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '50%': { transform: 'translateX(10px)' },
             },
           },
         },
@@ -34,68 +71,250 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .bg-slate-900-custom { background-color: #0f172a; }
-    .bg-slate-800-custom { background-color: #1e293b; }
-    .border-slate-700-custom { border-color: #334155; }
-    .text-amber-500-custom { color: #f59e0b; }
-    .bg-amber-500-custom { background-color: #f59e0b; }
-    .text-sky-400-custom { color: #38bdf8; }
-    .text-slate-50-custom { color: #f8fafc; }
-    .text-slate-400-custom { color: #94a3b8; }
-    .shadow-amber { box-shadow: 0 0 20px rgba(245, 158, 11, 0.35); }
-    .transition-all { transition: all 0.3s ease; }
-    section.page { display: none; }
-    section.page.active { display: block; }
-    .nav-link.active { color: #f59e0b; }
+    :root {
+      --mv: #191A32;
+      --bv: #292A50;
+      --sp: #8886B5;
+      --rs: #D9A6B5;
+      --dr: #B97891;
+      --sw: #F4EDF1;
+      --ml: #B8B4C9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--mv);
+      color: var(--sw);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .nav-link {
+      transition: color 0.25s ease;
+    }
+
+    .nav-link.active {
+      color: var(--rs);
+    }
+
+    .btn-primary {
+      background-color: var(--rs);
+      color: #191A32;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--dr);
+      color: #191A32;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--sw);
+      color: var(--sw);
+      background: transparent;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--sw);
+      color: #191A32;
+    }
+
+    .focus-visible-ring:focus-visible {
+      outline: 2px solid var(--rs);
+      outline-offset: 2px;
+    }
+
+    /* Pixel garden */
+    .pixel-garden {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 420px;
+      margin: 0 auto;
+    }
+
+    .garden-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .garden-item {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .garden-item:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 8px rgba(217, 166, 181, 0.4));
+    }
+
+    .garden-tooltip {
+      position: absolute;
+      background: var(--bv);
+      color: var(--sw);
+      border: 1px solid var(--rs);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .garden-tooltip.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Pixelated rendering for crisp look */
+    .pixel-art {
+      image-rendering: pixelated;
+    }
+
+    /* Skill tags */
+    .skill-tag {
+      background: var(--bv);
+      border: 1px solid var(--ml);
+      color: var(--sw);
+      transition: all 0.25s ease;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--rs);
+      color: var(--rs);
+    }
+
+    /* Category chips */
+    .chip {
+      background: rgba(41, 42, 80, 0.6);
+      border: 1px solid var(--ml);
+      color: var(--sw);
+      transition: all 0.25s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--rs);
+      color: var(--rs);
+    }
+
+    /* Project card */
+    .project-card {
+      background: var(--bv);
+      border: 1px solid var(--ml);
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--rs);
+      transform: translateY(-4px);
+    }
+
+    .project-card .status-tag {
+      background: rgba(217, 166, 181, 0.15);
+      color: var(--rs);
+      border: 1px solid rgba(217, 166, 181, 0.3);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .garden-item,
+      * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0.001ms !important;
+      }
+    }
+
+    /* Utility text colors */
+    .text-rose-silk { color: var(--rs); }
+    .text-soft-periwinkle { color: var(--sp); }
+    .text-muted-lavender { color: var(--ml); }
+    .text-silk-white { color: var(--sw); }
+    .text-dusty-rose { color: var(--dr); }
+    .bg-blue-velvet { background-color: var(--bv); }
+    .bg-midnight-velvet { background-color: var(--mv); }
+    .border-rose-silk { border-color: var(--rs); }
+    .border-muted-lavender { border-color: var(--ml); }
+    .bg-rose-silk { background-color: var(--rs); }
   </style>
 </head>
-<body class="bg-slate-900-custom text-slate-50-custom min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
   <!-- Navbar -->
-  <nav class="sticky top-0 z-50 bg-slate-900-custom/90 backdrop-blur-md border-b border-slate-700-custom">
+  <nav class="sticky top-0 z-50 bg-midnight-velvet/90 backdrop-blur-md border-b border-blue-velvet">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2 cursor-pointer" onclick="router.navigate('home')">
-        <div class="w-8 h-8 rounded bg-amber-500-custom flex items-center justify-center shadow-amber">
-          <span class="text-[10px] font-bold text-slate-900-custom">N</span>
+      <div class="flex items-center gap-2 cursor-pointer focus-visible-ring" onclick="router.navigate('home')" role="button" tabindex="0" aria-label="Go to home">
+        <div class="w-8 h-8 rounded bg-rose-silk flex items-center justify-center shadow-[0_0_15px_rgba(217,166,181,0.4)]">
+          <span class="text-[10px] font-bold text-midnight-velvet">N</span>
         </div>
-        <span class="font-bold text-xl tracking-tight text-slate-50-custom">bharvadnidhi9<span class="text-amber-500-custom">.dev</span></span>
+        <span class="font-bold text-xl tracking-tight text-silk-white">Nidhi Bharvad</span>
       </div>
 
       <div class="hidden md:flex items-center gap-8">
-        <a class="nav-link text-sm font-medium text-slate-400-custom hover:text-sky-400-custom transition-colors active" href="#home" onclick="router.navigate('home')">Home</a>
-        <a class="nav-link text-sm font-medium text-slate-400-custom hover:text-sky-400-custom transition-colors" href="#about" onclick="router.navigate('about')">About</a>
-        <a class="nav-link text-sm font-medium text-slate-400-custom hover:text-sky-400-custom transition-colors" href="#projects" onclick="router.navigate('projects')">Projects</a>
-        <a class="nav-link text-sm font-medium text-slate-400-custom hover:text-sky-400-custom transition-colors" href="#skills" onclick="router.navigate('skills')">Skills</a>
-        <a class="nav-link text-sm font-medium text-slate-400-custom hover:text-sky-400-custom transition-colors" href="#contact" onclick="router.navigate('contact')">Contact</a>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-amber-500-custom text-slate-900-custom rounded-lg text-sm font-semibold hover:bg-[#d97706] transition-colors flex-shrink-0">Resume</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk active" href="#home" onclick="router.navigate('home')">Home</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#about" onclick="router.navigate('about')">About</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#explore" onclick="router.navigate('explore')">What I Explore</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#skills" onclick="router.navigate('skills')">Skills</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#projects" onclick="router.navigate('projects')">Projects</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#contact" onclick="router.navigate('contact')">Contact</a>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-rose-silk text-midnight-velvet rounded-lg text-sm font-semibold hover:bg-[#a86b80] transition-colors flex-shrink-0">Resume</a>
       </div>
 
       <div class="flex items-center gap-4">
-        <button class="md:hidden p-2 text-slate-400-custom hover:text-slate-50-custom" id="mobile-menu-btn" aria-label="Toggle menu">
+        <button class="md:hidden p-2 text-muted-lavender hover:text-silk-white focus-visible-ring" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile drawer -->
-    <div id="mobile-menu" class="md:hidden hidden bg-slate-900-custom border-l border-slate-700-custom">
-      <div class="p-6 flex justify-between items-center border-b border-slate-700-custom">
-        <span class="font-bold text-slate-50-custom">Menu</span>
-        <button id="mobile-menu-close" class="p-2 text-slate-400-custom hover:text-slate-50-custom">
+    <div id="mobile-menu" class="md:hidden hidden bg-midnight-velvet border-l border-blue-velvet">
+      <div class="p-6 flex justify-between items-center border-b border-blue-velvet">
+        <span class="font-bold text-silk-white">Menu</span>
+        <button id="mobile-menu-close" class="p-2 text-muted-lavender hover:text-silk-white focus-visible-ring" aria-label="Close menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
       <div class="p-6 space-y-3">
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom transition-colors" href="#home" onclick="router.navigate('home'); closeMobileMenu();">Home</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom transition-colors" href="#about" onclick="router.navigate('about'); closeMobileMenu();">About</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom transition-colors" href="#projects" onclick="router.navigate('projects'); closeMobileMenu();">Projects</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom transition-colors" href="#skills" onclick="router.navigate('skills'); closeMobileMenu();">Skills</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom transition-colors" href="#contact" onclick="router.navigate('contact'); closeMobileMenu();">Contact</a>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-lg border border-slate-700-custom text-sm font-semibold text-amber-500-custom hover:bg-slate-800-custom transition-colors mt-4">Resume Download</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#home" onclick="router.navigate('home'); closeMobileMenu();">Home</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#about" onclick="router.navigate('about'); closeMobileMenu();">About</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#explore" onclick="router.navigate('explore'); closeMobileMenu();">What I Explore</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#skills" onclick="router.navigate('skills'); closeMobileMenu();">Skills</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#projects" onclick="router.navigate('projects'); closeMobileMenu();">Projects</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#contact" onclick="router.navigate('contact'); closeMobileMenu();">Contact</a>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-lg border border-blue-velvet text-sm font-semibold text-rose-silk hover:bg-blue-velvet transition-colors mt-4">Resume Download</a>
       </div>
     </div>
   </nav>
@@ -104,486 +323,645 @@
   <main class="flex-grow">
     
     <!-- Home -->
-    <section id="home" class="page active max-w-7xl mx-auto px-6 py-20">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <section id="home" class="section active max-w-7xl mx-auto px-6 py-20">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
         <div class="text-center lg:text-left">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500-custom/10 text-amber-400 text-xs font-semibold mb-6 tracking-wide border border-amber-500-custom/20">Software Engineer &amp; Frontend Developer</span>
-          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-50-custom leading-tight mb-6">
-            Building <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-sky-400 to-amber-500">digital experiences</span><br />that scale.
-          </h1>
-          <p class="text-slate-400-custom text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            I craft high-performance, responsive web applications with TypeScript and Tailwind CSS.
-            Passionate about clean architecture, accessible UIs, and shipping products users love.
+          <span class="inline-block px-4 py-1.5 rounded-full bg-rose-silk/15 text-rose-silk text-xs font-semibold mb-6 tracking-wide border border-rose-silk/30">Computer Engineering Student &bull; Aspiring AI Engineer</span>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-silk-white leading-tight mb-6 font-serif">Nidhi Bharvad</h1>
+          <p class="text-xl text-muted-lavender mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed font-serif italic">
+            "Turning curiosity into code, ideas into experiments, and experiments into real-world solutions."
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <a href="#projects" onclick="router.navigate('projects')" class="w-full sm:w-auto px-8 py-4 bg-amber-500-custom text-slate-900-custom rounded-xl font-semibold hover:bg-[#d97706] transition-colors shadow-amber flex items-center justify-center gap-2">View Work</a>
-            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold border border-slate-700-custom text-slate-300 hover:text-slate-50-custom hover:border-slate-500 transition-colors flex items-center justify-center gap-2">Resume</a>
+            <a href="#projects" onclick="router.navigate('projects')" class="w-full sm:w-auto px-8 py-4 btn-primary rounded-xl font-semibold flex items-center justify-center gap-2">Explore My Work</a>
+            <a href="#contact" onclick="router.navigate('contact')" class="w-full sm:w-auto px-8 py-4 btn-outline rounded-xl font-semibold flex items-center justify-center gap-2">Let's Connect</a>
+          </div>
+
+          <!-- Hero social links -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mt-10">
+            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-muted-lavender text-sm font-medium text-silk-white hover:border-rose-silk hover:text-rose-silk transition-colors group">
+              <svg class="w-4 h-4 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.422 18.27-3.815 17.71-3.815 17.71-2.956 17.14-2.379 17.4-2.379 17.4c2.372.416 3.617 2.273 3.617 2.273 2.724 3.375 5.248 2.4 5.248 2.4 2.266 3.057 4.656 2.177 4.656 2.177 3.527-.293 6.693-1.95 6.693-1.95-.743-4.654-1.886-5.926-2.167-6.19-3.506-.78-5.916-2.732-5.916-6.737 0-1.485.535-2.696 1.418-3.647-.144-.394-.605-1.964.01-4.095 0 0 1.168-.372 3.83 1.435a11.53 11.53 0 013.156-.368c1.618 0 3.233.125 4.807.366 2.67-1.807 3.822-1.435 3.822-1.435.615 2.13.154 3.701.01 4.095.883.951 1.417 2.162 1.417 3.647 0 4.005-2.41 5.948-5.926 6.736.45.394.842 1.113.842 2.04 0 1.472-.01 2.666-.01 3.032 0 .32.217.695.825.577C17.562 21.797 21 17.295 21 12c0-6.627-5.374-12-12-12"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-muted-lavender text-sm font-medium text-silk-white hover:border-rose-silk hover:text-rose-silk transition-colors group">
+              <svg class="w-4 h-4 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-7 3.303v-2.087c0-1.177.94-2.132 2.102-2.132 1.162 0 2.104.955 2.104 2.132v2.087zM9 3.822c-1.177 0-2.134.955-2.134 2.132v2.087c0 1.177.957 2.132 2.134 2.132s2.134-.955 2.134-2.132v-2.087c0-1.177-.957-2.132-2.134-2.132zm7.534 13.547c0 2.247-1.584 4.078-3.541 4.078s-3.542-1.831-3.542-4.078v-8.262h2.531v1.849c0 .951.505 1.463 1.01 1.463s1.01-.512 1.01-1.463v-1.849h2.53v8.262z"/></svg>
+              LinkedIn
+            </a>
+            <a href="mailto:bharvadnidhi11@gmail.com" class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-muted-lavender text-sm font-medium text-silk-white hover:border-rose-silk hover:text-rose-silk transition-colors group">
+              <svg class="w-4 h-4 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              Email
+            </a>
           </div>
         </div>
 
-        <div class="relative hidden lg:block">
-          <div class="relative rounded-2xl bg-slate-800-custom border border-slate-700-custom p-1 shadow-2xl">
-            <div class="relative rounded-xl bg-slate-900-custom p-6 overflow-hidden border border-slate-700-custom/50">
-              <div class="flex gap-3 mb-6">
-                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div class="w-3 h-3 rounded-full bg-green-500"></div>
-              </div>
-              <div class="grid grid-cols-2 gap-4">
-                <div class="h-24 rounded-lg bg-slate-700-custom/50"></div>
-                <div class="h-24 rounded-lg bg-slate-700-custom/50"></div>
-              </div>
-              <div class="mt-6 h-4 rounded-lg bg-slate-700-custom/50 w-3/4"></div>
-            </div>
-          </div>
-          <div class="absolute -bottom-6 -left-6 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800-custom border border-slate-700-custom shadow-xl">
-            <div class="w-12 h-12 rounded-full bg-amber-500-custom/20 text-amber-400 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-slate-50-custom">Available for hire</p>
-              <p class="text-xs text-slate-400-custom">Open to new opportunities</p>
-            </div>
+        <!-- Pixel Garden -->
+        <div class="relative hidden lg:block flex items-center justify-center">
+          <div class="pixel-garden" aria-label="Interactive pixel garden representing curiosity, learning, creativity, and building" role="region">
+            <svg class="garden-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pixel art garden with flowers, butterflies, bees, fireflies, and ladybugs">
+              <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Ground -->
+              <path d="M0 340 Q 100 330 210 345 T 420 340 V 420 H 0 Z" fill="#191A32" />
+              <path d="M0 340 Q 100 330 210 345 T 420 340" fill="none" stroke="#292A50" stroke-width="3" />
+
+              <!-- Soil details -->
+              <circle cx="60" cy="345" r="3" fill="#3a3a5a" opacity="0.6" />
+              <circle cx="140" cy="342" r="2" fill="#3a3a5a" opacity="0.6" />
+              <circle cx="220" cy="348" r="2.5" fill="#3a3a5a" opacity="0.6" />
+              <circle cx="300" cy="343" r="3" fill="#3a3a5a" opacity="0.6" />
+              <circle cx="360" cy="346" r="2" fill="#3a3a5a" opacity="0.6" />
+
+              <!-- FLOWERS -->
+              <!-- Flower 1 -->
+              <g class="garden-item" id="flower-1" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
+                <circle cx="90" cy="300" r="8" fill="#B97891" />
+                <circle cx="90" cy="292" r="8" fill="#B97891" />
+                <circle cx="98" cy="296" r="8" fill="#B97891" />
+                <circle cx="82" cy="296" r="8" fill="#B97891" />
+                <circle cx="90" cy="308" r="8" fill="#B97891" />
+                <circle cx="90" cy="300" r="5" fill="#8886B5" />
+                <line x1="90" y1="308" x2="90" y2="340" stroke="#3a3a5a" stroke-width="4" />
+                <line x1="85" y1="320" x2="80" y2="335" stroke="#3a3a5a" stroke-width="3" />
+                <line x1="95" y1="320" x2="100" y2="335" stroke="#3a3a5a" stroke-width="3" />
+                <line x1="88" y1="310" x2="85" y2="325" stroke="#3a3a5a" stroke-width="3" />
+                <line x1="92" y1="310" x2="95" y2="325" stroke="#3a3a5a" stroke-width="3" />
+                <animateTransform attributeName="transform" type="rotate" values="-2 90 340; 2 90 340; -2 90 340" dur="3s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Flower 2 -->
+              <g class="garden-item" id="flower-2" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
+                <circle cx="310" cy="310" r="7" fill="#D9A6B5" />
+                <circle cx="310" cy="303" r="7" fill="#D9A6B5" />
+                <circle cx="317" cy="306" r="7" fill="#D9A6B5" />
+                <circle cx="303" cy="306" r="7" fill="#D9A6B5" />
+                <circle cx="310" cy="317" r="7" fill="#D9A6B5" />
+                <circle cx="310" cy="310" r="4" fill="#8886B5" />
+                <line x1="310" y1="317" x2="310" y2="345" stroke="#3a3a5a" stroke-width="4" />
+                <line x1="305" y1="330" x2="300" y2="342" stroke="#3a3a5a" stroke-width="3" />
+                <line x1="315" y1="330" x2="320" y2="342" stroke="#3a3a5a" stroke-width="3" />
+                <animateTransform attributeName="transform" type="rotate" values="2 310 345; -2 310 345; 2 310 345" dur="4s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Flower 3 -->
+              <g class="garden-item" id="flower-3" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
+                <circle cx="140" cy="320" r="6" fill="#B97891" />
+                <circle cx="140" cy="314" r="6" fill="#B97891" />
+                <circle cx="146" cy="317" r="6" fill="#B97891" />
+                <circle cx="134" cy="317" r="6" fill="#B97891" />
+                <circle cx="140" cy="326" r="6" fill="#B97891" />
+                <circle cx="140" cy="320" r="3" fill="#8886B5" />
+                <line x1="140" y1="326" x2="140" y2="350" stroke="#3a3a5a" stroke-width="4" />
+                <animateTransform attributeName="transform" type="rotate" values="-1 140 350; 1 140 350; -1 140 350" dur="3.5s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Mushrooms -->
+              <g>
+                <ellipse cx="190" cy="335" rx="12" ry="6" fill="#D9A6B5" />
+                <ellipse cx="190" cy="332" rx="10" ry="3" fill="#F4EDF1" opacity="0.7" />
+                <rect x="184" y="335" width="12" height="8" fill="#3a3a5a" />
+              </g>
+              <g>
+                <ellipse cx="260" cy="332" rx="10" ry="5" fill="#B97891" />
+                <ellipse cx="260" cy="329" rx="8" ry="2.5" fill="#F4EDF1" opacity="0.7" />
+                <rect x="255" y="332" width="10" height="7" fill="#3a3a5a" />
+              </g>
+
+              <!-- BUTTERFLIES -->
+              <!-- Butterfly 1 -->
+              <g class="garden-item" id="butterfly-1" tabindex="0" role="button" aria-label="Butterfly — Creativity: I enjoy exploring ideas beyond conventional boundaries" aria-describedby="tooltip-butterfly">
+                <path d="M 240 220 Q 220 200 240 180 Q 260 200 240 220" fill="#B97891" opacity="0.9" />
+                <path d="M 240 220 Q 220 240 240 260 Q 260 240 240 220" fill="#D9A6B5" opacity="0.9" />
+                <circle cx="240" cy="220" r="3" fill="#191A32" />
+                <animateTransform attributeName="transform" type="translate" values="240,220; 245,215; 240,220; 235,225; 240,220" dur="4s" repeatCount="indefinite" />
+                <animateTransform attributeName="transform" type="rotate" values="-10 240 220; 10 240 220; -10 240 220" dur="2s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Butterfly 2 -->
+              <g class="garden-item" id="butterfly-2" tabindex="0" role="button" aria-label="Butterfly — Creativity: I enjoy exploring ideas beyond conventional boundaries" aria-describedby="tooltip-butterfly">
+                <path d="M 340 260 Q 320 240 340 220 Q 360 240 340 260" fill="#D9A6B5" opacity="0.9" />
+                <path d="M 340 260 Q 320 280 340 300 Q 360 280 340 260" fill="#B97891" opacity="0.9" />
+                <circle cx="340" cy="260" r="3" fill="#191A32" />
+                <animateTransform attributeName="transform" type="translate" values="340,260; 345,255; 340,260; 335,265; 340,260" dur="5s" repeatCount="indefinite" />
+                <animateTransform attributeName="transform" type="rotate" values="10 340 260; -10 340 260; 10 340 260" dur="2.5s" repeatCount="indefinite" />
+              </g>
+
+              <!-- BEES -->
+              <!-- Bee 1 -->
+              <g class="garden-item" id="bee-1" tabindex="0" role="button" aria-label="Bee — Building and Consistency: I learn by turning concepts into practical experiments" aria-describedby="tooltip-bee">
+                <ellipse cx="180" cy="280" rx="8" ry="5" fill="#F4EDF1" />
+                <ellipse cx="180" cy="280" rx="8" ry="5" fill="none" stroke="#191A32" stroke-width="2" />
+                <circle cx="180" cy="278" r="3" fill="#191A32" />
+                <path d="M 172 280 Q 180 270 188 280" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <path d="M 172 280 Q 180 290 188 280" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="180,280; 185,275; 180,280; 175,285; 180,280" dur="3s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Bee 2 -->
+              <g class="garden-item" id="bee-2" tabindex="0" role="button" aria-label="Bee — Building and Consistency: I learn by turning concepts into practical experiments" aria-describedby="tooltip-bee">
+                <ellipse cx="290" cy="240" rx="7" ry="4" fill="#F4EDF1" />
+                <ellipse cx="290" cy="240" rx="7" ry="4" fill="none" stroke="#191A32" stroke-width="2" />
+                <circle cx="290" cy="238" r="2.5" fill="#191A32" />
+                <path d="M 282 240 Q 290 230 298 240" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <path d="M 282 240 Q 290 250 298 240" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="290,240; 295,235; 290,240; 285,245; 290,240" dur="3.5s" repeatCount="indefinite" />
+              </g>
+
+              <!-- FIREFLIES -->
+              <!-- Firefly 1 -->
+              <g class="garden-item" id="firefly-1" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
+                <circle cx="60" cy="200" r="4" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="60" cy="200" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="60,200; 55,195; 60,200; 65,205; 60,200" dur="5s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Firefly 2 -->
+              <g class="garden-item" id="firefly-2" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
+                <circle cx="360" cy="260" r="4" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="360" cy="260" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="360,260; 365,255; 360,260; 355,265; 360,260" dur="4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Firefly 3 -->
+              <g class="garden-item" id="firefly-3" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
+                <circle cx="200" cy="180" r="4" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="200" cy="180" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="200,180; 205,175; 200,180; 195,185; 200,180" dur="4.5s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
+              </g>
+
+              <!-- LADYBUGS -->
+              <!-- Ladybug 1 -->
+              <g class="garden-item" id="ladybug-1" tabindex="0" role="button" aria-label="Ladybug — Learning: Every experiment adds something new to my journey" aria-describedby="tooltip-ladybug">
+                <ellipse cx="300" cy="325" rx="10" ry="6" fill="#B97891" />
+                <ellipse cx="300" cy="323" rx="8" ry="4" fill="#191A32" />
+                <circle cx="294" cy="321" r="2" fill="#191A32" />
+                <path d="M 294 325 Q 300 331 306 325" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="300,325; 302,327; 300,325; 298,323; 300,325" dur="6s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Ladybug 2 -->
+              <g class="garden-item" id="ladybug-2" tabindex="0" role="button" aria-label="Ladybug — Learning: Every experiment adds something new to my journey" aria-describedby="tooltip-ladybug">
+                <ellipse cx="120" cy="315" rx="9" ry="5" fill="#B97891" />
+                <ellipse cx="120" cy="313" rx="7" ry="3.5" fill="#191A32" />
+                <circle cx="115" cy="311" r="2" fill="#191A32" />
+                <path d="M 115 315 Q 120 321 125 315" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="120,315; 118,317; 120,315; 122,313; 120,315" dur="7s" repeatCount="indefinite" />
+              </g>
+
+              <!-- Leaves -->
+              <path d="M 210 345 Q 230 320 250 340" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
+              <path d="M 230 330 Q 240 315 250 330" fill="none" stroke="#3a3a5a" stroke-width="2" stroke-linecap="round" />
+              <path d="M 90 340 Q 70 320 60 340" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
+              <path d="M 330 330 Q 350 310 340 330" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
+
+              <animateTransform attributeName="transform" type="rotate" values="-1 230 340; 1 230 340; -1 230 340" dur="4s" repeatCount="indefinite" />
+            </svg>
+
+            <!-- Tooltips -->
+            <div id="tooltip-flower" class="garden-tooltip">Growing Knowledge: Every new concept is another thing growing in my garden.</div>
+            <div id="tooltip-butterfly" class="garden-tooltip">Creativity: I enjoy exploring ideas beyond conventional boundaries.</div>
+            <div id="tooltip-bee" class="garden-tooltip">Building: I learn by turning concepts into practical experiments.</div>
+            <div id="tooltip-firefly" class="garden-tooltip">Curiosity: Always exploring how things work and what comes next.</div>
+            <div id="tooltip-ladybug" class="garden-tooltip">Learning: Every experiment adds something new to my journey.</div>
           </div>
         </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="max-w-7xl mx-auto mt-16 border border-slate-800-custom rounded-2xl p-8 bg-slate-800-custom/50 backdrop-blur">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div><span class="text-2xl font-bold text-slate-50-custom">15+</span><p class="text-xs text-slate-400-custom uppercase tracking-wider">Projects</p></div>
-          <div><span class="text-2xl font-bold text-slate-50-custom">3+</span><p class="text-xs text-slate-400-custom uppercase tracking-wider">Years Exp.</p></div>
-          <div><span class="text-2xl font-bold text-slate-50-custom">20+</span><p class="text-xs text-slate-400-custom uppercase tracking-wider">Technologies</p></div>
-          <div><span class="text-2xl font-bold text-slate-50-custom">10+</span><p class="text-xs text-slate-400-custom uppercase tracking-wider">Clients</p></div>
-        </div>
-      </div>
-
-      <!-- Features -->
-      <div class="max-w-7xl mx-auto mt-16">
-        <h2 class="text-2xl font-bold text-slate-50-custom mb-10 text-center">What I build</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-xl border border-slate-700-custom bg-slate-800-custom/50 hover:border-amber-500-custom/40 transition-colors">
-            <div class="w-10 h-10 rounded bg-slate-900-custom text-amber-500-custom flex items-center justify-center mb-4">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-            </div>
-            <h3 class="font-semibold text-slate-300 mb-2">Responsive Design</h3>
-            <p class="text-sm text-slate-400-custom leading-relaxed">Mobile-first interfaces that look great on every device.</p>
-          </div>
-          <div class="p-6 rounded-xl border border-slate-700-custom bg-slate-800-custom/50 hover:border-amber-500-custom/40 transition-colors">
-            <div class="w-10 h-10 rounded bg-slate-900-custom text-amber-500-custom flex items-center justify-center mb-4">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            </div>
-            <h3 class="font-semibold text-slate-300 mb-2">Performance Focused</h3>
-            <p class="text-sm text-slate-400-custom leading-relaxed">Optimized builds with fast load times and smooth interactions.</p>
-          </div>
-          <div class="p-6 rounded-xl border border-slate-700-custom bg-slate-800-custom/50 hover:border-amber-500-custom/40 transition-colors">
-            <div class="w-10 h-10 rounded bg-slate-900-custom text-amber-500-custom flex items-center justify-center mb-4">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            </div>
-            <h3 class="font-semibold text-slate-300 mb-2">Clean Code</h3>
-            <p class="text-sm text-slate-400-custom leading-relaxed">Maintainable, component-driven code following best practices.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="max-w-7xl mx-auto mt-16 pt-12 pb-8 rounded-2xl border border-amber-500-custom/20 bg-amber-500-custom/5 text-center">
-        <h2 class="text-2xl font-bold text-slate-50-custom mb-3">Let's build something great.</h2>
-        <p class="text-slate-400-custom mb-8 max-w-md mx-auto">Have a project in mind? Reach out and let's get started.</p>
-        <a href="#contact" onclick="router.navigate('contact')" class="px-8 py-3 bg-slate-900-custom text-amber-500-custom rounded-xl font-semibold border border-amber-500-custom hover:bg-amber-500-custom hover:text-slate-900-custom transition-colors inline-block">Get in Touch</a>
       </div>
     </section>
 
     <!-- About -->
-    <section id="about" class="page max-w-4xl mx-auto px-6 py-20">
+    <section id="about" class="section max-w-3xl mx-auto px-6 py-20">
       <div class="text-center mb-16">
-        <h2 class="text-3xl font-bold text-slate-50-custom mb-4">About Me</h2>
-        <p class="text-slate-400-custom text-lg max-w-xl mx-auto">
-          I'm a passionate frontend developer focused on building accessible,
-          performant, and beautiful user experiences. I enjoy turning complex
-          problems into simple, intuitive interfaces.
+        <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-4 font-serif">About Me</h2>
+        <p class="text-lg text-muted-lavender max-w-xl mx-auto leading-relaxed">
+          I'm Nidhi Bharvad, a Computer Engineering student with a strong interest in Artificial Intelligence, Machine Learning, Computer Vision, and emerging technologies.
         </p>
       </div>
 
-      <!-- Timeline -->
-      <div class="relative mb-16">
-        <div class="absolute inset-y-0 left-[52px] w-0.5 bg-slate-700-custom"></div>
-        <div class="relative mb-12 pl-14">
-          <div class="absolute left-0 top-2 w-4 h-4 rounded-full bg-amber-500-custom border-2 border-slate-900-custom shadow-[0_0_0_4px_rgba(245,158,11,0.3)]"></div>
-          <span class="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">2024 - Present</span>
-          <h4 class="font-semibold text-slate-300 mb-1">Frontend Engineer</h4>
-          <p class="text-sm text-amber-500-custom mb-2">Tech Solutions Inc.</p>
-          <p class="text-sm text-slate-400-custom">Building responsive React applications with TypeScript, Tailwind CSS, and modern frontend tooling.</p>
+      <div class="space-y-10">
+        <p class="text-muted-lavender text-lg leading-relaxed">
+          I'm passionate about understanding how technology works and exploring how it can solve real-world problems. My learning approach is simple: understand the concept, experiment with it, and apply it by building something practical.
+        </p>
+
+        <p class="text-muted-lavender text-lg leading-relaxed">
+          Throughout my journey, I've explored projects involving AI-based disaster management, hand gesture detection, intelligent wearable safety systems, cybersecurity, and creative interactive applications. I'm also interested in Generative AI and Agentic AI, particularly how large language models, AI agents, memory systems, and intelligent workflows are changing software development.
+        </p>
+
+        <p class="text-muted-lavender text-lg leading-relaxed">
+          Beyond technology, I enjoy creativity, exploring different disciplines, experimenting with ideas, and documenting my learning journey. My goal is to grow into an AI Engineer who combines technical understanding, creativity, and problem-solving to build meaningful technology.
+        </p>
+      </div>
+    </section>
+
+    <!-- What I Explore -->
+    <section id="explore" class="section bg-blue-velvet py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-6 font-serif">What I Explore</h2>
+          <p class="text-muted-lavender">Areas of curiosity and technical investigation</p>
         </div>
-        <div class="relative mb-12 pl-14">
-          <div class="absolute left-0 top-2 w-4 h-4 rounded-full bg-amber-500-custom border-2 border-slate-900-custom shadow-[0_0_0_4px_rgba(245,158,11,0.3)]"></div>
-          <span class="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">2022 - 2024</span>
-          <h4 class="font-semibold text-slate-300 mb-1">Junior Web Developer</h4>
-          <p class="text-sm text-amber-500-custom mb-2">Digital Agency</p>
-          <p class="text-sm text-slate-400-custom">Developed and maintained client websites using JavaScript, TypeScript, and REST APIs.</p>
-        </div>
-        <div class="relative pl-14">
-          <div class="absolute left-0 top-2 w-4 h-4 rounded-full bg-amber-500-custom border-2 border-slate-900-custom shadow-[0_0_0_4px_rgba(245,158,11,0.3)]"></div>
-          <span class="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">2020 - 2022</span>
-          <h4 class="font-semibold text-slate-300 mb-1">Web Development Intern</h4>
-          <p class="text-sm text-amber-500-custom mb-2">Startup Labs</p>
-          <p class="text-sm text-slate-400-custom">Assisted in building UI components and integrating backend services for internal tools.</p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- AI & ML -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
+            <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.071-7.071l-.707-.707a5 5 0 01-7.071 7.071z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Artificial Intelligence &amp; Machine Learning</h3>
+            <p class="text-sm text-muted-lavender leading-relaxed">Understanding ML fundamentals, deep learning concepts, and how neural networks learn from data.</p>
+          </div>
+
+          <!-- Computer Vision -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
+            <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.483 7.74 7.764 4 12 4c4.237 0 8.518 3.74 9.542 8m-7.084 4c4.237 0 8.518-3.74 9.542-8C19.018 15.74 14.736 12 10.308 12"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Computer Vision &amp; Image Processing</h3>
+            <p class="text-sm text-muted-lavender leading-relaxed">Image segmentation, flood region identification, and visual information analysis using U-Net and ResNet34 architectures.</p>
+          </div>
+
+          <!-- Generative AI -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
+            <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Generative AI &amp; Large Language Models</h3>
+            <p class="text-sm text-muted-lavender leading-relaxed">Exploring LLMs, prompt engineering, context engineering, and how AI agents with memory systems are changing software development.</p>
+          </div>
+
+          <!-- Agentic AI -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
+            <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0 0l-8-8-4 4-8-8m8 8h-8M3 13h8M3 13v8m0 0l8-8 4 4 8 8m-8 8h-8"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Agentic AI &amp; Autonomous Systems</h3>
+            <p class="text-sm text-muted-lavender leading-relaxed">AI agents, multi-agent systems, Model Context Protocol (MCP), and intelligent workflows with LLM-based reasoning.</p>
+          </div>
+
+          <!-- Creative Tech -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
+            <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 8.068 9.246 9.068 7 9.5c-2.657.505-3.508 2.125-3.21 3.99.297 1.873 1.595 3.392 3.43 4.043 1.833.652 3.568.782 5.222.554 1.655-.225 2.98-1.026 3.595-2.418.614-1.39.067-2.921-.881-4.124-.943-1.195-1.958-1.692-3.07-1.946-.743-.164-1.472-.226-2.167-.17M15 15.551c-.033.254-.072.497-.118.733a1 1 0 01-.151.248l-.12.091a2 2 0 01-.27.178l-.106.074a3 3 0 01-.414.239c-.127.063-.255.12-.384.17q-.16.064-.321.123a6 6 0 01-.742.273c-.126.04-.252.08-.379.119a9 9 0 01-.556.148c-.148.034-.298.06-.447.089a11 11 0 01-.575.078c-.18.035-.359.06-.536.088a16 16 0 01-.632.082c-.187.03-.373.051-.559.074a24 24 0 01-.636.066c-.192.026-.384.043-.575.062a42 42 0 01-.577.052c-.185.02-.37.033-.554.048a70 70 0 01-1.07.074c-.265.02-.53.032-.795.043a100 100 0 01-1.196.038c-.29.012-.58.019-.87.018a157 157 0 01-2.152-.002c-.332-.001-.663-.008-.994-.015a250 250 0 01-1.583-.024c-.376-.01-.751-.02-1.126-.035a500 500 0 01-2.15-.058c-.429-.013-.856-.028-1.283-.047a1000 1000 0 01-2.634-.084c-.51-.018-1.018-.038-1.525-.066a2500 2500 0 01-3.05-.12c-.61-.03-1.216-.066-1.821-.106a5000 5000 0 01-2.859-.163c-.677-.047-1.35-.096-2.019-.162a10000 10000 0 01-3.42-.246c-.672-.052-1.342-.106-2.008-.174a50000 50000 0 01-3.282-.234c-.657-.052-1.311-.107-1.961-.174q-.65-.066-1.294-.143a100000 100000 0 01-2.362-.212c-.702-.068-1.399-.14-2.094-.224a500000 500000 0 01-3.143-.269c-.748-.069-1.492-.142-2.23-.228c-.747-.087-1.49-.18-2.232-.285a1000000 1000000 0 01-2.956-.313c-.692-.077-1.381-.159-2.067-.251a1e7 1e7 0 01-2.737-.283c-.764-.086-1.522-.177-2.279-.282a1e8 1e8 0 01-2.875-.303c-.739-.082-1.474-.17-2.207-.265a1e9 1e9 0 01-2.924-.301c-.729-.078-1.454-.162-2.177-.254a1e10 1e10 0 01-3.196-.314c-.758-.079-1.511-.163-2.263-.256a1e11 1e11 0 01-3.635-.311c-.777-.067-1.55-.138-2.321-.217a1e12 1e12 0 01-4.274-.307c-.794-.058... (line truncated)</svg>
+            </div>
+            <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Creative Technology &amp; Experimental Projects</h3>
+            <p class="text-sm text-muted-lavender leading-relaxed">Interactive applications, creative coding, and turning everyday ideas into small digital experiments.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid md:grid-cols-2 gap-12">
-        <div class="space-y-6">
-          <h3 class="text-xl font-bold text-slate-50-custom flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-500-custom" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 8.068 9.246 9.068 7 9.5c-2.657.505-3.508 2.125-3.21 3.99.297 1.873 1.595 3.392 3.43 4.043 1.833.652 3.568.782 5.222.554 1.655-.225 2.98-1.026 3.595-2.418.614-1.39.067-2.921-.881-4.124-.943-1.195-1.958-1.692-3.07-1.946-.743-.164-1.472-.226-2.167-.17M15 15.551c-.033.254-.072.497-.118.733a1 1 0 01-.151.248l-.12.091a2 2 0 01-.27.178l-.106.074a3 3 0 01-.414.239c-.127.063-.255.12-.384.17q-.16.064-.321.123a6 6 0 01-.742.273c-.126.04-.252.08-.379.119a9 9 0 01-.556.148c-.148.034-.298.06-.447.089a11 11 0 01-.575.078c-.18.035-.359.06-.536.088a16 16 0 01-.632.082c-.187.03-.373.051-.559.074a24 24 0 01-.636.066c-.192.026-.384.043-.575.062a42 42 0 01-.577.052c-.185.02-.37.033-.554.048a70 70 0 01-1.07.074c-.265.02-.53.032-.795.043a100 100 0 01-1.196.038c-.29.012-.58.019-.87.018a157 157 0 01-2.152-.002c-.332-.001-.663-.008-.994-.015a250 250 0 01-1.583-.024c-.376-.01-.751-.02-1.126-.035a500 500 0 01-2.15-.058c-.429-.013-.856-.028-1.283-.047a1000 1000 0 01-2.634-.084c-.51-.018-1.018-.038-1.525-.066a2500 2500 0 01-3.05-.12c-.61-.03-1.216-.066-1.821-.106a5000 5000 0 01-2.859-.163c-.677-.047-1.35-.096-2.019-.162a10000 10000 0 01-3.42-.246c-.672-.052-1.342-.106-2.008-.174a50000 50000 0 01-3.282-.234c-.657-.052-1.311-.107-1.961-.174q-.65-.066-1.294-.143a100000 100000 0 01-2.362-.212c-.702-.068-1.399-.14-2.094-.224a500000 500000 0 01-3.143-.269c-.748-.069-1.492-.142-2.23-.228c-.747-.087-1.49-.18-2.232-.285a1000000 1000000 0 01-2.956-.313c-.692-.077-1.381-.159-2.067-.251a1e7 1e7 0 01-2.737-.283c-.764-.086-1.522-.177-2.279-.282a1e8 1e8 0 01-2.875-.303c-.739-.082-1.474-.17-2.207-.265a1e9 1e9 0 01-2.924-.301c-.729-.078-1.454-.162-2.177-.254a1e10 1e10 0 01-3.196-.314c-.758-.079-1.511-.163-2.263-.256a1e11 1e11 0 01-3.635-.311c-.777-.067-1.55-.138-2.321-.217a1e12 1e12 0 01-4.274-.307c-.794-.058-1.585-.118-2.373-.185a1e13 1e13 0 01-4.123-.26c-.81-.051-1.617-.104-2.422-.165a1e14 1e14 0 01-4.08-.23c-.834-.048-1.664-.099-2.493-.157a1e15 1e15 0 01-4.207-.216c-.862-.044-1.72-.09-2.576-.142a1e16 1e16 0 01-3.96-.184c-.876-.041-1.749-.084-2.618-.134a1e17 1e17 0 01-3.93-.17c-.905-.038-1.806-.077-2.704-.125a1e18 1e18 0 01-3.808-.129c-.93-.032-1.856-.066-2.78-.105a1e19 1e19 0 01-4.146-.137c-.972-.032-1.939-.066-2.904-.106a1e20 1e20 0 01-4.714-.142c-1.013-.03-2.022-.061-3.03-.099a1e21 1e21 0 01-4.415-.122c-1.07-.026-2.136-.054-3.199-.087a1e22 1e22 0 01-4.493-.104c-1.132-.024-2.26-.049-3.383-.08a1e23 1e23 0 01-4.504-.089c-1.2-.022-2.394-.046-3.586-.075a1e24 1e24 0 01-4.784-.085c-1.275-.021-2.544-.044-3.81-.072a1e25 1e25 0 01-4.787-.076c-1.357-.02-2.708-.042-4.056-.07a1e26 1e26 0 01-4.782-.074c-1.446-.02-2.885-.043-4.322-.073a1e27 1e27 0 01-4.78-.07c-1.544-.017-3.082-.036-4.617-.062a1e28 1e28 0 01-4.779-.058c-1.658-.013-3.309-.028-4.959-.05a1e29 1e29 0 01-4.779-.037c-1.79-.01-3.573-.022-5.353-.038a1e30 1e30 0 01-4.778-.024c-1.943-.008-3.878-.017-5.81-.03a1e31 1e31 0 01-4.778-.012c-2.128-.004-4.248-.009-6.366-.017a1e32 1e32 0 01-4.778-.006c-2.375-.002-4.742-.004-7.107-.007a1e33 1e33 0 01-4.778-.003c-2.71-.001-5.41-.002-8.108-.003a1e34 1e34 0 01-4.778-.002c-3.271-.001-6.533-.001-9.793-.001a1e35 1e35 0 01-4.778-.001c-4.192 0-8.371-.001-12.547-.001a1e36 1e36 0 01-4.778 0c-5.449 0-10.882-.001-16.309-.001a1e37 1e37 0 01-4.778 0c-7.337 0-14.656-.001-21.97-.001a1e38 1e38 0 01-4.778 0c-10.493 0-20.962-.001-31.425-.001a1e39 1e39 0 01-4.778 0c-16.412 0-32.786-.001-49.152-.001a1e40 1e40 0 01-4.778 0c-26.366 0-52.682-.001-78.997-.001a1e41 1e41 0 01-4.778 0c-43.358 0-86.644-.001-129.959-.001a1e42 1e42 0 01-4.778 0c-80.485 0-160.834-.001-241.176-.001a1e43 1e43 0 01-4.778 0c-153.204 0-306.272-.001-459.298-.001a1e44 1e44 0 01-4.778 0c-323.68 0-647.164-.001-970.609-.001a1e45 1e45 0 01-4.778 0c-746.797 0-1493.177-.001-2239.163-.001a1e46 1e46 0 01-4.778 0c-1900.77 0-3801.1-.001-5700.53-.001a1e47 1e47 0 01-4.778 0c-5356.26 0-10709.9-.001-16059.9-.001a1e48 1e48 0 01-4.778 0c-19423.5 0-38834.6-.001-58240.6-.001a1e49 1e49 0 01-4.778 0c-76332.7 0-152633-.001-228914-.001a1e50 1e50 0 01-4.778 0c-418215 0-836345-.001-1.25436e+06-.001a1e51 1e51 0 01-4.778 0c-1.58426e+06 0-3.16809e+06-.001-4.7518e+06-.001a1e52 1e52 0 01-4.778 0c-6.93468e+06 0-1.38674e+07-.001-2.07988e+07-.001a1e53 1e53 0 01-4.778 0c-2.16797e+07 0-4.33533e+07-.001-6.49968e+07-.001a1e54 1e54 0 01-4.778 0c-9.49112e+07 0-1.89765e+08-.001-2.8457e+08-.001a1e55 1e55 0 01-4.778 0c-5.89449e+08 0-1.1785e+09-.001-1.76709e+09-.001a1e56 1e56 0 01-4.778 0c-3.2825e+09 0-6.56366e+09-.001-9.8436e+09-.001a1e57 1e57 0 01-4.778 0c-2.11701e+10 0-4.23281e+10-.001-6.34731e+10-.001a1e58 1e58 0 01-4.778 0c-1.55789e+11 0-3.11467e+11-.001-4.67006e+11-.001a1e59 1e59 0 01-4.778 0c-1.33294e+12 0-2.6647e+12-.001-3.99504e+12-.001a1e60 1e60 0 01-4.778 0c-1.28962e+13 0-2.5778e+13-.001-3.86434e+13-.001a1e61 1e61 0 01-4.778 0c-1.39033e+14 0-2.7781e+14-.001-4.16465e+14-.001a1e62 1e62 0 01-4.778 0c-1.61703e+15 0-3.23154e+15-.001-4.84429e+15-.001a1e63 1e63 0 01-4.778 0c-2.10754e+16 0-4.21326e+16-.001-6.31676e+16-.001a1e64 1e64 0 01-4.778 0c-3.21558e+17 0-6.42822e+17-.001-9.63582e+17-.001a1e65 1e65 0 01-4.778 0c-5.80442e+18 0-1.16005e+19-.001-1.73921e+19-.001a1e66 1e66 0 01-4.778 0c-1.21972e+20 0-2.43776e+20-.001-3.6547e+20-.001a1e67 1e67 0 01-4.778 0c-3.14095e+20 0-6.27897e+20-.001-9.4124e+20-.001a1e68 1e68 0 01-4.778 0c-1.00024e+22 0-1.99816e+22-.001-2.99394e+22-.001a1e69 1e69 0 01-4.778 0c-4.16408e+22 0-8.3179e+22-.001-1.24475e+23-.001a1e70 1e70 0 01-4.778 0c-2.42695e+23 0-4.8476e+23-.001-7.26409e+23-.001a1e71 1e71 0 01-4.778 0c-1.79466e+24 0-3.58343e+24-.001-5.36664e+24-.001a1e72 1e72 0 01-4.778 0c-1.65239e+25 0-3.2976e+25-.001-4.9361e+25-.001a1e73 1e73 0 01-4.778 0c-2.17703e+26 0-4.34089e+26-.001-6.49893e+26-.001a1e74 1e74 0 01-4.778 0c-3.68193e+27 0-7.33995e+27-.001-1.09304e+28-.001a1e75 1e75 0 01-4.778 0c-1.4213e+29 0-2.83785e+29-.001-4.24546e+29-.001a1e76 1e76 0 01-4.778 0c-6.93468e+30 0-1.38401e+31-.001-2.07298e+31-.001a1e77 1e77 0 01-4.778 0c-4.88552e+31 0-9.74005e+31-.001-1.4572e+32-.001a1e78 1e78 0 01-4.778 0c-4.4153e+32 0-8.80171e+32-.001-1.31532e+33-.001a1e79 1e79 0 01-4.778 0c-4.87082e+33 0-9.71281e+33-.001-1.44963e+34-.001a1e80 1e80 0 01-4.778 0c-6.21348e+34 0-1.2336e+35-.001-1.83411e+35-.001a1e81 1e81 0 01-4.778 0c-9.47924e+35 0-1.881e+36-.001-2.79241e+36-.001a1e82 1e82 0 01-4.778 0c-1.72234e+37 0-3.4214e+37-.001-5.10292e+37-.001a1e83 1e83 0 01-4.778 0c-3.7949e+38 0-7.53475e+38-.001-1.12177e+39-.001a1e84 1e84 0 01-4.778 0c-1.01748e+40 0-2.01874e+40-.001-2.99394e+40-.001a1e85 1e85 0 01-4.778 0c-3.70818e+40 0-7.35292e+40-.001-1.0836e+41-.001a1e86 1e86 0 01-4.778 0c-1.63272e+42 0-3.23318e+42-.001-4.72958e+42-.001a1e87 1e87 0 01-4.778 0c-8.62027e+42 0-1.69684e+43-.001-2.4702e+43-.001a1e88 1e88 0 01-4.778 0c-5.8331e+43 0-1.15283e+44-.001-1.67842e+44-.001a1e89 1e89 0 01-4.778 0c-5.0068e+44 0-9.83422e+44-.001-1.45138e+45-.001a1e90 1e90 0 01-4.778 0c-8.5538e+45 0-1.6862e+46-.001-2.44879e+46-.001a1e91 1e91 0 01-4.778 0c-2.16797e+47 0-4.27428e+47-.001-6.19477e+47-.001a1e92 1e92 0 01-4.778 0c-1.79466e+48 0-3.4214e+48-.001-4.90743e+48-.001a1e93 1e93 0 01-4.778 0c-1.65239e+49 0-3.2322e+49-.001-4.60521e+49-.001a1e94 1e94 0 01-4.778 0c-2.17703e+50 0-4.20725e+50-.001-5.75685e+50-.001a1e95 1e95 0 01-4.778 0c-3.80732e+51 0-7.1816e+51-.001-9.74005e+51-.001a1e96 1e96 0 01-4.778 0c-1.03472e+53 0-1.9206e+53-.001-2.52361e+53-.001a1e97 1e97 0 01-4.778 0c-4.4153e+53 0-7.91077e+53-.001-1.00491e+54-.001a1e98 1e98 0 01-4.778 0c-2.99394e+54 0-5.31537e+54-.001-6.60991e+54-.001a1e99 1e99 0 01-4.778 0c-5.20388e+55 0-8.75101e+55-.001-9.69173e+55-.001a1e100 1e100 0 01-4.778 0"></path></svg>
-          </h3>
-          <div class="space-y-6">
-            <div class="p-4 rounded-xl border border-slate-700-custom bg-slate-800-custom/50">
-              <h4 class="font-semibold text-slate-300">Bachelor of Science in Computer Science</h4>
-              <p class="text-sm text-amber-500-custom">University of Technology</p>
-              <p class="text-xs text-slate-500">2020 - 2024</p>
-              <p class="mt-2 text-sm text-slate-400-custom">Focused on software engineering, data structures, and web application development.</p>
+    <!-- Technical Skills -->
+    <section id="skills" class="section py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-4 font-serif">Technical Skills</h2>
+          <p class="text-muted-lavender">Distinguishing between technologies used, concepts understood, and areas currently learning</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Programming -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
+            <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">Programming</h3>
+            <div class="space-y-4">
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Python</span>
+                <span class="text-xs text-rose-silk font-semibold">Used</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Git and GitHub</span>
+                <span class="text-xs text-rose-silk font-semibold">Used</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI & ML -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
+            <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">AI &amp; Machine Learning</h3>
+            <div class="space-y-4">
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Machine Learning Fundamentals</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Deep Learning Fundamentals</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Computer Vision</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Image Segmentation</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Neural Networks</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>AI-Based Prototyping</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generative & Agentic AI -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
+            <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">Generative &amp; Agentic AI</h3>
+            <div class="space-y-4">
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Large Language Models</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Prompt Engineering</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Context Engineering</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>AI-Assisted Development</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Agentic AI Fundamentals</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>AI Agent Concepts</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Model Context Protocol (MCP)</span>
+                <span class="text-xs text-dusty-rose font-semibold">Learning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools & Platforms -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
+            <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">Tools &amp; Platforms</h3>
+            <div class="space-y-4">
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Streamlit</span>
+                <span class="text-xs text-soft-periwinkle font-semibold">Concept</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>GitHub</span>
+                <span class="text-xs text-rose-silk font-semibold">Used</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>ChatGPT</span>
+                <span class="text-xs text-dusty-rose font-semibold">Learning</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Gemini</span>
+                <span class="text-xs text-dusty-rose font-semibold">Learning</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Claude</span>
+                <span class="text-xs text-dusty-rose font-semibold">Learning</span>
+              </div>
+              <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+                <span>Perplexity</span>
+                <span class="text-xs text-dusty-rose font-semibold">Learning</span>
+              </div>
             </div>
           </div>
         </div>
 
+        <p class="mt-12 text-center text-sm text-muted-lavender max-w-xl mx-auto leading-relaxed">
+          I distinguish between technologies I have used, concepts I understand, and technologies I am currently learning. No arbitrary proficiency percentages — just honest representation of where I am in my journey.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-4 font-serif">Featured Projects</h2>
+          <p class="text-muted-lavender">A selection of academic, experimental, and personal work</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
+          <!-- Projects injected by TS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Currently Exploring -->
+    <section id="exploring" class="section bg-blue-velvet py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-6 font-serif">What I'm Exploring Right Now</h2>
+          <p class="text-muted-lavender">Actively learning and experimenting — not yet completed projects</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="chip px-4 py-2 rounded-full text-sm">Agentic AI</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">AI Agent Libraries</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">Multi-Agent Systems</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">Model Context Protocol (MCP)</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">LLM Architectures</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">Context Engineering</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">AI Memory Systems</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">AI-Assisted Software Development</div>
+          <div class="chip px-4 py-2 rounded-full text-sm">Prompt Engineering</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="section py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-4 font-serif">Achievements</h2>
+          <p class="text-muted-lavender">Recognition and participation</p>
+        </div>
+
         <div class="space-y-6">
-          <h3 class="text-xl font-bold text-slate-50-custom flex items-center gap-2">
-            <svg class="w-5 h-5 text-sky-400-custom" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-            Get in Touch
-          </h3>
-          <div class="space-y-4">
-            <div class="flex items-start gap-3">
-              <div class="w-7 h-7 rounded bg-slate-700-custom flex items-center justify-center shrink-0 mt-0.5 text-sky-400-custom">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-              </div>
-              <div>
-                <p class="text-sm text-slate-300">Email</p>
-                <p class="text-sm text-slate-500">bharvadnidhi9@example.com</p>
-              </div>
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
+            <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18 18L12 17.76L6 18L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
             </div>
-            <div class="flex items-start gap-3">
-              <div class="w-7 h-7 rounded bg-slate-700-custom flex items-center justify-center shrink-0 mt-0.5 text-sky-400-custom">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-              </div>
-              <div>
-                <p class="text-sm text-slate-300">Location</p>
-                <p class="text-sm text-slate-500">Ahmedabad, Gujarat, India</p>
-              </div>
+            <div>
+              <h4 class="text-lg font-bold text-silk-white mb-1">Inspire Award — GDI Hackathon</h4>
+              <p class="text-muted-lavender text-sm">For SafePulse, a Zero-Data Smart Wearable Compiler prototype for women's safety.</p>
             </div>
-            <div class="flex items-start gap-3">
-              <div class="w-7 h-7 rounded bg-slate-700-custom flex items-center justify-center shrink-0 mt-0.5 text-sky-400-custom">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-              </div>
-              <div>
-                <p class="text-sm text-slate-300">Availability</p>
-                <p class="text-sm text-slate-500">Open to new opportunities</p>
-              </div>
+          </div>
+
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
+            <div class="w-12 h-12 rounded bg-soft-periwinkle/20 text-soft-periwinkle flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6v-6h12v6zm0-8H6V9h12v2z"/></svg>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-silk-white mb-1">Smart India Hackathon Participation</h4>
+              <p class="text-muted-lavender text-sm">Through Project Spectre.</p>
+            </div>
+          </div>
+
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
+            <div class="w-12 h-12 rounded bg-muted-lavender/20 text-muted-lavender flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6v-4h12v4zm0-6H6V7h12v6z"/></svg>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-silk-white mb-1">AI-Based Flood Segmentation</h4>
+              <p class="text-muted-lavender text-sm">Academic project development in AI-based disaster management.</p>
+            </div>
+          </div>
+
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
+            <div class="w-12 h-12 rounded bg-dusty-rose/20 text-dusty-rose flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.34 1.06 4.39 2.57 5.83l-.99 3.55C5.69 19.5 7.95 21 10.28 21h3.45c2.33 0 4.59-1.5 5.27-3.86l-.99-3.55C16.94 13.39 18 11.34 18 9c0-3.87-3.13-7-7-7zm-3 13.33c0 .18-.02.36-.05.54l-.6 2.14A.36.36 0 0 1 8.29 19H6.5l2.23-3.27a1 1 0 0 1 .94-.67h1.94a1 1 0 0 1 .94.67L15.5 19h-1.79c-.32 0-.62-.15-.83-.41l-.6-2.14c-.03-.18-.05-.36-.05-.54 0-.62.51-1.13 1.13-1.13h1.47c.62 0 1.13.51 1.13 1.13 0 .18-.02.36-.05.54L14.4 19h-2.81l1.28-1.88a.37.37 0 0 1 .34-.23h1.47c.62 0 1.13-.51 1.13-1.13 0-3.87-3.13-7-7-7-3.87 0-7 3.13-7 7 0 .62.51 1.13 1.13 1.13h1.47c.62 0 1.13-.51 1.13-1.13 0-.18-.02-.36-.05-.54l-1.19-4.28H8.12c.62 0 1.13.51 1.13 1.13 0 .18-.02.36-.05.54L7 18.33c0 .62-.51 1.13-1.13 1.13H6c-.62 0-1.13-.51-1.13-1.13 0-3.87 3.13-7 7-7m4.88-5.34L12 10.98l-1.88 2.76z"/></svg>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-silk-white mb-1">Independent Experimentation</h4>
+              <p class="text-muted-lavender text-sm">Personal project building and continuous technical documentation.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="page max-w-7xl mx-auto px-6 py-20">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-        <div>
-          <h2 class="text-3xl font-bold text-slate-50-custom mb-2">Projects</h2>
-          <p class="text-slate-400-custom">A selection of work I've built and contributed to.</p>
-        </div>
-        <div class="flex flex-wrap gap-2" id="project-filters">
-          <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border bg-amber-500-custom text-slate-900-custom border-amber-500-custom shadow-amber" data-filter="all">All</button>
-          <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-slate-700-custom text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom hover:border-slate-500 transition-colors" data-filter="React">React</button>
-          <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-slate-700-custom text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom hover:border-slate-500 transition-colors" data-filter="Full Stack">Full Stack</button>
-          <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-slate-700-custom text-slate-400-custom hover:bg-slate-800-custom hover:text-slate-50-custom hover:border-slate-500 transition-colors" data-filter="Tools">Tools</button>
-        </div>
-      </div>
+    <!-- Learning Philosophy -->
+    <section id="philosophy" class="section py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="p-12 rounded-2xl border-2 border-rose-silk bg-blue-velvet text-center relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-px bg-rose-silk/30"></div>
+          <div class="absolute bottom-0 right-0 w-full h-px bg-rose-silk/30"></div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
-        <!-- Projects injected by TS -->
+          <div class="text-rose-silk text-xs font-bold tracking-widest uppercase mb-6">Learning Philosophy</div>
+          <div class="flex flex-col items-center justify-center gap-4 mb-8">
+            <div class="w-10 h-10 rounded-full border-2 border-rose-silk flex items-center justify-center text-rose-silk font-bold text-lg">UNDERSTAND</div>
+            <div class="w-10 h-10 rounded-full border-2 border-soft-periwinkle flex items-center justify-center text-soft-periwinkle font-bold text-lg">EXPERIMENT</div>
+            <div class="w-10 h-10 rounded-full border-2 border-dusty-rose flex items-center justify-center text-dusty-rose font-bold text-lg">BUILD</div>
+          </div>
+          <blockquote class="text-xl text-silk-white font-serif italic leading-relaxed mb-6">
+            "I believe the best way to understand technology is to build with it. I prefer learning concepts deeply, questioning how things work, testing ideas, understanding failures, and improving through implementation."
+          </blockquote>
+          <p class="text-muted-lavender text-sm">
+            A cycle of curiosity, hands-on experimentation, and practical application.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="page max-w-7xl mx-auto px-6 py-20">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl font-bold text-slate-50-custom mb-4">Skills</h2>
-        <p class="text-slate-400-custom">Technologies and tools I work with.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 rounded-2xl border border-slate-700-custom bg-slate-800-custom/50 flex flex-col">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded bg-amber-500-custom/10 text-amber-400 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-50-custom">Frontend</h3>
-          </div>
-          <div class="grid grid-cols-2 gap-3 flex-1">
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">React</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 90%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">90%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">TypeScript</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 85%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">85%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Tailwind CSS</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 88%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">88%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0 4a2 2 0 100 4m0 4a2 2 0 100 4m0 4a2 2 0 100 4m0 4a2 2 0 100 4"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">JavaScript</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 92%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">92%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">HTML5</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 90%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">90%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">CSS3</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 85%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">85%</span>
-            </div>
-          </div>
+    <!-- Beyond Technology -->
+    <section id="beyond" class="section bg-blue-velvet py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-6 font-serif">Beyond Technology</h2>
+          <p class="text-muted-lavender">Curiosity and multidisciplinary learning</p>
         </div>
 
-        <div class="p-6 rounded-2xl border border-slate-700-custom bg-slate-800-custom/50 flex flex-col">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded bg-amber-500-custom/10 text-amber-400 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-50-custom">Backend &amp; Database</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 text-center">
+            <svg class="w-8 h-8 text-rose-silk mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 8.068 9.246 9.068 7 9.5c-2.657.505-3.508 2.125-3.21 3.99.297 1.873 1.595 3.392 3.43 4.043 1.833.652 3.568.782 5.222.554 1.655-.225 2.98-1.026 3.595-2.418.614-1.39.067-2.921-.881-4.124-.943-1.195-1.958-1.692-3.07-1.946-.743-.164-1.472-.226-2.167-.17M15 15.551c-.033.254-.072.497-.118.733a1 1 0 01-.151.248l-.12.091a2 2 0 01-.27.178l-.106.074a3 3 0 01-.414.239c-.127.063-.255.12-.384.17q-.16.064-.321.123a6 6 0 01-.742.273c-.126.04-.252.08-.379.119a9 9 0 01-.556.148c-.148.034-.298.06-.447.089a11 11 0 01-.575.078c-.18.035-.359.06-.536.088a16 16 0 01-.632.082c-.187.03-.373.051-.559.074a24 24 0 01-.636.066c-.192.026-.384.043-.575.062a42 42 0 01-.577.052c-.185.02-.37.033-.554.048a70 70 0 01-1.07.074c-.265.02-.53.032-.795.043a100 100 0 01-1.196.038c-.29.012-.58.019-.87.018a157 157 0 01-2.152-.002c-.332-.001-.663-.008-.994-.015a250 250 0 01-1.583-.024c-.376-.01-.751-.02-1.126-.035a500 500 0 01-2.15-.058c-.429-.013-.856-.028-1.283-.047a1000 1000 0 01-2.634-.084c-.51-.018-1.018-.038-1.525-.066a2500 2500 0 01-3.05-.12c-.61-.03-1.216-.066-1.821-.106a5000 5000 0 01-2.859-.163c-.677-.047-1.35-.096-2.019-.162a10000 10000 0 01-3.42-.246c-.672-.052-1.342-.106-2.008-.174a50000 50000 0 01-3.282-.234c-.657-.052-1.311-.107-1.961-.174q-.65-.066-1.294-.143a100000 100000 0 01-2.362-.212c-.702-.068-1.399-.14-2.094-.224a500000 500000 0 01-3.143-.269c-.748-.069-1.492-.142-2.23-.228c-.747-.087-1.49-.18-2.232-.285a1000000 1000000 0 01-2.956-.313c-.692-.077-1.381-.159-2.067-.251a1e7 1e7 0 01-2.737-.283c-.764-.086-1.522-.177-2.279-.282a1e8 1e8 0 01-2.875-.303c-.739-.082-1.474-.17-2.207-.265a1e9 1e9 0 01-2.924-.301c-.729-.078-1.454-.162-2.177-.254a1e10 1e10 0 01-3.196-.314c-.758-.079-1.511-.163-2.263-.256a1e11 1e11 0 01-3.635-.311c-.777-.067-1.55-.138-2.321-.217a1e12 1e12 0 01-4.274-.307c-.794-.058... (truncated)</svg>
+            <h4 class="text-lg font-bold text-silk-white mb-3 font-serif">Creative Experimentation</h4>
+            <p class="text-muted-lavender text-sm leading-relaxed">Turning random ideas into small experiments and exploring what's possible.</p>
           </div>
-          <div class="grid grid-cols-2 gap-3 flex-1">
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-4 4zm5 6a1 1 0 100-2 1 1 0 000 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Node.js</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 78%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">78%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Express</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 75%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">75%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 012-2h10a2 2 0 012 2v4a2 2 0 01-2 2H7a2 2 0 01-2-2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">MongoDB</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 70%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">70%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">PostgreSQL</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 72%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">72%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">REST APIs</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 80%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">80%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Firebase</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 68%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">68%</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="p-6 rounded-2xl border border-slate-700-custom bg-slate-800-custom/50 flex flex-col">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded bg-amber-500-custom/10 text-amber-400 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-50-custom">Tools &amp; DevOps</h3>
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 text-center">
+            <svg class="w-8 h-8 text-soft-periwinkle mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <h4 class="text-lg font-bold text-silk-white mb-3 font-serif">Multiple Disciplines</h4>
+            <p class="text-muted-lavender text-sm leading-relaxed">Connecting technology with everyday experiences across different fields.</p>
           </div>
-          <div class="grid grid-cols-2 gap-3 flex-1">
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Git &amp; GitHub</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 85%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">85%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Vite</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 82%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">82%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.324 1.324 0 012.153 2.033c.176.43.095 1.008-.315 1.195l-1.662.757a.35.35 0 00-.164.29l.314 1.646a.35.35 0 00.516.315l1.683-.767a.35.35 0 00.316-.516L17.67 8.295a.35.35 0 01.517-.164c.253.559.272 1.055-.102 1.438l-.746.747zm-7.286.296a1.324 1.324 0 00-2.153-2.033c-.426 1.756-2.924 1.756-3.35 0a1.324 1.324 0 01-2.153 2.033c-.176.43-.095 1.008.315 1.195l1.662-.757a.35.35 0 00.164-.29l-.314-1.646a.35.35 0 00-.516-.315L1.244 8.295a.35.35 0 01-.316.516l-.746.747c.374.383.571.879.102 1.438a.35.35 0 00-.516.315l-.314-1.646a.35.35 0 01-.164-.29L1.244 6.473c-.43-.176-.35-.752.102-1.083zM12 18.5a1 1 0 100-2 1 1 0 000 2z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">Docker</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 60%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">60%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-sky-400/20 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">GitHub Actions</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 70%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">70%</span>
-            </div>
-            <div class="skill-card p-3 rounded-lg border border-slate-700-custom bg-slate-900-custom text-center">
-              <div class="w-8 h-8 rounded bg-amber-500-custom/20 text-amber-500-custom flex items-center justify-center mx-auto mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              </div>
-              <div class="text-xs font-semibold text-slate-300 mb-1">GitHub Pages</div>
-              <div class="w-full h-1 bg-slate-700-custom rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full" style="width: 88%"></div>
-              </div>
-              <span class="text-[10px] text-slate-500">88%</span>
-            </div>
+
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 text-center">
+            <svg class="w-8 h-8 text-dusty-rose mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.948 15H11a8.999 8.999 0 00-4.899-11.945zM11 3.055v9.535m0 0a8.997 8.997 0 01-4.899-11.945A8.997 8.997 0 0111 3.055zM16.586 8.414a2 2 0 012.828 0l2.828 2.828a2 2 0 010 2.828l-2.828 2.828a2 2 0 01-2.828 0l-2.828-2.828a2 2 0 010-2.828l2.828-2.828z"/></svg>
+            <h4 class="text-lg font-bold text-silk-white mb-3 font-serif">Content Creation</h4>
+            <p class="text-muted-lavender text-sm leading-relaxed">Documenting my learning journey and sharing discoveries along the way.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="page max-w-3xl mx-auto px-6 py-20">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold text-slate-50-custom mb-4">Contact Me</h2>
-        <p class="text-slate-400-custom">Have a question or a project idea? I'd love to hear from you.</p>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-12">
-        <div class="space-y-6">
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded bg-slate-800-custom border border-slate-700-custom flex items-center justify-center shrink-0 text-amber-500-custom">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-            </div>
-            <div>
-              <p class="text-sm font-medium text-slate-300">Email</p>
-              <p class="text-sm text-slate-500">bharvadnidhi9@example.com</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded bg-slate-800-custom border border-slate-700-custom flex items-center justify-center shrink-0 text-amber-500-custom">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 011.168.84l.724 1.447a1 1 0 01-.158 1.472l-.724 1.447A1 1 0 016.44 11H3a2 2 0 01-2-2v-6zm0 0v6m0 0h13.28a1 1 0 001.168-.84l.724-1.447A1 1 0 0114.44 5H3z"></path></svg>
-            </div>
-            <div>
-              <p class="text-sm font-medium text-slate-300">Phone</p>
-              <p class="text-sm text-slate-500">+1 234 567 8900</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded bg-slate-800-custom border border-slate-700-custom flex items-center justify-center shrink-0 text-amber-500-custom">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-            </div>
-            <div>
-              <p class="text-sm font-medium text-slate-300">Location</p>
-              <p class="text-sm text-slate-500">Ahmedabad, Gujarat, India</p>
-            </div>
-          </div>
+    <section id="contact" class="section py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-6 font-serif">Have an Interesting Idea? Let's Connect.</h2>
+          <p class="text-muted-lavender text-lg mb-10">
+            I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.
+          </p>
         </div>
 
-        <div class="p-8 rounded-2xl border border-slate-700-custom bg-slate-800-custom/50 backdrop-blur-sm">
-          <form id="contact-form" class="space-y-5">
-            <div class="grid md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-medium text-slate-300 mb-1.5">Full Name</label>
-                <input name="name" type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-600 text-slate-50 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="John Doe" />
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Contact details -->
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.5-2-1.5-2.5S18.5 3 17 3H7c-1.5 0-3 .5-3.5 1.5S1 4.5 1 6v2c0 .5.5 1 1 1h12c.5 0 1-.5 1-1V6zM2 13h20v6c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-6zm4-2h14v-2H6v2z"/></svg>
               </div>
               <div>
-                <label class="block text-sm font-medium text-slate-300 mb-1.5">Email Address</label>
-                <input name="email" type="email" required class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-600 text-slate-50 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="john@example.com" />
+                <p class="text-sm font-medium text-silk-white mb-1">GitHub</p>
+                <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="text-sm text-rose-silk hover:underline">github.com/bharvadnidhi9</a>
               </div>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Subject</label>
-              <input name="subject" type="text" class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-600 text-slate-50 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="Project inquiry" />
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.779-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm4.47-1.75h-3v11h3v-11zm7.975-1.182c-.18-.427-.64-1.008-1.13-1.19.491-.178.982-.299 1.481-.299 1.949 0 3.57 1.357 3.57 3.04v1.443c0 1.684-1.621 3.039-3.583 3.039-1.923 0-2.551-.92-2.859-2.167H13v1.328c0 1.092-.59 1.842-1.37 1.842-0.77 0-1.326-.652-1.326-1.541V9.5h1.873c.346 0 .679-.113.897-.317.654-.608.72-1.568.182-2.361h-.018l-.011-.014c-.79-1.196-1.886-1.923-3.217-1.923-2.303 0-3.868 1.491-3.868 3.303v1.428c0 1.083-.37 1.896-.99 2.34-.463.332-.811.784-.965 1.353-.076.284-.109.589-.109.925v2.8h3.272v-2.8c0-.508.208-.892.636-1.152.602-.366 1.084-.634 1.584-.634 1.031 0 1.632.721 1.632 1.722v2.843h3.567V9.5c0-2.107 1.042-3.639 3.267-3.639 1.82 0 3.003 1.19 3.214 2.281.087.449.134.913.134 1.355v3.24c0 1.688-1.395 3.05-3.42 3.05-1.666 0-2.438-.866-2.837-2.018h-.016c-.192-.54-.67-.959-1.292-.959-.872 0-1.48.829-1.48 1.719v2.25H9v-8.76h1.667c.444 0 .804-.332.95-.763.262-.772.192-1.746-.472-2.561-.643-.784-1.49-1.239-2.39-1.239-1.733 0-2.886 1.188-2.886 2.748v1.395c0 .61.296 1.055.662 1.293l.012.008c.494.326.869.622 1.134.867.229.212.341.472.341.77v2.919H6v-2.919c0-1.031.628-1.711 1.326-1.711.633 0 1.145.661 1.145 1.54V19h-3.25v-11h3.437c.292 0 .61-.125.841-.367.552-.578.649-1.557.224-2.382-.736-1.444-1.894-2.332-3.356-2.332-2.089 0-3.506 1.338-3.506 3.002v2.076c0 .951.372 1.715.959 2.245.436.394.803.939.962 1.59.078.322.117.658.117 1.034v2.843H13v-9h3.668c.316 0 .635-.127.858-.366l.001-.001c.647-.646.827-1.689.353-2.537-.735-1.32-1.875-2.111-3.271-2.111-2.045 0-3.418 1.334-3.418 2.976v2.091c0 .825.421 1.485.971 1.947l.002.002c.468.394.713.897.713 1.457v2.859H13z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-silk-white mb-1">LinkedIn</p>
+                <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="text-sm text-rose-silk hover:underline">linkedin.com/in/nidhi-bharvad-0520a1366</a>
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Message</label>
-              <textarea name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-600 text-slate-50 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all resize-none" placeholder="Tell me about your project..."></textarea>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-silk-white mb-1">Email</p>
+                <a href="mailto:bharvadnidhi11@gmail.com" class="text-sm text-rose-silk hover:underline">bharvadnidhi11@gmail.com</a>
+              </div>
             </div>
-            <button type="submit" id="submit-btn" class="w-full px-6 py-3.5 rounded-lg font-semibold text-center bg-amber-500-custom text-slate-900-custom shadow-amber hover:bg-[#d97706] transition-colors flex items-center justify-center gap-2">Send Message</button>
-          </form>
-          <div id="contact-feedback" class="mt-6 hidden text-center">
-            <div class="w-12 h-12 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+
+          <!-- Contact form -->
+          <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
+            <form id="contact-form" class="space-y-5">
+              <div class="grid md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-medium text-muted-lavender mb-1.5">Full Name</label>
+                  <input name="name" type="text" required class="w-full px-4 py-3 rounded-lg bg-midnight-velvet border border-muted-lavender text-silk-white placeholder-muted-lavender focus:outline-none focus:border-rose-silk focus:ring-1 focus:ring-rose-silk transition-all" placeholder="Your name" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-muted-lavender mb-1.5">Email Address</label>
+                  <input name="email" type="email" required class="w-full px-4 py-3 rounded-lg bg-midnight-velvet border border-muted-lavender text-silk-white placeholder-muted-lavender focus:outline-none focus:border-rose-silk focus:ring-1 focus:ring-rose-silk transition-all" placeholder="you@example.com" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-muted-lavender mb-1.5">Subject</label>
+                <input name="subject" type="text" class="w-full px-4 py-3 rounded-lg bg-midnight-velvet border border-muted-lavender text-silk-white placeholder-muted-lavender focus:outline-none focus:border-rose-silk focus:ring-1 focus:ring-rose-silk transition-all" placeholder="Project idea..." />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-muted-lavender mb-1.5">Message</label>
+                <textarea name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-midnight-velvet border border-muted-lavender text-silk-white placeholder-muted-lavender focus:outline-none focus:border-rose-silk focus:ring-1 focus:ring-rose-silk transition-all resize-none" placeholder="Tell me about your idea..."></textarea>
+              </div>
+              <button type="submit" id="submit-btn" class="w-full px-6 py-3.5 btn-primary rounded-xl font-semibold flex items-center justify-center gap-2">Send Message</button>
+            </form>
+            <div id="contact-feedback" class="mt-6 hidden text-center">
+              <div class="w-12 h-12 rounded-full bg-rose-silk/20 text-rose-silk flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <h3 class="text-lg font-bold text-silk-white mb-2">Message sent!</h3>
+              <p class="text-sm text-muted-lavender mb-6">Thanks for reaching out. I'll get back to you soon.</p>
+              <button onclick="resetContactForm()" class="px-6 py-2 rounded-lg text-sm font-medium text-rose-silk hover:text-dusty-rose transition-colors">Send another message</button>
             </div>
-            <h3 class="text-lg font-bold text-slate-50-custom mb-2">Message sent!</h3>
-            <p class="text-sm text-slate-400-custom mb-6">Thanks for reaching out. I'll get back to you soon.</p>
-            <button onclick="resetContactForm()" class="px-6 py-2 rounded-lg text-sm font-medium text-amber-500-custom hover:text-amber-400 transition-colors">Send another message</button>
           </div>
         </div>
       </div>
@@ -592,30 +970,32 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-700-custom bg-slate-900-custom">
+  <footer class="border-t border-blue-velvet bg-midnight-velvet mt-auto">
     <div class="px-6 py-10 md:flex md:items-center md:justify-between gap-6">
       <div class="flex items-center gap-2 mb-6 md:mb-0">
-        <div class="w-7 h-7 rounded bg-amber-500-custom flex items-center justify-center">
-          <span class="text-[9px] font-bold text-slate-900-custom">N</span>
+        <div class="w-7 h-7 rounded bg-rose-silk flex items-center justify-center">
+          <span class="text-[9px] font-bold text-midnight-velvet">N</span>
         </div>
-        <span class="font-bold text-lg tracking-tight text-slate-50-custom">bharvadnidhi9<span class="text-amber-500-custom">.dev</span></span>
+        <span class="font-bold text-lg tracking-tight text-silk-white">Nidhi Bharvad</span>
       </div>
 
       <div class="flex flex-col md:flex-row items-center gap-4 text-sm">
-        <div class="flex items-center gap-6 text-slate-400-custom">
-          <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400-custom transition-colors">GitHub</a>
-          <a href="https://linkedin.com/in/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400-custom transition-colors">LinkedIn</a>
-          <a href="https://x.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400-custom transition-colors">X</a>
-          <a href="mailto:bharvadnidhi9@example.com" class="hover:text-sky-400-custom transition-colors">Email</a>
+        <div class="flex items-center gap-6 text-muted-lavender">
+          <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="hover:text-rose-silk transition-colors">GitHub</a>
+          <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="hover:text-rose-silk transition-colors">LinkedIn</a>
+          <a href="mailto:bharvadnidhi11@gmail.com" class="hover:text-rose-silk transition-colors">Email</a>
         </div>
         <div class="w-full md:w-auto flex flex-col md:flex-row md:items-center gap-2 mt-4 md:mt-0">
-          <a href="#projects" onclick="router.navigate('projects')" class="text-sm text-slate-400-custom hover:text-sky-400-custom transition-colors">View Projects</a>
-          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 text-sm text-slate-400-custom hover:text-amber-500-custom transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Download Resume</a>
+          <a href="#projects" onclick="router.navigate('projects')" class="text-sm text-muted-lavender hover:text-rose-silk transition-colors">View Projects</a>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 text-sm text-muted-lavender hover:text-rose-silk transition-colors">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+            Download Resume
+          </a>
         </div>
       </div>
 
-      <p class="mt-8 md:mt-0 text-xs text-slate-600">
-        &copy; <span id="year"></span> bharvadnidhi9. Built with TypeScript &amp; Tailwind CSS.
+      <p class="mt-8 md:mt-0 text-xs text-muted-lavender">
+        &copy; <span id="year"></span> Nidhi Bharvad. Built with TypeScript &amp; Tailwind CSS.
       </p>
     </div>
   </footer>
