@@ -34,26 +34,25 @@
             'flutter': 'flutter 2s ease-in-out infinite',
             'buzz': 'buzz 3s ease-in-out infinite',
             'crawl': 'crawl 4s ease-in-out infinite',
-            'drift': 'drift 6s ease-in-out infinite',
           },
           keyframes: {
             sway: {
-              '0%, 100%': { transform: 'rotate(-2deg)' },
-              '50%': { transform: 'rotate(2deg)' },
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
             },
             float: {
               '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-12px)' },
+              '50%': { transform: 'translateY(-10px)' },
             },
             glow: {
               '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-              '50%': { opacity: '1', transform: 'scale(1.2)' },
+              '50%': { opacity: '1', transform: 'scale(1.3)' },
             },
             flutter: {
               '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
-              '25%': { transform: 'translateY(-8px) rotate(10deg)' },
-              '50%': { transform: 'translateY(0) rotate(-10deg)' },
-              '75%': { transform: 'translateY(-6px) rotate(10deg)' },
+              '25%': { transform: 'translateY(-8px) rotate(12deg)' },
+              '50%': { transform: 'translateY(0) rotate(-12deg)' },
+              '75%': { transform: 'translateY(-6px) rotate(12deg)' },
             },
             buzz: {
               '0%, 100%': { transform: 'translate(0, 0)' },
@@ -62,13 +61,7 @@
             },
             crawl: {
               '0%, 100%': { transform: 'translateX(0)' },
-              '50%': { transform: 'translateX(10px)' },
-            },
-            drift: {
-              '0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
-              '25%': { transform: 'translate(8px, -6px) rotate(2deg)' },
-              '50%': { transform: 'translate(-4px, 8px) rotate(-2deg)' },
-              '75%': { transform: 'translate(6px, -4px) rotate(1deg)' },
+              '50%': { transform: 'translateX(12px)' },
             },
           },
         },
@@ -180,20 +173,19 @@
       border-width: 0;
     }
 
-    /* Pixel garden - isometric 2.5D */
+    /* Pixel garden - crisp isometric 2.5D pixel art */
     .pixel-garden {
       position: relative;
       width: 100%;
-      max-width: 380px;
-      height: 380px;
+      max-width: 400px;
+      height: 400px;
       margin: 0 auto;
-      overflow: visible;
     }
 
     @media (max-width: 1023px) {
       .pixel-garden {
-        max-width: 260px;
-        height: 260px;
+        max-width: 280px;
+        height: 280px;
       }
     }
 
@@ -202,6 +194,7 @@
       height: 100%;
       display: block;
       overflow: visible;
+      shape-rendering: crispEdges;
     }
 
     .garden-item {
@@ -210,43 +203,39 @@
     }
 
     .garden-item:hover {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 10px rgba(217, 166, 181, 0.5));
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 12px rgba(217, 166, 181, 0.6));
     }
 
     .garden-item:focus {
-      outline: 2px solid var(--rs);
+      outline: 3px solid var(--rs);
       outline-offset: 4px;
-      transform: scale(1.15);
+      transform: scale(1.2);
     }
 
     .garden-tooltip {
       position: absolute;
       background: var(--bv);
       color: var(--sw);
-      border: 1px solid var(--rs);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      border: 2px solid var(--rs);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-family: 'Inter', sans-serif;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s ease, visibility 0.2s ease;
-      z-index: 50;
+      z-index: 100;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      max-width: 260px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      max-width: 280px;
       text-align: center;
     }
 
     .garden-tooltip.visible {
       opacity: 1;
       visibility: visible;
-    }
-
-    .pixel-art {
-      image-rendering: pixelated;
     }
 
     /* Skill tags */
@@ -293,18 +282,6 @@
       border: 1px solid rgba(217, 166, 181, 0.3);
     }
 
-    /* Blog card */
-    .blog-card {
-      background: var(--bv);
-      border: 1px solid var(--ml);
-      transition: all 0.3s ease;
-    }
-
-    .blog-card:hover {
-      border-color: var(--rs);
-      transform: translateY(-4px);
-    }
-
     /* About section grid */
     .about-grid {
       display: grid;
@@ -314,7 +291,7 @@
 
     @media (min-width: 1024px) {
       .about-grid {
-        grid-template-columns: 1fr 320px;
+        grid-template-columns: 1fr 340px;
         gap: 4rem;
       }
     }
@@ -336,11 +313,11 @@
   <a href="#home" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-6 focus:py-2 focus:bg-rose-silk focus:text-midnight-velvet focus:rounded focus:font-bold">Skip to content</a>
 
   <!-- Navbar -->
-  <nav class="sticky top-0 z-50 bg-midnight-velvet/90 backdrop-blur-md border-b border-blue-velvet">
+  <nav class="sticky top-0 z-50 bg-midnight-velvet/95 backdrop-blur-md border-b border-blue-velvet">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2 cursor-pointer focus-visible-ring" onclick="router.navigate('home')" role="button" tabindex="0" aria-label="Go to home">
-        <div class="w-8 h-8 rounded bg-rose-silk flex items-center justify-center shadow-[0_0_15px_rgba(217,166,181,0.4)]">
-          <span class="text-[10px] font-bold text-midnight-velvet">N</span>
+        <div class="w-9 h-9 rounded bg-rose-silk flex items-center justify-center shadow-[0_0_20px_rgba(217,166,181,0.5)]">
+          <span class="text-[11px] font-bold text-midnight-velvet">N</span>
         </div>
         <span class="font-bold text-xl tracking-tight text-silk-white">Nidhi Bharvad</span>
       </div>
@@ -419,7 +396,7 @@
         <!-- Pixel Garden -->
         <div class="relative flex items-center justify-center">
           <div class="pixel-garden" aria-label="Interactive pixel garden representing curiosity, learning, creativity, and building" role="region">
-            <svg class="garden-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pixel art isometric garden with flowers, butterflies, bees, fireflies, and ladybugs">
+            <svg class="garden-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pixel art isometric garden with flowers, butterflies, bees, fireflies, and ladybugs">
               <defs>
                 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
@@ -431,165 +408,188 @@
               </defs>
 
               <!-- Isometric ground -->
-              <path d="M 20 280 L 180 200 L 340 280 L 180 360 Z" fill="#191A32" />
-              <path d="M 20 280 L 180 200 L 340 280" fill="none" stroke="#292A50" stroke-width="3" />
+              <path d="M 20 300 L 200 220 L 380 300 L 200 380 Z" fill="#191A32" />
+              <path d="M 20 300 L 200 220 L 380 300" fill="none" stroke="#292A50" stroke-width="4" />
 
-              <!-- Soil -->
-              <path d="M 20 280 L 180 200 L 340 280 L 20 340 Z" fill="#2a2a4a" />
-              <path d="M 180 200 L 340 280 L 340 340 L 180 260 Z" fill="#2a2a4a" />
+              <!-- Soil layers -->
+              <path d="M 20 300 L 200 220 L 380 300 L 20 360 Z" fill="#2a2a4a" />
+              <path d="M 200 220 L 380 300 L 380 360 L 200 280 Z" fill="#2a2a4a" />
 
-              <!-- Grass patches -->
-              <path d="M 40 260 L 60 250 L 80 260 Z" fill="#3a3a5a" />
-              <path d="M 300 260 L 320 250 L 340 260 Z" fill="#3a3a5a" />
-              <path d="M 160 220 L 180 210 L 200 220 Z" fill="#3a3a5a" />
+              <!-- Grass pixels -->
+              <rect x="50" y="270" width="12" height="12" fill="#3a3a5a" />
+              <rect x="70" y="272" width="12" height="12" fill="#3a3a5a" />
+              <rect x="330" y="270" width="12" height="12" fill="#3a3a5a" />
+              <rect x="310" y="272" width="12" height="12" fill="#3a3a5a" />
+              <rect x="180" y="230" width="12" height="12" fill="#3a3a5a" />
+              <rect x="200" y="232" width="12" height="12" fill="#3a3a5a" />
 
-              <!-- FLOWERS -->
-              <!-- Flower 1 -->
+              <!-- Pixel Flowers -->
+              <!-- Flower 1 - Rose Silk -->
               <g class="garden-item" id="flower-1" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
-                <ellipse cx="80" cy="230" rx="6" ry="4" fill="#B97891" />
-                <ellipse cx="80" cy="224" rx="6" ry="4" fill="#B97891" />
-                <ellipse cx="84" cy="227" rx="6" ry="4" fill="#B97891" />
-                <ellipse cx="76" cy="227" rx="6" ry="4" fill="#B97891" />
-                <circle cx="80" cy="227" r="3" fill="#8886B5" />
-                <animateTransform attributeName="transform" type="rotate" values="-2 80 260; 2 80 260; -2 80 260" dur="3s" repeatCount="indefinite" />
+                <!-- Petals -->
+                <rect x="84" y="230" width="10" height="10" fill="#B97891" />
+                <rect x="84" y="218" width="10" height="10" fill="#B97891" />
+                <rect x="94" y="224" width="10" height="10" fill="#B97891" />
+                <rect x="74" y="224" width="10" height="10" fill="#B97891" />
+                <!-- Center -->
+                <rect x="88" y="228" width="4" height="4" fill="#8886B5" />
+                <!-- Stem -->
+                <rect x="88" y="240" width="4" height="24" fill="#3a3a5a" />
+                <animateTransform attributeName="transform" type="rotate" values="-3 90 280; 3 90 280; -3 90 280" dur="3s" repeatCount="indefinite" />
               </g>
 
-              <!-- Flower 2 -->
+              <!-- Flower 2 - Soft Periwinkle -->
               <g class="garden-item" id="flower-2" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
-                <ellipse cx="290" cy="240" rx="5" ry="3" fill="#8886B5" />
-                <ellipse cx="290" cy="234" rx="5" ry="3" fill="#8886B5" />
-                <ellipse cx="294" cy="237" rx="5" ry="3" fill="#8886B5" />
-                <ellipse cx="286" cy="237" rx="5" ry="3" fill="#8886B5" />
-                <circle cx="290" cy="237" r="2.5" fill="#D9A6B5" />
-                <animateTransform attributeName="transform" type="rotate" values="2 290 270; -2 290 270; 2 290 270" dur="4s" repeatCount="indefinite" />
+                <rect x="284" y="240" width="9" height="9" fill="#8886B5" />
+                <rect x="284" y="228" width="9" height="9" fill="#8886B5" />
+                <rect x="293" y="234" width="9" height="9" fill="#8886B5" />
+                <rect x="275" y="234" width="9" height="9" fill="#8886B5" />
+                <rect x="288" y="238" width="3" height="3" fill="#D9A6B5" />
+                <rect x="288" y="250" width="4" height="22" fill="#3a3a5a" />
+                <animateTransform attributeName="transform" type="rotate" values="3 290 280; -3 290 280; 3 290 280" dur="4s" repeatCount="indefinite" />
               </g>
 
-              <!-- Flower 3 -->
+              <!-- Flower 3 - Dusty Rose -->
               <g class="garden-item" id="flower-3" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
-                <ellipse cx="140" cy="250" rx="4" ry="3" fill="#B97891" />
-                <ellipse cx="140" cy="244" rx="4" ry="3" fill="#B97891" />
-                <ellipse cx="143" cy="247" rx="4" ry="3" fill="#B97891" />
-                <ellipse cx="137" cy="247" rx="4" ry="3" fill="#B97891" />
-                <circle cx="140" cy="247" r="2" fill="#8886B5" />
-                <animateTransform attributeName="transform" type="rotate" values="-1 140 270; 1 140 270; -1 140 270" dur="3.5s" repeatCount="indefinite" />
+                <rect x="134" y="250" width="8" height="8" fill="#B97891" />
+                <rect x="134" y="240" width="8" height="8" fill="#B97891" />
+                <rect x="142" y="244" width="8" height="8" fill="#B97891" />
+                <rect x="126" y="244" width="8" height="8" fill="#B97891" />
+                <rect x="138" y="248" width="3" height="3" fill="#F4EDF1" />
+                <rect x="138" y="258" width="4" height="20" fill="#3a3a5a" />
+                <animateTransform attributeName="transform" type="rotate" values="-2 140 290; 2 140 290; -2 140 290" dur="3.5s" repeatCount="indefinite" />
               </g>
 
               <!-- Mushrooms -->
               <g>
-                <ellipse cx="170" cy="265" rx="10" ry="5" fill="#D9A6B5" />
-                <ellipse cx="170" cy="263" rx="8" ry="2.5" fill="#F4EDF1" opacity="0.7" />
-                <rect x="165" y="265" width="10" height="6" fill="#3a3a5a" />
+                <rect x="168" y="264" width="16" height="10" fill="#D9A6B5" rx="4" />
+                <rect x="172" y="262" width="12" height="4" fill="#F4EDF1" opacity="0.7" />
+                <rect x="174" y="274" width="8" height="8" fill="#3a3a5a" />
               </g>
               <g>
-                <ellipse cx="230" cy="262" rx="8" ry="4" fill="#B97891" />
-                <ellipse cx="230" cy="260" rx="6" ry="2" fill="#F4EDF1" opacity="0.7" />
-                <rect x="225" y="262" width="8" height="5" fill="#3a3a5a" />
+                <rect x="228" y="262" width="14" height="9" fill="#B97891" rx="4" />
+                <rect x="232" y="260" width="10" height="3" fill="#F4EDF1" opacity="0.7" />
+                <rect x="232" y="271" width="6" height="7" fill="#3a3a5a" />
+              </g>
+              <g>
+                <rect x="88" y="274" width="10" height="7" fill="#8886B5" rx="3" />
+                <rect x="92" y="272" width="6" height="3" fill="#F4EDF1" opacity="0.7" />
+                <rect x="92" y="281" width="4" height="6" fill="#3a3a5a" />
               </g>
 
-              <!-- BUTTERFLIES -->
+              <!-- Pixel Butterflies -->
               <!-- Butterfly 1 -->
               <g class="garden-item" id="butterfly-1" tabindex="0" role="button" aria-label="Butterfly — Creativity: I enjoy exploring ideas beyond conventional boundaries" aria-describedby="tooltip-butterfly">
-                <path d="M 220 190 Q 200 175 220 160 Q 240 175 220 190" fill="#B97891" opacity="0.9" />
-                <path d="M 220 190 Q 200 205 220 220 Q 240 205 220 190" fill="#D9A6B5" opacity="0.9" />
-                <circle cx="220" cy="190" r="2.5" fill="#191A32" />
-                <animateTransform attributeName="transform" type="translate" values="220,190; 225,185; 220,190; 215,195; 220,190" dur="4s" repeatCount="indefinite" />
-                <animateTransform attributeName="transform" type="rotate" values="-10 220 190; 10 220 190; -10 220 190" dur="2s" repeatCount="indefinite" />
+                <!-- Left wing -->
+                <rect x="214" y="194" width="12" height="6" fill="#B97891" rx="2" transform="rotate(-45 220 197)" />
+                <rect x="222" y="194" width="12" height="6" fill="#D9A6B5" rx="2" transform="rotate(45 228 197)" />
+                <!-- Right wing -->
+                <rect x="214" y="206" width="12" height="6" fill="#B97891" rx="2" transform="rotate(45 220 209)" />
+                <rect x="222" y="206" width="12" height="6" fill="#D9A6B5" rx="2" transform="rotate(-45 228 209)" />
+                <!-- Body -->
+                <rect x="226" y="198" width="3" height="14" fill="#191A32" />
+                <animateTransform attributeName="transform" type="translate" values="220,200; 226,194; 220,200; 214,206; 220,200" dur="4s" repeatCount="indefinite" />
+                <animateTransform attributeName="transform" type="rotate" values="-15 220 200; 15 220 200; -15 220 200" dur="2s" repeatCount="indefinite" />
               </g>
 
               <!-- Butterfly 2 -->
               <g class="garden-item" id="butterfly-2" tabindex="0" role="button" aria-label="Butterfly — Creativity: I enjoy exploring ideas beyond conventional boundaries" aria-describedby="tooltip-butterfly">
-                <path d="M 310 220 Q 290 205 310 190 Q 330 205 310 220" fill="#D9A6B5" opacity="0.9" />
-                <path d="M 310 220 Q 290 235 310 250 Q 330 235 310 220" fill="#B97891" opacity="0.9" />
-                <circle cx="310" cy="220" r="2.5" fill="#191A32" />
-                <animateTransform attributeName="transform" type="translate" values="310,220; 315,215; 310,220; 305,225; 310,220" dur="5s" repeatCount="indefinite" />
-                <animateTransform attributeName="transform" type="rotate" values="10 310 220; -10 310 220; 10 310 220" dur="2.5s" repeatCount="indefinite" />
+                <rect x="304" y="224" width="11" height="5" fill="#D9A6B5" rx="2" transform="rotate(-40 310 226)" />
+                <rect x="312" y="224" width="11" height="5" fill="#B97891" rx="2" transform="rotate(40 318 226)" />
+                <rect x="304" y="234" width="11" height="5" fill="#D9A6B5" rx="2" transform="rotate(40 310 236)" />
+                <rect x="312" y="234" width="11" height="5" fill="#B97891" rx="2" transform="rotate(-40 318 236)" />
+                <rect x="316" y="227" width="3" height="12" fill="#191A32" />
+                <animateTransform attributeName="transform" type="translate" values="310,230; 316,224; 310,230; 304,236; 310,230" dur="5s" repeatCount="indefinite" />
+                <animateTransform attributeName="transform" type="rotate" values="12 310 230; -12 310 230; 12 310 230" dur="2.5s" repeatCount="indefinite" />
               </g>
 
-              <!-- BEES -->
+              <!-- Pixel Bees -->
               <!-- Bee 1 -->
               <g class="garden-item" id="bee-1" tabindex="0" role="button" aria-label="Bee — Building and Consistency: I learn by turning concepts into practical experiments" aria-describedby="tooltip-bee">
-                <ellipse cx="160" cy="250" rx="7" ry="4" fill="#F4EDF1" />
-                <ellipse cx="160" cy="250" rx="7" ry="4" fill="none" stroke="#191A32" stroke-width="2" />
-                <circle cx="160" cy="248" r="2.5" fill="#191A32" />
-                <path d="M 154 250 Q 160 242 166 250" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <path d="M 154 250 Q 160 258 166 250" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="160,250; 165,245; 160,250; 155,255; 160,250" dur="3s" repeatCount="indefinite" />
+                <rect x="158" y="248" width="10" height="6" fill="#F4EDF1" />
+                <rect x="158" y="248" width="10" height="2" fill="#191A32" />
+                <rect x="158" y="252" width="10" height="2" fill="#191A32" />
+                <circle cx="163" cy="246" r="2" fill="#191A32" />
+                <rect x="154" y="250" width="2" height="4" fill="#B97891" />
+                <rect x="168" y="250" width="2" height="4" fill="#B97891" />
+                <animateTransform attributeName="transform" type="translate" values="160,250; 166,244; 160,250; 154,256; 160,250" dur="3s" repeatCount="indefinite" />
               </g>
 
               <!-- Bee 2 -->
               <g class="garden-item" id="bee-2" tabindex="0" role="button" aria-label="Bee — Building and Consistency: I learn by turning concepts into practical experiments" aria-describedby="tooltip-bee">
-                <ellipse cx="270" cy="210" rx="6" ry="3.5" fill="#F4EDF1" />
-                <ellipse cx="270" cy="210" rx="6" ry="3.5" fill="none" stroke="#191A32" stroke-width="2" />
-                <circle cx="270" cy="208" r="2" fill="#191A32" />
-                <path d="M 264 210 Q 270 202 276 210" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <path d="M 264 210 Q 270 218 276 210" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="270,210; 275,205; 270,210; 265,215; 270,210" dur="3.5s" repeatCount="indefinite" />
+                <rect x="268" y="208" width="9" height="5" fill="#F4EDF1" />
+                <rect x="268" y="208" width="9" height="2" fill="#191A32" />
+                <rect x="268" y="212" width="9" height="2" fill="#191A32" />
+                <circle cx="272" cy="206" r="2" fill="#191A32" />
+                <rect x="264" y="210" width="2" height="3" fill="#B97891" />
+                <rect x="275" y="210" width="2" height="3" fill="#B97891" />
+                <animateTransform attributeName="transform" type="translate" values="270,210; 276,204; 270,210; 264,216; 270,210" dur="3.5s" repeatCount="indefinite" />
               </g>
 
-              <!-- FIREFLIES -->
+              <!-- Pixel Fireflies -->
               <!-- Firefly 1 -->
               <g class="garden-item" id="firefly-1" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
-                <circle cx="50" cy="180" r="3.5" fill="#D9A6B5" filter="url(#glow)" />
-                <circle cx="50" cy="180" r="2" fill="#F4EDF1" />
-                <animateTransform attributeName="transform" type="translate" values="50,180; 45,175; 50,180; 55,185; 50,180" dur="5s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+                <circle cx="48" cy="180" r="4" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="48" cy="180" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="48,180; 44,176; 48,180; 52,184; 48,180" dur="5s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
               </g>
 
               <!-- Firefly 2 -->
               <g class="garden-item" id="firefly-2" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
-                <circle cx="330" cy="230" r="3.5" fill="#D9A6B5" filter="url(#glow)" />
-                <circle cx="330" cy="230" r="2" fill="#F4EDF1" />
-                <animateTransform attributeName="transform" type="translate" values="330,230; 335,225; 330,230; 325,235; 330,230" dur="4s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite" />
+                <circle cx="332" cy="230" r="4" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="332" cy="230" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="332,230; 338,224; 332,230; 326,236; 332,230" dur="4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" repeatCount="indefinite" />
               </g>
 
               <!-- Firefly 3 -->
               <g class="garden-item" id="firefly-3" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
-                <circle cx="180" cy="160" r="3.5" fill="#D9A6B5" filter="url(#glow)" />
-                <circle cx="180" cy="160" r="2" fill="#F4EDF1" />
-                <animateTransform attributeName="transform" type="translate" values="180,160; 185,155; 180,160; 175,165; 180,160" dur="4.5s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
+                <circle cx="178" cy="160" r="4" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="178" cy="160" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="178,160; 184,154; 178,160; 172,166; 178,160" dur="4.5s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" />
               </g>
 
-              <!-- LADYBUGS -->
+              <!-- Pixel Ladybugs -->
               <!-- Ladybug 1 -->
               <g class="garden-item" id="ladybug-1" tabindex="0" role="button" aria-label="Ladybug — Learning: Every experiment adds something new to my journey" aria-describedby="tooltip-ladybug">
-                <ellipse cx="270" cy="275" rx="9" ry="5" fill="#B97891" />
-                <ellipse cx="270" cy="273" rx="7" ry="3.5" fill="#191A32" />
-                <circle cx="265" cy="271" r="2" fill="#191A32" />
-                <path d="M 265 278 Q 270 283 275 278" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="270,275; 272,277; 270,275; 268,273; 270,275" dur="6s" repeatCount="indefinite" />
+                <rect x="268" y="272" width="14" height="8" fill="#B97891" rx="5" />
+                <rect x="268" y="272" width="10" height="4" fill="#191A32" />
+                <circle cx="272" cy="270" r="2" fill="#191A32" />
+                <rect x="274" y="278" width="2" height="6" fill="#D9A6B5" />
+                <animateTransform attributeName="transform" type="translate" values="270,275; 274,279; 270,275; 266,271; 270,275" dur="6s" repeatCount="indefinite" />
               </g>
 
               <!-- Ladybug 2 -->
               <g class="garden-item" id="ladybug-2" tabindex="0" role="button" aria-label="Ladybug — Learning: Every experiment adds something new to my journey" aria-describedby="tooltip-ladybug">
-                <ellipse cx="110" cy="268" rx="8" ry="4.5" fill="#B97891" />
-                <ellipse cx="110" cy="266" rx="6" ry="3" fill="#191A32" />
-                <circle cx="106" cy="264" r="2" fill="#191A32" />
-                <path d="M 106 271 Q 110 276 114 271" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
+                <rect x="108" y="266" width="12" height="7" fill="#B97891" rx="4" />
+                <rect x="108" y="266" width="8" height="3" fill="#191A32" />
+                <circle cx="112" cy="264" r="2" fill="#191A32" />
+                <rect x="112" y="272" width="2" height="5" fill="#D9A6B5" />
                 <animateTransform attributeName="transform" type="translate" values="110,268; 108,270; 110,268; 112,266; 110,268" dur="7s" repeatCount="indefinite" />
               </g>
 
-              <!-- Small tree -->
+              <!-- Pixel tree -->
               <g>
-                <path d="M 200 200 Q 210 170 220 200 Q 230 170 240 200" fill="none" stroke="#3a3a5a" stroke-width="4" stroke-linecap="round" />
-                <circle cx="220" cy="195" r="8" fill="#3a3a5a" opacity="0.6" />
-                <rect x="216" y="200" width="8" height="12" fill="#3a3a5a" />
+                <rect x="196" y="190" width="8" height="14" fill="#3a3a5a" />
+                <rect x="184" y="180" width="16" height="10" fill="#3a3a5a" rx="4" />
+                <rect x="188" y="178" width="12" height="6" fill="#2a2a4a" />
               </g>
 
-              <!-- Tiny pond -->
+              <!-- Pixel pond -->
               <g>
-                <ellipse cx="60" cy="300" rx="12" ry="5" fill="#292A50" opacity="0.6" />
-                <ellipse cx="60" cy="298" rx="10" ry="3" fill="#191A32" />
+                <rect x="52" y="292" width="18" height="8" fill="#292A50" rx="4" />
+                <rect x="56" y="290" width="12" height="4" fill="#191A32" rx="2" />
               </g>
 
-              <!-- Stones -->
-              <circle cx="100" cy="275" r="3" fill="#3a3a5a" />
-              <circle cx="300" cy="270" r="2.5" fill="#3a3a5a" />
-              <circle cx="40" cy="280" r="2" fill="#3a3a5a" />
+              <!-- Pixel stones -->
+              <rect x="98" y="274" width="4" height="4" fill="#3a3a5a" />
+              <rect x="298" y="270" width="4" height="4" fill="#3a3a5a" />
+              <rect x="40" y="280" width="3" height="3" fill="#3a3a5a" />
 
-              <!-- Path -->
-              <path d="M 90 290 Q 130 280 170 290" fill="none" stroke="#2a2a4a" stroke-width="2" stroke-linecap="round" />
+              <!-- Pixel path -->
+              <path d="M 88 290 L 130 280 L 172 290" fill="none" stroke="#2a2a4a" stroke-width="3" stroke-linecap="round" />
             </svg>
 
             <!-- Tooltips -->

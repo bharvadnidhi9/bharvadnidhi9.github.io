@@ -18,7 +18,7 @@ interface Project {
   featured: boolean;
 }
 
-// Project data — real information only, no invented links or stats
+// Project data — real information only
 const projects: Project[] = [
   {
     id: 1,
@@ -96,7 +96,6 @@ interface BlogPost {
   coverImage?: string;
 }
 
-// Blog data — planned entries only, no invented publication dates or content
 const blogPosts: BlogPost[] = [
   {
     id: 1,
@@ -131,11 +130,11 @@ const blogPosts: BlogPost[] = [
 ];
 
 class Router {
-  private sections: NodeListOf<HTMLElement>;
-  private navLinks: NodeListOf<HTMLElement>;
-  private projectGrid: HTMLElement | null;
-  private filterButtons: NodeListOf<HTMLElement>;
-  private blogGrid: HTMLElement | null;
+  sections: NodeListOf<HTMLElement>;
+  navLinks: NodeListOf<HTMLElement>;
+  projectGrid: HTMLElement | null;
+  filterButtons: NodeListOf<HTMLElement>;
+  blogGrid: HTMLElement | null;
 
   constructor() {
     this.sections = document.querySelectorAll('section.section');
@@ -147,15 +146,15 @@ class Router {
     this.init();
   }
 
-  private init(): void {
+  init(): void {
     this.renderProjects('all');
     this.renderBlog();
     this.setupPixelGarden();
     this.setupMobileMenu();
     this.handleRoute();
+
     window.addEventListener('hashchange', () => this.handleRoute());
 
-    // Contact form
     const form = document.getElementById('contact-form');
     const feedback = document.getElementById('contact-feedback');
     const submitBtn = document.getElementById('submit-btn');
@@ -167,34 +166,27 @@ class Router {
       });
     }
 
-    // Set year in footer
     const yearEl = document.getElementById('year');
     if (yearEl) {
       yearEl.textContent = new Date().getFullYear().toString();
-    }
-
-    // Hide resume button if no genuine resume exists
-    const resumeBtn = document.querySelector('a[href="resume.pdf"]');
-    if (resumeBtn) {
-      // Check if resume.pdf is the placeholder (456 bytes). If genuine file provided later, show it.
-      // For now, keep it hidden since it's a placeholder.
-      const placeholderResumeBtns = document.querySelectorAll('a[href="resume.pdf"]');
-      placeholderResumeBtns.forEach((btn) => {
-        (btn as HTMLElement).style.display = 'none';
-      });
     }
   }
 
   /* ---------- Projects ---------- */
 
-  private renderProjects(filter: string): void {
+  renderProjects(filter: string): void {
     if (!this.projectGrid) return;
 
-    const filtered = filter === 'all' ? projects : projects.filter((p) => p.category.toLowerCase().includes(filter.toLowerCase()));
+    const filtered =
+      filter === 'all'
+        ? projects
+        : projects.filter((p) => p.category.toLowerCase().includes(filter.toLowerCase()));
 
     this.projectGrid.innerHTML = filtered
       .map((p) => {
-        const techChips = p.technologies.map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`).join('');
+        const techChips = p.technologies
+          .map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`)
+          .join('');
 
         const links: string[] = [];
         if (p.github) {
@@ -232,7 +224,7 @@ class Router {
 
   /* ---------- Blog ---------- */
 
-  private renderBlog(): void {
+  renderBlog(): void {
     if (!this.blogGrid) return;
 
     const hasPublished = blogPosts.some((p) => p.status === 'published');
@@ -251,33 +243,11 @@ class Router {
       `;
       return;
     }
-
-    this.blogGrid.innerHTML = blogPosts
-      .filter((p) => p.status === 'published')
-      .map((p) => {
-        return `
-        <article class="project-card p-6 rounded-2xl flex flex-col group">
-          <div class="flex justify-between items-start mb-4">
-            <span class="status-tag px-2 py-1 rounded text-[10px] font-semibold uppercase tracking-tighter">${escapeHtml(p.status)}</span>
-          </div>
-          <h3 class="text-lg font-bold text-silk-white mb-2 font-serif">${escapeHtml(p.title)}</h3>
-          <p class="text-xs text-muted-lavender mb-3">${escapeHtml(p.category)}</p>
-          <p class="text-sm text-silk-white mb-5 leading-relaxed flex-grow">${escapeHtml(p.excerpt)}</p>
-          <div class="flex flex-wrap gap-2 mb-5">
-            ${p.tags.map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <a href="#writing/${p.slug}" onclick="router.navigate('writing/${p.slug}')" class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-rose-silk text-xs font-medium text-rose-silk hover:bg-rose-silk hover:text-midnight-velvet transition-colors group">
-            Read Article <svg class="w-3 h-3 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6m0 0h14v12m0 0l-4-4m4 4H4"/></svg>
-          </a>
-        </article>
-      `;
-      })
-      .join('');
   }
 
-  /* ---------- Pixel Garden ---------- */
+  /* ---------- Pixel Garden (isometric 2.5D, crisp pixel art) ---------- */
 
-  private setupPixelGarden(): void {
+  setupPixelGarden(): void {
     const tooltipEls = document.querySelectorAll<HTMLElement>('.garden-tooltip');
     const tooltipMap: Record<string, HTMLElement> = {};
     tooltipEls.forEach((el) => {
@@ -293,16 +263,10 @@ class Router {
         if (!tooltip) return;
         tooltip.classList.add('visible');
         const rect = tooltip.getBoundingClientRect();
-        const gardenRect = document.querySelector('.pixel-garden')?.getBoundingClientRect();
         let left = clientX + 12;
         let top = clientY - rect.height - 12;
-        if (gardenRect) {
-          if (left + rect.width > gardenRect.right) left = gardenRect.right - rect.width - 8;
-          if (left < gardenRect.left) left = gardenRect.left + 8;
-          if (top < gardenRect.top) top = gardenRect.top + 8;
-        }
-        if (left + rect.width > window.innerWidth) left = window.innerWidth - rect.width - 8;
-        if (top < 0) top = 8;
+        if (left + rect.width > window.innerWidth) left = clientX - rect.width - 12;
+        if (top < 0) top = clientY + 12;
         tooltip.style.left = `${left}px`;
         tooltip.style.top = `${top}px`;
       };
@@ -339,13 +303,13 @@ class Router {
 
   /* ---------- Routing ---------- */
 
-  private handleRoute(): void {
+  handleRoute(): void {
     const hash = window.location.hash.replace('#', '') || 'home';
     this.showSection(hash);
     this.updateNavLinks(hash);
   }
 
-  private showSection(id: string): void {
+  showSection(id: string): void {
     this.sections.forEach((section) => {
       section.classList.remove('active');
       section.setAttribute('aria-hidden', 'true');
@@ -366,7 +330,7 @@ class Router {
     }
   }
 
-  private updateNavLinks(activeId: string): void {
+  updateNavLinks(activeId: string): void {
     this.navLinks.forEach((link) => {
       const href = link.getAttribute('href') || '';
       if (href === `#${activeId}`) {
@@ -380,13 +344,13 @@ class Router {
     });
   }
 
-  public navigate(page: string): void {
+  navigate(page: string): void {
     window.location.hash = page;
   }
 
   /* ---------- Mobile Menu ---------- */
 
-  private setupMobileMenu(): void {
+  setupMobileMenu(): void {
     const btn = document.getElementById('mobile-menu-btn');
     const closeBtn = document.getElementById('mobile-menu-close');
     const menu = document.getElementById('mobile-menu');
@@ -407,14 +371,13 @@ class Router {
 
   /* ---------- Contact Form ---------- */
 
-  private handleContactSubmit(form: HTMLFormElement, feedback: HTMLElement, submitBtn: HTMLButtonElement): void {
+  handleContactSubmit(form: HTMLFormElement, feedback: HTMLElement, submitBtn: HTMLButtonElement): void {
     const formData = new FormData(form);
 
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...';
 
-    // EmailJS integration — requires Public Key, Service ID, and Template ID
-    // Uncomment and configure when keys are provided:
+    // EmailJS integration — configure keys below for actual delivery
     /*
     emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
       from_name: formData.get('name'),
@@ -422,17 +385,6 @@ class Router {
       subject: formData.get('subject'),
       message: formData.get('message'),
     }, 'YOUR_PUBLIC_KEY')
-      .then(() => {
-        form.reset();
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Send Message';
-        feedback.classList.remove('hidden');
-      }, (error) => {
-        console.error('EmailJS error:', error);
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Send Message';
-        alert('Failed to send. Please try emailing directly: bharvadnidhi11@gmail.com');
-      });
     */
 
     // Fallback: mailto until EmailJS keys are configured
