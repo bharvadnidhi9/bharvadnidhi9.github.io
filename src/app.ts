@@ -61,6 +61,73 @@ const projects: Project[] = [
     github: 'https://github.com/bharvadnidhi9/Test',
     featured: false,
   },
+  {
+    id: 5,
+    title: 'Hand Gesture Detection',
+    description:
+      'A computer vision application that detects and classifies hand gestures in real-time using a webcam feed. Explores pose estimation and gesture recognition for intuitive human-computer interaction.',
+    category: 'Artificial Intelligence | Computer Vision | Machine Learning',
+    technologies: ['Computer Vision', 'Pose Estimation', 'Real-time Detection', 'Hand Gesture Recognition', 'OpenCV'],
+    status: 'Completed',
+    featured: false,
+  },
+  {
+    id: 6,
+    title: 'Project Spectre',
+    description:
+      'A host-based intrusion detection system developed for the Smart India Hackathon. Focuses on monitoring system activities, detecting anomalous behavior, and providing security alerts for potential threats.',
+    category: 'Cybersecurity | System Monitoring | Intrusion Detection',
+    technologies: ['Intrusion Detection', 'System Monitoring', 'Anomaly Detection', 'Security Alerts', 'Host-based Security'],
+    status: 'Hackathon Project',
+    featured: false,
+  },
+];
+
+interface BlogPost {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  status: 'draft' | 'planned' | 'published';
+  publishedAt?: string;
+  content?: string;
+  coverImage?: string;
+}
+
+// Blog data — planned entries only, no invented publication dates or content
+const blogPosts: BlogPost[] = [
+  {
+    id: 1,
+    slug: 'exploring-weight-space-programming',
+    title: 'Exploring Weight Space Programming: My First Experiments',
+    excerpt:
+      'Initial experiments with Weight Space Programming — understanding the concept, testing implementation approaches, and documenting findings along the way.',
+    category: 'Project Breakdowns',
+    tags: ['Weight Space Programming', 'Experimental', 'AI/ML'],
+    status: 'planned',
+  },
+  {
+    id: 2,
+    slug: 'understanding-agentic-ai',
+    title: 'Understanding Agentic AI: From LLMs to Intelligent Agents',
+    excerpt:
+      'Notes on how large language models, AI agents, memory systems, context engineering, and multi-agent systems are changing software development.',
+    category: 'Agentic AI',
+    tags: ['Agentic AI', 'LLMs', 'MCP', 'Context Engineering'],
+    status: 'planned',
+  },
+  {
+    id: 3,
+    slug: 'building-safepulse',
+    title: 'Building SafePulse: Exploring Natural Language to Neural Networks',
+    excerpt:
+      'Documentation of the SafePulse wearable safety prototype — translating natural-language safety rules into neural-network logic using an LLM-based approach.',
+    category: 'Project Breakdowns',
+    tags: ['SafePulse', 'Generative AI', 'Wearable Technology', 'Streamlit'],
+    status: 'planned',
+  },
 ];
 
 class Router {
@@ -68,18 +135,21 @@ class Router {
   private navLinks: NodeListOf<HTMLElement>;
   private projectGrid: HTMLElement | null;
   private filterButtons: NodeListOf<HTMLElement>;
+  private blogGrid: HTMLElement | null;
 
   constructor() {
     this.sections = document.querySelectorAll('section.section');
     this.navLinks = document.querySelectorAll('.nav-link');
     this.projectGrid = document.getElementById('project-grid');
     this.filterButtons = document.querySelectorAll('.filter-btn');
+    this.blogGrid = document.getElementById('blog-grid');
 
     this.init();
   }
 
   private init(): void {
     this.renderProjects('all');
+    this.renderBlog();
     this.setupPixelGarden();
     this.setupMobileMenu();
     this.handleRoute();
@@ -101,6 +171,17 @@ class Router {
     const yearEl = document.getElementById('year');
     if (yearEl) {
       yearEl.textContent = new Date().getFullYear().toString();
+    }
+
+    // Hide resume button if no genuine resume exists
+    const resumeBtn = document.querySelector('a[href="resume.pdf"]');
+    if (resumeBtn) {
+      // Check if resume.pdf is the placeholder (456 bytes). If genuine file provided later, show it.
+      // For now, keep it hidden since it's a placeholder.
+      const placeholderResumeBtns = document.querySelectorAll('a[href="resume.pdf"]');
+      placeholderResumeBtns.forEach((btn) => {
+        (btn as HTMLElement).style.display = 'none';
+      });
     }
   }
 
@@ -149,6 +230,51 @@ class Router {
       .join('');
   }
 
+  /* ---------- Blog ---------- */
+
+  private renderBlog(): void {
+    if (!this.blogGrid) return;
+
+    const hasPublished = blogPosts.some((p) => p.status === 'published');
+
+    if (!hasPublished) {
+      this.blogGrid.innerHTML = `
+        <div class="col-span-full text-center py-20">
+          <div class="w-16 h-16 rounded-full bg-blue-velvet/50 border border-muted-lavender flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-muted-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-silk-white mb-3">Writing & Experiments</h3>
+          <p class="text-muted-lavender max-w-md mx-auto leading-relaxed">
+            I'm currently working on a few ideas. New notes and experiments will appear here soon.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    this.blogGrid.innerHTML = blogPosts
+      .filter((p) => p.status === 'published')
+      .map((p) => {
+        return `
+        <article class="project-card p-6 rounded-2xl flex flex-col group">
+          <div class="flex justify-between items-start mb-4">
+            <span class="status-tag px-2 py-1 rounded text-[10px] font-semibold uppercase tracking-tighter">${escapeHtml(p.status)}</span>
+          </div>
+          <h3 class="text-lg font-bold text-silk-white mb-2 font-serif">${escapeHtml(p.title)}</h3>
+          <p class="text-xs text-muted-lavender mb-3">${escapeHtml(p.category)}</p>
+          <p class="text-sm text-silk-white mb-5 leading-relaxed flex-grow">${escapeHtml(p.excerpt)}</p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${p.tags.map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <a href="#writing/${p.slug}" onclick="router.navigate('writing/${p.slug}')" class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-rose-silk text-xs font-medium text-rose-silk hover:bg-rose-silk hover:text-midnight-velvet transition-colors group">
+            Read Article <svg class="w-3 h-3 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6m0 0h14v12m0 0l-4-4m4 4H4"/></svg>
+          </a>
+        </article>
+      `;
+      })
+      .join('');
+  }
+
   /* ---------- Pixel Garden ---------- */
 
   private setupPixelGarden(): void {
@@ -167,10 +293,16 @@ class Router {
         if (!tooltip) return;
         tooltip.classList.add('visible');
         const rect = tooltip.getBoundingClientRect();
+        const gardenRect = document.querySelector('.pixel-garden')?.getBoundingClientRect();
         let left = clientX + 12;
         let top = clientY - rect.height - 12;
-        if (left + rect.width > window.innerWidth) left = clientX - rect.width - 12;
-        if (top < 0) top = clientY + 12;
+        if (gardenRect) {
+          if (left + rect.width > gardenRect.right) left = gardenRect.right - rect.width - 8;
+          if (left < gardenRect.left) left = gardenRect.left + 8;
+          if (top < gardenRect.top) top = gardenRect.top + 8;
+        }
+        if (left + rect.width > window.innerWidth) left = window.innerWidth - rect.width - 8;
+        if (top < 0) top = 8;
         tooltip.style.left = `${left}px`;
         tooltip.style.top = `${top}px`;
       };
@@ -180,12 +312,10 @@ class Router {
         tooltip.classList.remove('visible');
       };
 
-      // Mouse interactions
       item.addEventListener('mouseenter', (e) => showTooltip(e.clientX, e.clientY));
       item.addEventListener('mousemove', (e) => showTooltip(e.clientX, e.clientY));
       item.addEventListener('mouseleave', hideTooltip);
 
-      // Touch interactions
       item.addEventListener('touchstart', (e) => {
         e.preventDefault();
         const touch = e.touches[0];
@@ -193,7 +323,6 @@ class Router {
       });
       item.addEventListener('touchend', hideTooltip);
 
-      // Keyboard interactions
       item.addEventListener('focus', () => {
         const rect = item.getBoundingClientRect();
         showTooltip(rect.left + rect.width / 2, rect.top - 8);
@@ -201,9 +330,8 @@ class Router {
       item.addEventListener('blur', hideTooltip);
     });
 
-    // Stop pixel garden animations on reduced motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll<HTMLElement>('.garden-svg animate, .garden-svg animatetransform').forEach((el) => {
+      document.querySelectorAll('animate, animatetransform').forEach((el) => {
         el.remove();
       });
     }
@@ -280,15 +408,47 @@ class Router {
   /* ---------- Contact Form ---------- */
 
   private handleContactSubmit(form: HTMLFormElement, feedback: HTMLElement, submitBtn: HTMLButtonElement): void {
+    const formData = new FormData(form);
+
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...';
 
+    // EmailJS integration — requires Public Key, Service ID, and Template ID
+    // Uncomment and configure when keys are provided:
+    /*
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+      from_name: formData.get('name'),
+      from_email: formData.get('email'),
+      subject: formData.get('subject'),
+      message: formData.get('message'),
+    }, 'YOUR_PUBLIC_KEY')
+      .then(() => {
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Message';
+        feedback.classList.remove('hidden');
+      }, (error) => {
+        console.error('EmailJS error:', error);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Message';
+        alert('Failed to send. Please try emailing directly: bharvadnidhi11@gmail.com');
+      });
+    */
+
+    // Fallback: mailto until EmailJS keys are configured
     setTimeout(() => {
+      const subject = String(formData.get('subject') || 'Portfolio inquiry');
+      const name = String(formData.get('name') || '');
+      const email = String(formData.get('email') || '');
+      const message = String(formData.get('message') || '');
+      const mailtoUrl = `mailto:bharvadnidhi11@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+      window.location.href = mailtoUrl;
+
       form.reset();
       submitBtn.disabled = false;
       submitBtn.innerHTML = 'Send Message';
       feedback.classList.remove('hidden');
-    }, 1500);
+    }, 1000);
   }
 }
 

@@ -34,6 +34,7 @@
             'flutter': 'flutter 2s ease-in-out infinite',
             'buzz': 'buzz 3s ease-in-out infinite',
             'crawl': 'crawl 4s ease-in-out infinite',
+            'drift': 'drift 6s ease-in-out infinite',
           },
           keyframes: {
             sway: {
@@ -62,6 +63,12 @@
             crawl: {
               '0%, 100%': { transform: 'translateX(0)' },
               '50%': { transform: 'translateX(10px)' },
+            },
+            drift: {
+              '0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
+              '25%': { transform: 'translate(8px, -6px) rotate(2deg)' },
+              '50%': { transform: 'translate(-4px, 8px) rotate(-2deg)' },
+              '75%': { transform: 'translate(6px, -4px) rotate(1deg)' },
             },
           },
         },
@@ -149,19 +156,44 @@
       outline-offset: 2px;
     }
 
-    /* Pixel garden */
+    .text-rose-silk { color: var(--rs); }
+    .text-soft-periwinkle { color: var(--sp); }
+    .text-muted-lavender { color: var(--ml); }
+    .text-silk-white { color: var(--sw); }
+    .text-dusty-rose { color: var(--dr); }
+    .bg-blue-velvet { background-color: var(--bv); }
+    .bg-midnight-velvet { background-color: var(--mv); }
+    .border-rose-silk { border-color: var(--rs); }
+    .border-muted-lavender { border-color: var(--ml); }
+    .bg-rose-silk { background-color: var(--rs); }
+
+    /* Skip to content */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Pixel garden - isometric 2.5D */
     .pixel-garden {
       position: relative;
       width: 100%;
-      max-width: 420px;
-      height: 420px;
+      max-width: 380px;
+      height: 380px;
       margin: 0 auto;
+      overflow: visible;
     }
 
     @media (max-width: 1023px) {
       .pixel-garden {
-        max-width: 280px;
-        height: 280px;
+        max-width: 260px;
+        height: 260px;
       }
     }
 
@@ -174,12 +206,18 @@
 
     .garden-item {
       cursor: pointer;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .garden-item:hover {
       transform: scale(1.1);
-      filter: drop-shadow(0 0 8px rgba(217, 166, 181, 0.4));
+      filter: drop-shadow(0 0 10px rgba(217, 166, 181, 0.5));
+    }
+
+    .garden-item:focus {
+      outline: 2px solid var(--rs);
+      outline-offset: 4px;
+      transform: scale(1.15);
     }
 
     .garden-tooltip {
@@ -198,6 +236,8 @@
       z-index: 50;
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      max-width: 260px;
+      text-align: center;
     }
 
     .garden-tooltip.visible {
@@ -205,7 +245,6 @@
       visibility: visible;
     }
 
-    /* Pixelated rendering for crisp look */
     .pixel-art {
       image-rendering: pixelated;
     }
@@ -254,6 +293,32 @@
       border: 1px solid rgba(217, 166, 181, 0.3);
     }
 
+    /* Blog card */
+    .blog-card {
+      background: var(--bv);
+      border: 1px solid var(--ml);
+      transition: all 0.3s ease;
+    }
+
+    .blog-card:hover {
+      border-color: var(--rs);
+      transform: translateY(-4px);
+    }
+
+    /* About section grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr 320px;
+        gap: 4rem;
+      }
+    }
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .garden-item,
@@ -262,29 +327,6 @@
         transition-duration: 0.001ms !important;
         transition-delay: 0.001ms !important;
       }
-    }
-
-    /* Utility text colors */
-    .text-rose-silk { color: var(--rs); }
-    .text-soft-periwinkle { color: var(--sp); }
-    .text-muted-lavender { color: var(--ml); }
-    .text-silk-white { color: var(--sw); }
-    .text-dusty-rose { color: var(--dr); }
-    .bg-blue-velvet { background-color: var(--bv); }
-    .bg-midnight-velvet { background-color: var(--mv); }
-    .border-rose-silk { border-color: var(--rs); }
-    .border-muted-lavender { border-color: var(--ml); }
-    .bg-rose-silk { background-color: var(--rs); }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border-width: 0;
     }
   </style>
 </head>
@@ -304,13 +346,13 @@
       </div>
 
       <div class="hidden md:flex items-center gap-8">
-        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk active" href="#home" onclick="router.navigate('home')">Home</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender active" href="#home" onclick="router.navigate('home')">Home</a>
         <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#about" onclick="router.navigate('about')">About</a>
         <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#explore" onclick="router.navigate('explore')">What I Explore</a>
         <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#skills" onclick="router.navigate('skills')">Skills</a>
         <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#projects" onclick="router.navigate('projects')">Projects</a>
+        <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#writing" onclick="router.navigate('writing')">Writing</a>
         <a class="nav-link text-sm font-medium text-muted-lavender hover:text-rose-silk" href="#contact" onclick="router.navigate('contact')">Contact</a>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-rose-silk text-midnight-velvet rounded-lg text-sm font-semibold hover:bg-[#a86b80] transition-colors flex-shrink-0">Resume</a>
       </div>
 
       <div class="flex items-center gap-4">
@@ -334,8 +376,8 @@
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#explore" onclick="router.navigate('explore'); closeMobileMenu();">What I Explore</a>
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#skills" onclick="router.navigate('skills'); closeMobileMenu();">Skills</a>
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#projects" onclick="router.navigate('projects'); closeMobileMenu();">Projects</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#writing" onclick="router.navigate('writing'); closeMobileMenu();">Writing</a>
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-lavender hover:bg-blue-velvet hover:text-silk-white transition-colors" href="#contact" onclick="router.navigate('contact'); closeMobileMenu();">Contact</a>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-lg border border-blue-velvet text-sm font-semibold text-rose-silk hover:bg-blue-velvet transition-colors mt-4">Resume Download</a>
       </div>
     </div>
   </nav>
@@ -377,17 +419,10 @@
         <!-- Pixel Garden -->
         <div class="relative flex items-center justify-center">
           <div class="pixel-garden" aria-label="Interactive pixel garden representing curiosity, learning, creativity, and building" role="region">
-            <svg class="garden-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pixel art garden with flowers, butterflies, bees, fireflies, and ladybugs">
+            <svg class="garden-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pixel art isometric garden with flowers, butterflies, bees, fireflies, and ladybugs">
               <defs>
                 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-                <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+                  <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
                   <feMerge>
                     <feMergeNode in="coloredBlur"/>
                     <feMergeNode in="SourceGraphic"/>
@@ -395,171 +430,166 @@
                 </filter>
               </defs>
 
-              <!-- Ground -->
-              <path d="M0 340 Q 100 330 210 345 T 420 340 V 420 H 0 Z" fill="#191A32" />
-              <path d="M0 340 Q 100 330 210 345 T 420 340" fill="none" stroke="#292A50" stroke-width="3" />
+              <!-- Isometric ground -->
+              <path d="M 20 280 L 180 200 L 340 280 L 180 360 Z" fill="#191A32" />
+              <path d="M 20 280 L 180 200 L 340 280" fill="none" stroke="#292A50" stroke-width="3" />
 
-              <!-- Soil details -->
-              <circle cx="60" cy="345" r="3" fill="#3a3a5a" opacity="0.6" />
-              <circle cx="140" cy="342" r="2" fill="#3a3a5a" opacity="0.6" />
-              <circle cx="220" cy="348" r="2.5" fill="#3a3a5a" opacity="0.6" />
-              <circle cx="300" cy="343" r="3" fill="#3a3a5a" opacity="0.6" />
-              <circle cx="360" cy="346" r="2" fill="#3a3a5a" opacity="0.6" />
-              <circle cx="80" cy="338" r="2" fill="#3a3a5a" opacity="0.6" />
-              <circle cx="260" cy="341" r="2" fill="#3a3a5a" opacity="0.6" />
+              <!-- Soil -->
+              <path d="M 20 280 L 180 200 L 340 280 L 20 340 Z" fill="#2a2a4a" />
+              <path d="M 180 200 L 340 280 L 340 340 L 180 260 Z" fill="#2a2a4a" />
+
+              <!-- Grass patches -->
+              <path d="M 40 260 L 60 250 L 80 260 Z" fill="#3a3a5a" />
+              <path d="M 300 260 L 320 250 L 340 260 Z" fill="#3a3a5a" />
+              <path d="M 160 220 L 180 210 L 200 220 Z" fill="#3a3a5a" />
 
               <!-- FLOWERS -->
-              <!-- Flower 1 - Rose Silk -->
+              <!-- Flower 1 -->
               <g class="garden-item" id="flower-1" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
-                <circle cx="90" cy="300" r="8" fill="#B97891" />
-                <circle cx="90" cy="292" r="8" fill="#B97891" />
-                <circle cx="98" cy="296" r="8" fill="#B97891" />
-                <circle cx="82" cy="296" r="8" fill="#B97891" />
-                <circle cx="90" cy="308" r="8" fill="#B97891" />
-                <circle cx="90" cy="300" r="5" fill="#8886B5" />
-                <line x1="90" y1="308" x2="90" y2="340" stroke="#3a3a5a" stroke-width="4" />
-                <line x1="85" y1="320" x2="80" y2="335" stroke="#3a3a5a" stroke-width="3" />
-                <line x1="95" y1="320" x2="100" y2="335" stroke="#3a3a5a" stroke-width="3" />
-                <line x1="88" y1="310" x2="85" y2="325" stroke="#3a3a5a" stroke-width="3" />
-                <line x1="92" y1="310" x2="95" y2="325" stroke="#3a3a5a" stroke-width="3" />
-                <animateTransform attributeName="transform" type="rotate" values="-2 90 340; 2 90 340; -2 90 340" dur="3s" repeatCount="indefinite" />
+                <ellipse cx="80" cy="230" rx="6" ry="4" fill="#B97891" />
+                <ellipse cx="80" cy="224" rx="6" ry="4" fill="#B97891" />
+                <ellipse cx="84" cy="227" rx="6" ry="4" fill="#B97891" />
+                <ellipse cx="76" cy="227" rx="6" ry="4" fill="#B97891" />
+                <circle cx="80" cy="227" r="3" fill="#8886B5" />
+                <animateTransform attributeName="transform" type="rotate" values="-2 80 260; 2 80 260; -2 80 260" dur="3s" repeatCount="indefinite" />
               </g>
 
-              <!-- Flower 2 - Soft Periwinkle -->
+              <!-- Flower 2 -->
               <g class="garden-item" id="flower-2" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
-                <circle cx="310" cy="310" r="7" fill="#8886B5" />
-                <circle cx="310" cy="303" r="7" fill="#8886B5" />
-                <circle cx="317" cy="306" r="7" fill="#8886B5" />
-                <circle cx="303" cy="306" r="7" fill="#8886B5" />
-                <circle cx="310" cy="317" r="7" fill="#8886B5" />
-                <circle cx="310" cy="310" r="4" fill="#D9A6B5" />
-                <line x1="310" y1="317" x2="310" y2="345" stroke="#3a3a5a" stroke-width="4" />
-                <line x1="305" y1="330" x2="300" y2="342" stroke="#3a3a5a" stroke-width="3" />
-                <line x1="315" y1="330" x2="320" y2="342" stroke="#3a3a5a" stroke-width="3" />
-                <animateTransform attributeName="transform" type="rotate" values="2 310 345; -2 310 345; 2 310 345" dur="4s" repeatCount="indefinite" />
+                <ellipse cx="290" cy="240" rx="5" ry="3" fill="#8886B5" />
+                <ellipse cx="290" cy="234" rx="5" ry="3" fill="#8886B5" />
+                <ellipse cx="294" cy="237" rx="5" ry="3" fill="#8886B5" />
+                <ellipse cx="286" cy="237" rx="5" ry="3" fill="#8886B5" />
+                <circle cx="290" cy="237" r="2.5" fill="#D9A6B5" />
+                <animateTransform attributeName="transform" type="rotate" values="2 290 270; -2 290 270; 2 290 270" dur="4s" repeatCount="indefinite" />
               </g>
 
-              <!-- Flower 3 - Dusty Rose -->
+              <!-- Flower 3 -->
               <g class="garden-item" id="flower-3" tabindex="0" role="button" aria-label="Flower — Growing Knowledge: Every new concept is another thing growing in my garden" aria-describedby="tooltip-flower">
-                <circle cx="140" cy="320" r="6" fill="#B97891" />
-                <circle cx="140" cy="314" r="6" fill="#B97891" />
-                <circle cx="146" cy="317" r="6" fill="#B97891" />
-                <circle cx="134" cy="317" r="6" fill="#B97891" />
-                <circle cx="140" cy="326" r="6" fill="#B97891" />
-                <circle cx="140" cy="320" r="3" fill="#F4EDF1" />
-                <line x1="140" y1="326" x2="140" y2="350" stroke="#3a3a5a" stroke-width="4" />
-                <animateTransform attributeName="transform" type="rotate" values="-1 140 350; 1 140 350; -1 140 350" dur="3.5s" repeatCount="indefinite" />
+                <ellipse cx="140" cy="250" rx="4" ry="3" fill="#B97891" />
+                <ellipse cx="140" cy="244" rx="4" ry="3" fill="#B97891" />
+                <ellipse cx="143" cy="247" rx="4" ry="3" fill="#B97891" />
+                <ellipse cx="137" cy="247" rx="4" ry="3" fill="#B97891" />
+                <circle cx="140" cy="247" r="2" fill="#8886B5" />
+                <animateTransform attributeName="transform" type="rotate" values="-1 140 270; 1 140 270; -1 140 270" dur="3.5s" repeatCount="indefinite" />
               </g>
 
               <!-- Mushrooms -->
               <g>
-                <ellipse cx="190" cy="335" rx="12" ry="6" fill="#D9A6B5" />
-                <ellipse cx="190" cy="332" rx="10" ry="3" fill="#F4EDF1" opacity="0.7" />
-                <rect x="184" y="335" width="12" height="8" fill="#3a3a5a" />
+                <ellipse cx="170" cy="265" rx="10" ry="5" fill="#D9A6B5" />
+                <ellipse cx="170" cy="263" rx="8" ry="2.5" fill="#F4EDF1" opacity="0.7" />
+                <rect x="165" y="265" width="10" height="6" fill="#3a3a5a" />
               </g>
               <g>
-                <ellipse cx="260" cy="332" rx="10" ry="5" fill="#B97891" />
-                <ellipse cx="260" cy="329" rx="8" ry="2.5" fill="#F4EDF1" opacity="0.7" />
-                <rect x="255" y="332" width="10" height="7" fill="#3a3a5a" />
-              </g>
-              <g>
-                <ellipse cx="90" cy="338" rx="8" ry="4" fill="#8886B5" />
-                <ellipse cx="90" cy="336" rx="6" ry="2" fill="#F4EDF1" opacity="0.7" />
-                <rect x="86" y="338" width="8" height="5" fill="#3a3a5a" />
+                <ellipse cx="230" cy="262" rx="8" ry="4" fill="#B97891" />
+                <ellipse cx="230" cy="260" rx="6" ry="2" fill="#F4EDF1" opacity="0.7" />
+                <rect x="225" y="262" width="8" height="5" fill="#3a3a5a" />
               </g>
 
               <!-- BUTTERFLIES -->
               <!-- Butterfly 1 -->
               <g class="garden-item" id="butterfly-1" tabindex="0" role="button" aria-label="Butterfly — Creativity: I enjoy exploring ideas beyond conventional boundaries" aria-describedby="tooltip-butterfly">
-                <path d="M 240 220 Q 220 200 240 180 Q 260 200 240 220" fill="#B97891" opacity="0.9" />
-                <path d="M 240 220 Q 220 240 240 260 Q 260 240 240 220" fill="#D9A6B5" opacity="0.9" />
-                <circle cx="240" cy="220" r="3" fill="#191A32" />
-                <animateTransform attributeName="transform" type="translate" values="240,220; 245,215; 240,220; 235,225; 240,220" dur="4s" repeatCount="indefinite" />
-                <animateTransform attributeName="transform" type="rotate" values="-10 240 220; 10 240 220; -10 240 220" dur="2s" repeatCount="indefinite" />
+                <path d="M 220 190 Q 200 175 220 160 Q 240 175 220 190" fill="#B97891" opacity="0.9" />
+                <path d="M 220 190 Q 200 205 220 220 Q 240 205 220 190" fill="#D9A6B5" opacity="0.9" />
+                <circle cx="220" cy="190" r="2.5" fill="#191A32" />
+                <animateTransform attributeName="transform" type="translate" values="220,190; 225,185; 220,190; 215,195; 220,190" dur="4s" repeatCount="indefinite" />
+                <animateTransform attributeName="transform" type="rotate" values="-10 220 190; 10 220 190; -10 220 190" dur="2s" repeatCount="indefinite" />
               </g>
 
               <!-- Butterfly 2 -->
               <g class="garden-item" id="butterfly-2" tabindex="0" role="button" aria-label="Butterfly — Creativity: I enjoy exploring ideas beyond conventional boundaries" aria-describedby="tooltip-butterfly">
-                <path d="M 340 260 Q 320 240 340 220 Q 360 240 340 260" fill="#D9A6B5" opacity="0.9" />
-                <path d="M 340 260 Q 320 280 340 300 Q 360 280 340 260" fill="#B97891" opacity="0.9" />
-                <circle cx="340" cy="260" r="3" fill="#191A32" />
-                <animateTransform attributeName="transform" type="translate" values="340,260; 345,255; 340,260; 335,265; 340,260" dur="5s" repeatCount="indefinite" />
-                <animateTransform attributeName="transform" type="rotate" values="10 340 260; -10 340 260; 10 340 260" dur="2.5s" repeatCount="indefinite" />
+                <path d="M 310 220 Q 290 205 310 190 Q 330 205 310 220" fill="#D9A6B5" opacity="0.9" />
+                <path d="M 310 220 Q 290 235 310 250 Q 330 235 310 220" fill="#B97891" opacity="0.9" />
+                <circle cx="310" cy="220" r="2.5" fill="#191A32" />
+                <animateTransform attributeName="transform" type="translate" values="310,220; 315,215; 310,220; 305,225; 310,220" dur="5s" repeatCount="indefinite" />
+                <animateTransform attributeName="transform" type="rotate" values="10 310 220; -10 310 220; 10 310 220" dur="2.5s" repeatCount="indefinite" />
               </g>
 
               <!-- BEES -->
               <!-- Bee 1 -->
               <g class="garden-item" id="bee-1" tabindex="0" role="button" aria-label="Bee — Building and Consistency: I learn by turning concepts into practical experiments" aria-describedby="tooltip-bee">
-                <ellipse cx="180" cy="280" rx="8" ry="5" fill="#F4EDF1" />
-                <ellipse cx="180" cy="280" rx="8" ry="5" fill="none" stroke="#191A32" stroke-width="2" />
-                <circle cx="180" cy="278" r="3" fill="#191A32" />
-                <path d="M 172 280 Q 180 270 188 280" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <path d="M 172 280 Q 180 290 188 280" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="180,280; 185,275; 180,280; 175,285; 180,280" dur="3s" repeatCount="indefinite" />
+                <ellipse cx="160" cy="250" rx="7" ry="4" fill="#F4EDF1" />
+                <ellipse cx="160" cy="250" rx="7" ry="4" fill="none" stroke="#191A32" stroke-width="2" />
+                <circle cx="160" cy="248" r="2.5" fill="#191A32" />
+                <path d="M 154 250 Q 160 242 166 250" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <path d="M 154 250 Q 160 258 166 250" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="160,250; 165,245; 160,250; 155,255; 160,250" dur="3s" repeatCount="indefinite" />
               </g>
 
               <!-- Bee 2 -->
               <g class="garden-item" id="bee-2" tabindex="0" role="button" aria-label="Bee — Building and Consistency: I learn by turning concepts into practical experiments" aria-describedby="tooltip-bee">
-                <ellipse cx="290" cy="240" rx="7" ry="4" fill="#F4EDF1" />
-                <ellipse cx="290" cy="240" rx="7" ry="4" fill="none" stroke="#191A32" stroke-width="2" />
-                <circle cx="290" cy="238" r="2.5" fill="#191A32" />
-                <path d="M 282 240 Q 290 230 298 240" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <path d="M 282 240 Q 290 250 298 240" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="290,240; 295,235; 290,240; 285,245; 290,240" dur="3.5s" repeatCount="indefinite" />
+                <ellipse cx="270" cy="210" rx="6" ry="3.5" fill="#F4EDF1" />
+                <ellipse cx="270" cy="210" rx="6" ry="3.5" fill="none" stroke="#191A32" stroke-width="2" />
+                <circle cx="270" cy="208" r="2" fill="#191A32" />
+                <path d="M 264 210 Q 270 202 276 210" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <path d="M 264 210 Q 270 218 276 210" fill="none" stroke="#B97891" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="270,210; 275,205; 270,210; 265,215; 270,210" dur="3.5s" repeatCount="indefinite" />
               </g>
 
               <!-- FIREFLIES -->
               <!-- Firefly 1 -->
               <g class="garden-item" id="firefly-1" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
-                <circle cx="60" cy="200" r="4" fill="#D9A6B5" filter="url(#soft-glow)" />
-                <circle cx="60" cy="200" r="2" fill="#F4EDF1" />
-                <animateTransform attributeName="transform" type="translate" values="60,200; 55,195; 60,200; 65,205; 60,200" dur="5s" repeatCount="indefinite" />
+                <circle cx="50" cy="180" r="3.5" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="50" cy="180" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="50,180; 45,175; 50,180; 55,185; 50,180" dur="5s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
               </g>
 
               <!-- Firefly 2 -->
               <g class="garden-item" id="firefly-2" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
-                <circle cx="360" cy="260" r="4" fill="#D9A6B5" filter="url(#soft-glow)" />
-                <circle cx="360" cy="260" r="2" fill="#F4EDF1" />
-                <animateTransform attributeName="transform" type="translate" values="360,260; 365,255; 360,260; 355,265; 360,260" dur="4s" repeatCount="indefinite" />
+                <circle cx="330" cy="230" r="3.5" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="330" cy="230" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="330,230; 335,225; 330,230; 325,235; 330,230" dur="4s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite" />
               </g>
 
               <!-- Firefly 3 -->
               <g class="garden-item" id="firefly-3" tabindex="0" role="button" aria-label="Firefly — Curiosity: Always exploring how things work and what comes next" aria-describedby="tooltip-firefly">
-                <circle cx="200" cy="180" r="4" fill="#D9A6B5" filter="url(#soft-glow)" />
-                <circle cx="200" cy="180" r="2" fill="#F4EDF1" />
-                <animateTransform attributeName="transform" type="translate" values="200,180; 205,175; 200,180; 195,185; 200,180" dur="4.5s" repeatCount="indefinite" />
+                <circle cx="180" cy="160" r="3.5" fill="#D9A6B5" filter="url(#glow)" />
+                <circle cx="180" cy="160" r="2" fill="#F4EDF1" />
+                <animateTransform attributeName="transform" type="translate" values="180,160; 185,155; 180,160; 175,165; 180,160" dur="4.5s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
               </g>
 
               <!-- LADYBUGS -->
               <!-- Ladybug 1 -->
               <g class="garden-item" id="ladybug-1" tabindex="0" role="button" aria-label="Ladybug — Learning: Every experiment adds something new to my journey" aria-describedby="tooltip-ladybug">
-                <ellipse cx="300" cy="325" rx="10" ry="6" fill="#B97891" />
-                <ellipse cx="300" cy="323" rx="8" ry="4" fill="#191A32" />
-                <circle cx="294" cy="321" r="2" fill="#191A32" />
-                <path d="M 294 325 Q 300 331 306 325" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="300,325; 302,327; 300,325; 298,323; 300,325" dur="6s" repeatCount="indefinite" />
+                <ellipse cx="270" cy="275" rx="9" ry="5" fill="#B97891" />
+                <ellipse cx="270" cy="273" rx="7" ry="3.5" fill="#191A32" />
+                <circle cx="265" cy="271" r="2" fill="#191A32" />
+                <path d="M 265 278 Q 270 283 275 278" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="270,275; 272,277; 270,275; 268,273; 270,275" dur="6s" repeatCount="indefinite" />
               </g>
 
               <!-- Ladybug 2 -->
               <g class="garden-item" id="ladybug-2" tabindex="0" role="button" aria-label="Ladybug — Learning: Every experiment adds something new to my journey" aria-describedby="tooltip-ladybug">
-                <ellipse cx="120" cy="315" rx="9" ry="5" fill="#B97891" />
-                <ellipse cx="120" cy="313" rx="7" ry="3.5" fill="#191A32" />
-                <circle cx="115" cy="311" r="2" fill="#191A32" />
-                <path d="M 115 315 Q 120 321 125 315" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
-                <animateTransform attributeName="transform" type="translate" values="120,315; 118,317; 120,315; 122,313; 120,315" dur="7s" repeatCount="indefinite" />
+                <ellipse cx="110" cy="268" rx="8" ry="4.5" fill="#B97891" />
+                <ellipse cx="110" cy="266" rx="6" ry="3" fill="#191A32" />
+                <circle cx="106" cy="264" r="2" fill="#191A32" />
+                <path d="M 106 271 Q 110 276 114 271" fill="none" stroke="#D9A6B5" stroke-width="2" stroke-linecap="round" />
+                <animateTransform attributeName="transform" type="translate" values="110,268; 108,270; 110,268; 112,266; 110,268" dur="7s" repeatCount="indefinite" />
               </g>
 
-              <!-- Leaves -->
-              <path d="M 210 345 Q 230 320 250 340" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
-              <path d="M 230 330 Q 240 315 250 330" fill="none" stroke="#3a3a5a" stroke-width="2" stroke-linecap="round" />
-              <path d="M 90 340 Q 70 320 60 340" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
-              <path d="M 330 330 Q 350 310 340 330" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
-              <path d="M 40 330 Q 20 310 10 330" fill="none" stroke="#292A50" stroke-width="4" stroke-linecap="round" />
+              <!-- Small tree -->
+              <g>
+                <path d="M 200 200 Q 210 170 220 200 Q 230 170 240 200" fill="none" stroke="#3a3a5a" stroke-width="4" stroke-linecap="round" />
+                <circle cx="220" cy="195" r="8" fill="#3a3a5a" opacity="0.6" />
+                <rect x="216" y="200" width="8" height="12" fill="#3a3a5a" />
+              </g>
 
-              <animateTransform attributeName="transform" type="rotate" values="-1 230 340; 1 230 340; -1 230 340" dur="4s" repeatCount="indefinite" />
+              <!-- Tiny pond -->
+              <g>
+                <ellipse cx="60" cy="300" rx="12" ry="5" fill="#292A50" opacity="0.6" />
+                <ellipse cx="60" cy="298" rx="10" ry="3" fill="#191A32" />
+              </g>
+
+              <!-- Stones -->
+              <circle cx="100" cy="275" r="3" fill="#3a3a5a" />
+              <circle cx="300" cy="270" r="2.5" fill="#3a3a5a" />
+              <circle cx="40" cy="280" r="2" fill="#3a3a5a" />
+
+              <!-- Path -->
+              <path d="M 90 290 Q 130 280 170 290" fill="none" stroke="#2a2a4a" stroke-width="2" stroke-linecap="round" />
             </svg>
 
             <!-- Tooltips -->
@@ -574,26 +604,105 @@
     </section>
 
     <!-- About -->
-    <section id="about" class="section max-w-3xl mx-auto px-6 py-20">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-4 font-serif">About Me</h2>
-        <p class="text-lg text-muted-lavender max-w-xl mx-auto leading-relaxed">
-          I'm Nidhi Bharvad, a Computer Engineering student with a strong interest in Artificial Intelligence, Machine Learning, Computer Vision, and emerging technologies.
-        </p>
-      </div>
+    <section id="about" class="section max-w-5xl mx-auto px-6 py-20">
+      <div class="about-grid">
+        <div class="space-y-8">
+          <div class="text-center lg:text-left">
+            <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-4 font-serif">About Me</h2>
+            <p class="text-xl text-rose-silk font-semibold mb-6">Curious by nature. Technical by practice. Creative by instinct.</p>
+            <p class="text-muted-lavender text-lg leading-relaxed">
+              I'm Nidhi Bharvad, a Computer Engineering student with a growing passion for Artificial Intelligence, Machine Learning, Computer Vision, and emerging technologies.
+            </p>
+            <p class="text-muted-lavender text-lg leading-relaxed">
+              I enjoy exploring how technology works beneath the surface, questioning existing approaches, and discovering how ideas can be transformed into practical solutions. For me, learning isn't just about completing tutorials or collecting certificates. It's about understanding concepts, experimenting with them, making mistakes, and building something meaningful along the way.
+            </p>
+          </div>
 
-      <div class="space-y-10">
-        <p class="text-muted-lavender text-lg leading-relaxed">
-          I'm passionate about understanding how technology works and exploring how it can solve real-world problems. My learning approach is simple: understand the concept, experiment with it, and apply it by building something practical.
-        </p>
+          <div class="space-y-8">
+            <div class="p-6 rounded-2xl border border-muted-lavender bg-blue-velvet/50">
+              <h3 class="text-xl font-bold text-silk-white mb-4 font-serif flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-silk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2v-6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2M5 12v7a2 2 0 002 2h6a2 2 0 002-2M5 12V7a2 2 0 012-2h6a2 2 0 012 2v5"/></svg>
+                My Journey with Technology
+              </h3>
+              <p class="text-muted-lavender leading-relaxed">
+                My journey in technology has taken me through different areas of computer science. I've explored AI-based flood segmentation, hand gesture detection, cybersecurity, wearable safety technology, and creative interactive applications.
+              </p>
+              <p class="text-muted-lavender leading-relaxed mt-4">
+                Some of my experiences include developing <strong class="text-silk-white">SafePulse</strong>, a wearable safety prototype that received an Inspire Award at the GDI Hackathon, and contributing to <strong class="text-silk-white">Project Spectre</strong>, a host-based intrusion detection project for the Smart India Hackathon.
+              </p>
+              <p class="text-muted-lavender leading-relaxed mt-4">
+                I've also experimented with personal projects like <strong class="text-silk-white">Stern</strong>, a digital garden of thoughts, and explored ideas around Weight Space Programming. Each project has helped me understand a different side of technology, from solving technical problems to creating more personal and interactive experiences.
+              </p>
+            </div>
 
-        <p class="text-muted-lavender text-lg leading-relaxed">
-          Throughout my journey, I've explored projects involving AI-based disaster management, hand gesture detection, intelligent wearable safety systems, cybersecurity, and creative interactive applications. I'm also interested in Generative AI and Agentic AI, particularly how large language models, AI agents, memory systems, and intelligent workflows are changing software development.
-        </p>
+            <div class="p-6 rounded-2xl border border-muted-lavender bg-blue-velvet/50">
+              <h3 class="text-xl font-bold text-silk-white mb-4 font-serif flex items-center gap-2">
+                <svg class="w-5 h-5 text-soft-periwinkle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                What Fascinates Me
+              </h3>
+              <p class="text-muted-lavender leading-relaxed mb-4">
+                Artificial Intelligence is one of the fields I find most interesting because it connects mathematics, programming, creativity, and real-world problem-solving.
+              </p>
+              <ul class="space-y-3 text-muted-lavender leading-relaxed list-disc pl-6">
+                <li><strong class="text-silk-white">Machine Learning and Deep Learning:</strong> Understanding how machines learn patterns and make predictions.</li>
+                <li><strong class="text-silk-white">Computer Vision:</strong> Exploring how computers interpret images and visual information.</li>
+                <li><strong class="text-silk-white">Generative AI:</strong> Understanding large language models and how they generate useful outputs.</li>
+                <li><strong class="text-silk-white">Agentic AI:</strong> Exploring intelligent agents, tools, memory, context engineering, MCP, and multi-agent systems.</li>
+                <li><strong class="text-silk-white">Experimental Technology:</strong> Testing unusual ideas and discovering new possibilities through implementation.</li>
+              </ul>
+              <p class="text-muted-lavender leading-relaxed mt-4">
+                I'm continuously expanding my knowledge in these areas and prefer understanding the underlying concepts rather than simply relying on tools.
+              </p>
+            </div>
 
-        <p class="text-muted-lavender text-lg leading-relaxed">
-          Beyond technology, I enjoy creativity, exploring different disciplines, experimenting with ideas, and documenting my learning journey. My goal is to grow into an AI Engineer who combines technical understanding, creativity, and problem-solving to build meaningful technology.
-        </p>
+            <div class="p-6 rounded-2xl border border-muted-lavender bg-blue-velvet/50">
+              <h3 class="text-xl font-bold text-silk-white mb-4 font-serif flex items-center gap-2">
+                <svg class="w-5 h-5 text-dusty-rose" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Beyond Coding
+              </h3>
+              <p class="text-muted-lavender leading-relaxed mb-4">
+                I believe curiosity shouldn't be restricted to one field. I enjoy creative experimentation, exploring different disciplines, turning random ideas into small projects, and documenting what I learn. Content creation is another way I express this interest: sharing discoveries, explaining concepts, and connecting with people who are learning and building too.
+              </p>
+              <p class="text-muted-lavender leading-relaxed">
+                I like combining technical thinking with creativity because interesting ideas often emerge when different disciplines meet.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl border border-muted-lavender bg-blue-velvet/50">
+              <h3 class="text-xl font-bold text-silk-white mb-4 font-serif flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-silk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                How I Learn and Build
+              </h3>
+              <div class="flex flex-col items-center justify-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-full border-2 border-rose-silk flex items-center justify-center text-rose-silk font-bold text-lg">UNDERSTAND</div>
+                <div class="w-12 h-12 rounded-full border-2 border-soft-periwinkle flex items-center justify-center text-soft-periwinkle font-bold text-lg">EXPERIMENT</div>
+                <div class="w-12 h-12 rounded-full border-2 border-dusty-rose flex items-center justify-center text-dusty-rose font-bold text-lg">BUILD</div>
+              </div>
+              <p class="text-muted-lavender leading-relaxed">
+                My approach to learning follows three simple steps: understand, experiment, build. First, I try to understand the concept and why it works. Then I experiment, explore different approaches, and learn from what doesn't work. Finally, I apply that knowledge by building something practical.
+              </p>
+              <p class="text-muted-lavender leading-relaxed mt-4">
+                I don't expect every experiment to become a finished product. Sometimes the most valuable outcome is a better understanding of a problem or a new direction worth exploring.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl border border-muted-lavender bg-blue-velvet/50">
+              <h3 class="text-xl font-bold text-silk-white mb-4 font-serif flex items-center gap-2">
+                <svg class="w-5 h-5 text-soft-periwinkle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.335-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.335-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                Where I'm Heading
+              </h3>
+              <p class="text-muted-lavender leading-relaxed">
+                My current goal is to build a strong foundation in Computer Science and grow into an AI Engineer capable of designing and developing intelligent applications.
+              </p>
+              <p class="text-muted-lavender leading-relaxed mt-4">
+                I want to gain deeper practical experience in AI/ML, Computer Vision, Generative AI, and Agentic AI while improving my software development and problem-solving skills. I'm looking forward to working on challenging projects, learning from experienced people, collaborating with other builders, and contributing to technology that solves meaningful problems.
+              </p>
+              <p class="text-muted-lavender leading-relaxed mt-4">
+                <strong class="text-silk-white">I'm not here just to follow what's new in technology.</strong> I want to understand it, experiment with it, and eventually build with it. That's the journey I'm building, one experiment at a time.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -606,7 +715,6 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
-          <!-- AI & ML -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
             <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.071-7.071l-.707-.707a5 5 0 01-7.071 7.071z"/></svg>
@@ -614,8 +722,6 @@
             <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Artificial Intelligence &amp; Machine Learning</h3>
             <p class="text-sm text-muted-lavender leading-relaxed">Understanding ML fundamentals, deep learning concepts, and how neural networks learn from data.</p>
           </div>
-
-          <!-- Computer Vision -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
             <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.483 7.74 7.764 4 12 4c4.237 0 8.518 3.74 9.542 8m-7.084 4c4.237 0 8.518-3.74 9.542-8C19.018 15.74 14.736 12 10.308 12"/></svg>
@@ -623,8 +729,6 @@
             <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Computer Vision &amp; Image Processing</h3>
             <p class="text-sm text-muted-lavender leading-relaxed">Image segmentation, flood region identification, and visual information analysis using U-Net and ResNet34 architectures.</p>
           </div>
-
-          <!-- Generative AI -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
             <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -632,8 +736,6 @@
             <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Generative AI &amp; Large Language Models</h3>
             <p class="text-sm text-muted-lavender leading-relaxed">Exploring LLMs, prompt engineering, context engineering, and how AI agents with memory systems are changing software development.</p>
           </div>
-
-          <!-- Agentic AI -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
             <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0 0l-8-8-4 4-8-8m8 8h-8M3 13h8M3 13v8m0 0l8-8 4 4 8 8m-8 8h-8"/></svg>
@@ -641,11 +743,9 @@
             <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Agentic AI &amp; Autonomous Systems</h3>
             <p class="text-sm text-muted-lavender leading-relaxed">AI agents, multi-agent systems, Model Context Protocol (MCP), and intelligent workflows with LLM-based reasoning.</p>
           </div>
-
-          <!-- Creative Tech -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 hover:border-rose-silk transition-colors group">
             <div class="w-12 h-12 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 8.068 9.246 9.068 7 9.5c-2.657.505-3.508 2.125-3.21 3.99.297 1.873 1.595 3.392 3.43 4.043 1.833.652 3.568.782 5.222.554 1.655-.225 2.98-1.026 3.595-2.418.614-1.39.067-2.921-.881-4.124-.943-1.195-1.958-1.692-3.07-1.946-.743-.164-1.472-.226-2.167-.17M15 15.551c-.033.254-.072.497-.118.733a1 1 0 01-.151.248l-.12.091a2 2 0 01-.27.178l-.106.074a3 3 0 01-.414.239c-.127.063-.255.12-.384.17q-.16.064-.321.123a6 6 0 01-.742.273c-.126.04-.252.08-.379.119a9 9 0 01-.556.148c-.148.034-.298.06-.447.089a11 11 0 01-.575.078c-.18.035-.359.06-.536.088a16 16 0 01-.632.082c-.187.03-.373.051-.559.074a24 24 0 01-.636.066c-.192.026-.384.043-.575.062a42 42 0 01-.577.052c-.185.02-.37.033-.554.048a70 70 0 01-1.07.074c-.265.02-.53.032-.795.043a100 100 0 01-1.196.038c-.29.012-.58.019-.87.018a157 157 0 01-2.152-.002c-.332-.001-.663-.008-.994-.015a250 250 0 01-1.583-.024c-.376-.01-.751-.02-1.126-.035a500 500 0 01-2.15-.058c-.429-.013-.856-.028-1.283-.047a1000 1000 0 01-2.634-.084c-.51-.018-1.018-.038-1.525-.066a2500 2500 0 01-3.05-.12c-.61-.03-1.216-.066-1.821-.106a5000 5000 0 01-2.859-.163c-.677-.047-1.35-.096-2.019-.162a10000 10000 0 01-3.42-.246c-.672-.052-1.342-.106-2.008-.174a50000 50000 0 01-3.282-.234c-.657-.052-1.311-.107-1.961-.174q-.65-.066-1.294-.143a100000 100000 0 01-2.362-.212c-.702-.068-1.399-.14-2.094-.224a500000 500000 0 01-3.143-.269c-.748-.069-1.492-.142-2.23-.228c-.747-.087-1.49-.18-2.232-.285a1000000 1000000 0 01-2.956-.313c-.692-.077-1.381-.159-2.067-.251a1e7 1e7 0 01-2.737-.283c-.764-.086-1.522-.177-2.279-.282a1e8 1e8 0 01-2.875-.303c-.739-.082-1.474-.17-2.207-.265a1e9 1e9 0 01-2.924-.301c-.729-.078-1.454-.162-2.177-.254a1e10 1e10 0 01-3.196-.314c-.758-.079-1.511-.163-2.263-.256a1e11 1e11 0 01-3.635-.311c-.777-.067-1.55-.138-2.321-.217a1e12 1e12 0 01-4.274-.307c-.794-.058... (line truncated)</svg>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             </div>
             <h3 class="text-xl font-bold text-silk-white mb-3 font-serif">Creative Technology &amp; Experimental Projects</h3>
             <p class="text-sm text-muted-lavender leading-relaxed">Interactive applications, creative coding, and turning everyday ideas into small digital experiments.</p>
@@ -663,7 +763,6 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-8">
-          <!-- Programming -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
             <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">Programming</h3>
             <div class="space-y-4">
@@ -677,8 +776,6 @@
               </div>
             </div>
           </div>
-
-          <!-- AI & ML -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
             <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">AI &amp; Machine Learning</h3>
             <div class="space-y-4">
@@ -708,8 +805,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Generative & Agentic AI -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
             <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">Generative &amp; Agentic AI</h3>
             <div class="space-y-4">
@@ -743,8 +838,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Tools & Platforms -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
             <h3 class="text-xl font-bold text-silk-white mb-6 font-serif">Tools &amp; Platforms</h3>
             <div class="space-y-4">
@@ -796,6 +889,20 @@
       </div>
     </section>
 
+    <!-- Writing & Experiments -->
+    <section id="writing" class="section py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-silk-white mb-6 font-serif">Writing &amp; Experiments</h2>
+          <p class="text-muted-lavender">Notes, ideas, technical explorations, and lessons from my journey in technology.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="blog-grid">
+          <!-- Blog posts injected by TS -->
+        </div>
+      </div>
+    </section>
+
     <!-- Currently Exploring -->
     <section id="exploring" class="section bg-blue-velvet py-20">
       <div class="max-w-4xl mx-auto px-6">
@@ -836,7 +943,6 @@
               <p class="text-muted-lavender text-sm">For SafePulse, a Zero-Data Smart Wearable Compiler prototype for women's safety.</p>
             </div>
           </div>
-
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
             <div class="w-12 h-12 rounded bg-soft-periwinkle/20 text-soft-periwinkle flex items-center justify-center flex-shrink-0">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6v-6h12v6zm0-8H6V9h12v2z"/></svg>
@@ -846,7 +952,6 @@
               <p class="text-muted-lavender text-sm">Through Project Spectre.</p>
             </div>
           </div>
-
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
             <div class="w-12 h-12 rounded bg-muted-lavender/20 text-muted-lavender flex items-center justify-center flex-shrink-0">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6v-4h12v4zm0-6H6V7h12v6z"/></svg>
@@ -856,10 +961,9 @@
               <p class="text-muted-lavender text-sm">Academic project development in AI-based disaster management.</p>
             </div>
           </div>
-
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 flex flex-col md:flex-row md:items-center gap-6">
             <div class="w-12 h-12 rounded bg-dusty-rose/20 text-dusty-rose flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.34 1.06 4.39 2.57 5.83l-.99 3.55C5.69 19.5 7.95 21 10.28 21h3.45c2.33 0 4.59-1.5 5.27-3.86l-.99-3.55C16.94 13.39 18 11.34 18 9c0-3.87-3.13-7-7-7zm-3 13.33c0 .18-.02.36-.05.54l-.6 2.14A.36.36 0 0 1 8.29 19H6.5l2.23-3.27a1 1 0 0 1 .94-.67h1.94a1 1 0 0 1 .94.67L15.5 19h-1.79c-.32 0-.62-.15-.83-.41l-.6-2.14c-.03-.18-.05-.36-.05-.54 0-.62.51-1.13 1.13-1.13h1.47c.62 0 1.13.51 1.13 1.13 0 .18-.02.36-.05.54L14.4 19h-2.81l1.28-1.88a.37.37 0 0 1 .34-.23h1.47c.62 0 1.13-.51 1.13-1.13 0-3.87-3.13-7-7-7-3.87 0-7 3.13-7 7 0 .62.51 1.13 1.13 1.13h1.47c.62 0 1.13-.51 1.13-1.13 0-.18-.02-.36-.05-.54l-1.19-4.28H8.12c.62 0 1.13.51 1.13 1.13 0 .18-.02.36-.05.54L7 18.33c0 .62-.51 1.13-1.13 1.13H6c-.62 0-1.13-.51-1.13-1.13 0-3.87 3.13-7 7-7m4.88-5.34L12 10.98l-1.88 2.76z"/></svg>
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.34 1.06 4.39 2.57 5.83l-.99 3.55C5.69 19.5 7.95 21 10.28 21h3.45c2.33 0 4.59-1.5 5.27-3.86l-.99-3.55C16.94 13.39 18 11.34 18 9c0-3.87-3.13-7-7-7zm-3 13.33c0 .18-.02.36-.05.54l-.6 2.14A.36.36 0 0 1 8.29 19H6.5l2.23-3.27a1 1 0 01.94-.67h1.94a1 1 0 01.94.67L15.5 19h-1.79c-.32 0-.62-.15-.83-.41l-.6-2.14c-.03-.18-.05-.36-.05-.54 0-.62.51-1.13 1.13-1.13h1.47c.62 0 1.13.51 1.13 1.13 0 .18-.02.36-.05.54L14.4 19h-2.81l1.28-1.88a.37.37 0 0 1 .34-.23h1.47c.62 0 1.13-.51 1.13-1.13 0-3.87-3.13-7-7-7-3.87 0-7 3.13-7 7 0 .62.51 1.13 1.13 1.13h1.47c.62 0 1.13-.51 1.13-1.13 0-.18-.02-.36-.05-.54l-1.19-4.28H8.12c.62 0 1.13.51 1.13 1.13 0 .18-.02.36-.05.54L7 18.33c0 .62-.51 1.13-1.13 1.13H6c-.62 0-1.13-.51-1.13-1.13 0-3.87 3.13-7 7-7m4.88-5.34L12 10.98l-1.88 2.76z"/></svg>
             </div>
             <div>
               <h4 class="text-lg font-bold text-silk-white mb-1">Independent Experimentation</h4>
@@ -907,13 +1011,11 @@
             <h4 class="text-lg font-bold text-silk-white mb-3 font-serif">Creative Experimentation</h4>
             <p class="text-muted-lavender text-sm leading-relaxed">Turning random ideas into small experiments and exploring what's possible.</p>
           </div>
-
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 text-center">
             <svg class="w-8 h-8 text-soft-periwinkle mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             <h4 class="text-lg font-bold text-silk-white mb-3 font-serif">Multiple Disciplines</h4>
             <p class="text-muted-lavender text-sm leading-relaxed">Connecting technology with everyday experiences across different fields.</p>
           </div>
-
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50 text-center">
             <svg class="w-8 h-8 text-dusty-rose mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.948 15H11a8.999 8.999 0 00-4.899-11.945zM11 3.055v9.535m0 0a8.997 8.997 0 01-4.899-11.945A8.997 8.997 0 0111 3.055zM16.586 8.414a2 2 0 012.828 0l2.828 2.828a2 2 0 010 2.828l-2.828 2.828a2 2 0 01-2.828 0l-2.828-2.828a2 2 0 010-2.828l2.828-2.828z"/></svg>
             <h4 class="text-lg font-bold text-silk-white mb-3 font-serif">Content Creation</h4>
@@ -934,7 +1036,6 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-12">
-          <!-- Contact details -->
           <div class="space-y-8">
             <div class="flex items-start gap-4">
               <div class="w-10 h-10 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center shrink-0">
@@ -945,17 +1046,15 @@
                 <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="text-sm text-rose-silk hover:underline">github.com/bharvadnidhi9</a>
               </div>
             </div>
-
             <div class="flex items-start gap-4">
               <div class="w-10 h-10 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.779-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm4.47-1.75h-3v11h3v-11zm7.975-1.182c-.18-.427-.64-1.008-1.13-1.19.491-.178.982-.299 1.481-.299 1.949 0 3.57 1.357 3.57 3.04v1.443c0 1.684-1.621 3.039-3.583 3.039-1.923 0-2.551-.92-2.859-2.167H13v1.328c0 1.092-.59 1.842-1.37 1.842-0.77 0-1.326-.652-1.326-1.541V9.5h1.873c.346 0 .679-.113.897-.317.654-.608.72-1.568.182-2.361h-.018l-.011-.014c-.79-1.196-1.886-1.923-3.217-1.923-2.303 0-3.868 1.491-3.868 3.303v1.428c0 1.083-.37 1.896-.99 2.34-.463.332-.811.784-.965 1.353-.076.284-.109.589-.109.925v2.8h3.272v-2.8c0-.508.208-.892.636-1.152.602-.366 1.084-.634 1.584-.634 1.031 0 1.632.721 1.632 1.722v2.843h3.567V9.5c0-2.107 1.042-3.639 3.267-3.639 1.82 0 3.003 1.19 3.214 2.281.087.449.134.913.134 1.355v3.24c0 1.688-1.395 3.05-3.42 3.05-1.666 0-2.438-.866-2.837-2.018h-.016c-.192-.54-.67-.959-1.292-.959-.872 0-1.48.829-1.48 1.719v2.25H9v-8.76h1.667c.444 0 .804-.332.95-.763.262-.772.192-1.746-.472-2.561-.643-.784-1.49-1.239-2.39-1.239-1.733 0-2.886 1.188-2.886 2.748v1.395c0 .61.296 1.055.662 1.293l.012.008c.494.326.869.622 1.134.867.229.212.341.472.341.77v2.919H6v-2.919c0-1.031.628-1.711 1.326-1.711.633 0 1.145.661 1.145 1.54V19h-3.25v-11h3.437c.292 0 .61-.125.841-.367.552-.578.649-1.557.224-2.382-.736-1.444-1.894-2.332-3.356-2.332-2.089 0-3.506 1.338-3.506 3.002v2.076c0 .951.372 1.715.959 2.245.436.394.803.939.962 1.59.078.322.117.658.117 1.034v2.843H13v-9h3.668c.316 0 .635-.127.858-.366l.001-.001c.647-.646.827-1.689.353-2.537-.735-1.32-1.875-2.111-3.271-2.111-2.045 0-3.418 1.334-3.418 2.976v2.091c0 .825.421 1.485.971 1.947l.002.002c.468.394.713.897.713 1.457v2.859H13z"/></svg>
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.779-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm4.47-1.75h-3v11h3v-11zm7.975-1.182c-.18-.427-.64-1.008-1.13-1.19.491-.178.982-.299 1.481-.299 1.949 0 3.57 1.357 3.57 3.04v1.443c0 1.684-1.621 3.039-3.583 3.039-1.923 0-2.551-.92-2.859-2.167H13v1.328c0 1.092-.59 1.842-1.37 1.842-0.77 0-1.326-.652-1.326-1.541V9.5h1.873c.346 0 .679-.113.897-.317.654-.608.72-1.568.182-2.361h-.018l-.011-.014c-.79-1.196-1.886-1.923-3.217-1.923-2.303 0-3.868 1.491-3.868 3.303v1.428c0 1.083-.37 1.896-.99 2.34-.463.332-.811.784-.965 1.353-.076.284-.109.589-.109.925v2.8h3.272v-2.8c0-.508.208-.892.636-1.152.602-.366 1.084-.634 1.584-.634 1.031 0 1.632.721 1.632 1.722v2.843h3.567V9.5c0-2.107 1.042-3.639 3.267-3.639 1.82 0 3.003 1.19 3.214 2.281.087.449.134.913.134 1.355v3.24c0 1.688-1.395 3.05-3.42 3.05-1.666 0-2.438-.866-2.837-2.018h-.016c-.192-.54-.67-.959-1.292-.959-.872 0-1.48.829-1.48 1.719v2.25H9v-8.76h1.667c.444 0 .804-.332.95-.763.262-.772.192-1.746-.472-2.561-.643-.784-1.49-1.239-2.39-1.239-1.733 0-2.886 1.188-2.886 2.748v1.395c0 .61.296 1.055.662 1.293l.012.008c.494.326.869.622 1.134.867.229.212.341.472.341.77v2.919H6v-2.919c0-1.031.628-1.711 1.326-1.711.633 0 1.145.661 1.145 1.54V19h-3.25v-11h3.437c.292 0 .61-.125.841-.367.552-.578.649-1.557.224-2.382-.736-1.444-1.894-2.332-3.356-2.332-2.089 0-3.506 1.338-3.506 3.002v2.076c0 .951.372 1.715.959 2.245.436.394.803.939.962 1.59.078.322.117.658.117 1.034v2.843H13v-9h3.668c.316 0 .635-.127.858-.367l.001-.001c.647-.646.827-1.689.353-2.537-.735-1.32-1.875-2.111-3.271-2.111-2.045 0-3.418 1.334-3.418 2.976v2.091c0 .825.421 1.485.971 1.947l.002.002c.468.394.713.897.713 1.457v2.859H13z"/></svg>
               </div>
               <div>
                 <p class="text-sm font-medium text-silk-white mb-1">LinkedIn</p>
                 <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="text-sm text-rose-silk hover:underline">linkedin.com/in/nidhi-bharvad-0520a1366</a>
               </div>
             </div>
-
             <div class="flex items-start gap-4">
               <div class="w-10 h-10 rounded bg-rose-silk/20 text-rose-silk flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -967,7 +1066,6 @@
             </div>
           </div>
 
-          <!-- Contact form -->
           <div class="p-8 rounded-2xl border border-muted-lavender bg-midnight-velvet/50">
             <form id="contact-form" class="space-y-5">
               <div class="grid md:grid-cols-2 gap-5">
@@ -1023,10 +1121,6 @@
         </div>
         <div class="w-full md:w-auto flex flex-col md:flex-row md:items-center gap-2 mt-4 md:mt-0">
           <a href="#projects" onclick="router.navigate('projects')" class="text-sm text-muted-lavender hover:text-rose-silk transition-colors">View Projects</a>
-          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 text-sm text-muted-lavender hover:text-rose-silk transition-colors">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-            Download Resume
-          </a>
         </div>
       </div>
 
