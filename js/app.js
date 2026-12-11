@@ -10,7 +10,7 @@
  * - Contact form mailto with honest feedback (no false delivery claims)
  * - Data for Skills and Projects sections (editable, separate from HTML)
  */
-// Project data — real information only, no invented links or stats
+// Project data — exactly 4 projects, real information only
 const projects = [
     {
         id: 1,
@@ -47,25 +47,6 @@ const projects = [
         technologies: ['Understanding underlying concepts', 'Practical experimentation', 'Implementation', 'Technical documentation'],
         status: 'In Progress',
         github: 'https://github.com/bharvadnidhi9/Test',
-        featured: false,
-    },
-    {
-        id: 5,
-        title: 'Hand Gesture Detection',
-        description: 'A computer vision project focused on detecting and interpreting human hand gestures through visual input. Explores gesture recognition and opportunities for more natural human-computer interaction.',
-        category: 'Artificial Intelligence | Computer Vision',
-        technologies: ['Computer Vision', 'Image Processing', 'Gesture Recognition', 'Human-Computer Interaction'],
-        status: 'Completed',
-        featured: false,
-    },
-    {
-        id: 6,
-        title: 'Project Spectre',
-        description: 'A team-based Smart India Hackathon project focused on developing a Host-Based Intrusion Detection and Active Response System (HIDS/EDR). Uses kernel-level event monitoring and structured detection rules to identify suspicious system activities.',
-        category: 'Cybersecurity | Systems Programming | Intrusion Detection',
-        technologies: ['Rust and C', 'eBPF tracepoints', 'Kernel event monitoring', 'Sigma rule detection', 'Pratt AST parsing', 'Process relationship correlation', 'Generational graph keying', 'Kernel-level containment mechanisms'],
-        status: 'Team Hackathon Project',
-        github: 'https://github.com/Aayushbankar/spectre-prism',
         featured: false,
     },
 ];
