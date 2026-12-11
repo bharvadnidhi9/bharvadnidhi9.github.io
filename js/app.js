@@ -5,9 +5,10 @@
  *
  * Handles:
  * - Active nav highlighting via IntersectionObserver
+ * - Scroll reveal animations
  * - Mobile menu toggle (keyboard + touch accessible)
  * - Contact form mailto with honest feedback (no false delivery claims)
- * - Mango tree individual mango hover shine (mouse, focus, touch)
+ * - Data for Skills and Projects sections (editable, separate from HTML)
  */
 // Project data — real information only, no invented links or stats
 const projects = [
@@ -16,7 +17,7 @@ const projects = [
         title: 'AI-Based Disaster Management — Flood Segmentation',
         description: 'An academic project focused on using AI and computer vision techniques for flood-related image analysis. Explores image segmentation to identify flooded regions and transform visual information into meaningful insights for disaster management.',
         category: 'Artificial Intelligence | Deep Learning | Computer Vision',
-        technologies: ['Image Segmentation', 'Deep Learning', 'U-Net Architecture', 'ResNet34', 'Flood Region Identification'],
+        technologies: ['Image Segmentation', 'Deep Learning', 'U-Net', 'ResNet34'],
         status: 'Academic Project',
         featured: true,
     },
@@ -31,25 +32,6 @@ const projects = [
     },
     {
         id: 3,
-        title: 'Project Spectre',
-        description: 'A team-based Smart India Hackathon project focused on developing a Host-Based Intrusion Detection and Active Response System (HIDS/EDR). Uses kernel-level event monitoring and structured detection rules to identify suspicious system activities.',
-        category: 'Cybersecurity | Systems Programming | Intrusion Detection',
-        technologies: ['Rust and C', 'eBPF tracepoints', 'Kernel event monitoring', 'Sigma rule detection', 'Pratt AST parsing', 'Process relationship correlation', 'Generational graph keying', 'Kernel-level containment mechanisms'],
-        status: 'Team Hackathon Project',
-        github: 'https://github.com/Aayushbankar/spectre-prism',
-        featured: true,
-    },
-    {
-        id: 4,
-        title: 'Hand Gesture Detection',
-        description: 'A computer vision project focused on detecting and interpreting human hand gestures through visual input. Explores gesture recognition and opportunities for more natural human-computer interaction.',
-        category: 'Artificial Intelligence | Computer Vision',
-        technologies: ['Computer Vision', 'Image Processing', 'Gesture Recognition', 'Human-Computer Interaction'],
-        status: 'Completed',
-        featured: false,
-    },
-    {
-        id: 5,
         title: 'Stern — A Garden of Thoughts',
         description: 'A personal experimental project built around the idea of turning daily thoughts into a growing digital garden. Users write their thoughts, and an interactive frog responds. The garden evolves as users continue writing.',
         category: 'Personal Project | Creative Technology | Interactive Application',
@@ -58,7 +40,7 @@ const projects = [
         featured: false,
     },
     {
-        id: 6,
+        id: 4,
         title: 'Weight Space Programming (WSP)',
         description: 'An ongoing exploration of Weight Space Programming. The focus is on understanding the concepts, experimenting with implementation, documenting technical findings, and exploring possible applications.',
         category: 'Programming | Experimental Learning | Technology Exploration',
@@ -67,65 +49,97 @@ const projects = [
         github: 'https://github.com/bharvadnidhi9/Test',
         featured: false,
     },
+    {
+        id: 5,
+        title: 'Hand Gesture Detection',
+        description: 'A computer vision project focused on detecting and interpreting human hand gestures through visual input. Explores gesture recognition and opportunities for more natural human-computer interaction.',
+        category: 'Artificial Intelligence | Computer Vision',
+        technologies: ['Computer Vision', 'Image Processing', 'Gesture Recognition', 'Human-Computer Interaction'],
+        status: 'Completed',
+        featured: false,
+    },
+    {
+        id: 6,
+        title: 'Project Spectre',
+        description: 'A team-based Smart India Hackathon project focused on developing a Host-Based Intrusion Detection and Active Response System (HIDS/EDR). Uses kernel-level event monitoring and structured detection rules to identify suspicious system activities.',
+        category: 'Cybersecurity | Systems Programming | Intrusion Detection',
+        technologies: ['Rust and C', 'eBPF tracepoints', 'Kernel event monitoring', 'Sigma rule detection', 'Pratt AST parsing', 'Process relationship correlation', 'Generational graph keying', 'Kernel-level containment mechanisms'],
+        status: 'Team Hackathon Project',
+        github: 'https://github.com/Aayushbankar/spectre-prism',
+        featured: false,
+    },
 ];
-const blogPosts = [
+// Skills data — separate from HTML for easy editing
+const skills = [
     {
-        id: 1,
-        slug: 'exploring-weight-space-programming',
-        title: 'Exploring Weight Space Programming: My First Experiments',
-        excerpt: 'Initial experiments with Weight Space Programming — understanding the concept, testing implementation approaches, and documenting findings along the way.',
-        category: 'Project Breakdowns',
-        tags: ['Weight Space Programming', 'Experimental', 'AI/ML'],
-        status: 'planned',
+        title: 'Programming',
+        skills: [
+            { name: 'Python', type: 'used' },
+            { name: 'Git and GitHub', type: 'used' },
+            { name: 'C', type: 'concept' },
+            { name: 'Rust', type: 'concept' },
+        ],
     },
     {
-        id: 2,
-        slug: 'understanding-agentic-ai',
-        title: 'Understanding Agentic AI: From LLMs to Intelligent Agents',
-        excerpt: 'Notes on how large language models, AI agents, memory systems, context engineering, and multi-agent systems are changing software development.',
-        category: 'Agentic AI',
-        tags: ['Agentic AI', 'LLMs', 'MCP', 'Context Engineering'],
-        status: 'planned',
+        title: 'AI & Machine Learning',
+        skills: [
+            { name: 'Machine Learning Fundamentals', type: 'concept' },
+            { name: 'Deep Learning Fundamentals', type: 'concept' },
+            { name: 'Computer Vision', type: 'concept' },
+            { name: 'Image Segmentation', type: 'concept' },
+            { name: 'Neural Networks', type: 'concept' },
+            { name: 'AI-Based Prototyping', type: 'concept' },
+        ],
     },
     {
-        id: 3,
-        slug: 'building-safepulse',
-        title: 'Building SafePulse: Exploring Natural Language to Neural Networks',
-        excerpt: 'Documentation of the SafePulse wearable safety prototype — translating natural-language safety rules into neural-network logic using an LLM-based approach.',
-        category: 'Project Breakdowns',
-        tags: ['SafePulse', 'Generative AI', 'Wearable Technology', 'Streamlit'],
-        status: 'planned',
+        title: 'Generative & Agentic AI',
+        skills: [
+            { name: 'Large Language Models', type: 'concept' },
+            { name: 'Prompt Engineering', type: 'concept' },
+            { name: 'Context Engineering', type: 'concept' },
+            { name: 'Generative AI Fundamentals', type: 'concept' },
+            { name: 'Agentic AI Fundamentals', type: 'concept' },
+            { name: 'AI Agent Concepts', type: 'concept' },
+            { name: 'Model Context Protocol (MCP)', type: 'exploring' },
+        ],
+    },
+    {
+        title: 'Frameworks & Technologies',
+        skills: [
+            { name: 'Streamlit', type: 'concept' },
+            { name: 'U-Net', type: 'concept' },
+            { name: 'ResNet34', type: 'concept' },
+            { name: 'eBPF', type: 'concept' },
+            { name: 'Sigma Rules & AST Parsing', type: 'concept' },
+        ],
     },
 ];
 /* ---------- Render Projects ---------- */
-function renderProjects(filter = 'all') {
+function renderProjects() {
     const projectGrid = document.getElementById('project-grid');
     if (!projectGrid)
         return;
-    const filtered = filter === 'all'
-        ? projects
-        : projects.filter((p) => p.category.toLowerCase().includes(filter.toLowerCase()));
-    projectGrid.innerHTML = filtered
+    projectGrid.innerHTML = projects
         .map((p) => {
         const techChips = p.technologies
             .map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`)
             .join('');
         const links = [];
         if (p.github) {
-            links.push(`<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-muted-lavender text-xs font-medium text-silk-white hover:border-rose-silk hover:text-rose-silk transition-colors group">
+            links.push(`<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-muted-blue-grey text-xs font-medium text-warm-ivory hover:border-soft-sage hover:text-soft-sage transition-colors group">
             <svg class="w-3 h-3 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.422 18.27-3.815 17.71-3.815 17.71-2.956 17.14-2.379 17.4-2.379 17.4c2.372.416 3.617 2.273 3.617 2.273 2.724 3.375 5.248 2.4 5.248 2.4 2.266 3.057 4.656 2.177 4.656 2.177 3.527-.293 6.693-1.95 6.693-1.95-.743-4.654-1.886-5.926-2.167-6.19-3.506-.78-5.916-2.732-5.916-6.737 0-1.485.535-2.696 1.418-3.647-.144-.394-.605-1.964.01-4.095 0 0 1.168-.372 3.83 1.435a11.53 11.53 0 013.156-.368c1.618 0 3.233.125 4.807.366 2.67-1.807 3.822-1.435 3.822-1.435.615 2.13.154 3.701.01 4.095.883.951 1.417 2.162 1.417 3.647 0 4.005-2.41 5.948-5.926 6.736.45.394.842 1.113.842 2.04 0 1.472-.01 2.666-.01 3.032 0 .32.217.695.825.577C17.562 21.797 21 17.295 21 12c0-6.627-5.374-12-12-12"/></svg>
             GitHub
           </a>`);
         }
         return `
-        <article class="project-card p-6 rounded-2xl flex flex-col group">
+        <article class="project-card p-6 rounded-2xl flex flex-col group reveal">
           <div class="flex justify-between items-start mb-4">
             <span class="status-tag px-2 py-1 rounded text-[10px] font-semibold uppercase tracking-tighter">${escapeHtml(p.status)}</span>
-            ${p.featured ? '<span class="px-2 py-1 rounded text-[10px] font-semibold text-rose-silk border border-rose-silk/30 uppercase tracking-tighter">Featured</span>' : ''}
+            ${p.featured ? '<span class="px-2 py-1 rounded text-[10px] font-semibold text-dusty-rose border border-dusty-rose/30 uppercase tracking-tighter">Featured</span>' : ''}
           </div>
-          <h3 class="text-lg font-bold text-silk-white mb-2 font-serif">${escapeHtml(p.title)}</h3>
-          <p class="text-xs text-muted-lavender mb-4 leading-relaxed">${escapeHtml(p.category)}</p>
-          <p class="text-sm text-silk-white mb-5 leading-relaxed flex-grow">${escapeHtml(p.description)}</p>
+          <h3 class="text-lg font-serif font-bold text-warm-ivory mb-2">${escapeHtml(p.title)}</h3>
+          <p class="text-xs text-muted-blue-grey mb-4 leading-relaxed">${escapeHtml(p.category)}</p>
+          <p class="text-sm text-warm-ivory mb-5 leading-relaxed flex-grow">${escapeHtml(p.description)}</p>
           <div class="flex flex-wrap gap-2 mb-5">${techChips}</div>
           <div class="flex gap-3">${links.join('')}</div>
         </article>
@@ -133,78 +147,39 @@ function renderProjects(filter = 'all') {
     })
         .join('');
 }
-/* ---------- Render Blog ---------- */
-function renderBlog() {
-    const blogGrid = document.getElementById('blog-grid');
-    if (!blogGrid)
+/* ---------- Render Skills ---------- */
+function renderSkills() {
+    const skillsGrid = document.getElementById('skills-grid');
+    if (!skillsGrid)
         return;
-    const published = blogPosts.filter((p) => p.status === 'published');
-    const planned = blogPosts.filter((p) => p.status !== 'published');
-    let html = '';
-    // Planned posts — always shown with status badge, no fake Read Article button
-    if (planned.length > 0) {
-        html += `<div class="col-span-full mb-8">
-      <h3 class="text-lg font-bold text-silk-white mb-4 font-serif">Upcoming</h3>
-      <div class="grid md:grid-cols-3 gap-6">
-        ${planned
-            .map((p) => `
-          <article class="blog-card p-6 rounded-2xl flex flex-col group">
-            <div class="flex justify-between items-start mb-4">
-              <span class="status-tag px-2 py-1 rounded text-[10px] font-semibold text-dusty-rose border border-dusty-rose/30 uppercase tracking-tighter">${escapeHtml(p.status)}</span>
+    skillsGrid.innerHTML = skills
+        .map((category) => {
+        const skillItems = category.skills
+            .map((s) => {
+            const typeClass = s.type === 'used' ? 'text-soft-sage font-semibold' :
+                s.type === 'concept' ? 'text-muted-blue-grey' :
+                    'text-dusty-rose font-semibold';
+            const typeLabel = s.type === 'used' ? 'Used' :
+                s.type === 'concept' ? 'Concept' :
+                    'Exploring';
+            return `
+            <div class="skill-tag px-4 py-3 rounded-lg text-sm flex items-center justify-between">
+              <span>${escapeHtml(s.name)}</span>
+              <span class="text-xs ${typeClass}">${typeLabel}</span>
             </div>
-            <h3 class="text-lg font-bold text-silk-white mb-2 font-serif">${escapeHtml(p.title)}</h3>
-            <p class="text-xs text-muted-lavender mb-3">${escapeHtml(p.category)}</p>
-            <p class="text-sm text-silk-white mb-5 leading-relaxed flex-grow">${escapeHtml(p.excerpt)}</p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              ${p.tags.map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`).join('')}
-            </div>
-            <p class="text-xs text-muted-lavender text-center italic">In progress — coming soon</p>
-          </article>
-        `)
-            .join('')}
-      </div>
-    </div>`;
-    }
-    // Published posts — with Read Article links
-    if (published.length > 0) {
-        html += `<div class="col-span-full mb-8">
-      <h3 class="text-lg font-bold text-silk-white mb-4 font-serif">Published</h3>
-      <div class="grid md:grid-cols-3 gap-6">
-        ${published
-            .map((p) => `
-          <article class="blog-card p-6 rounded-2xl flex flex-col group">
-            <div class="flex justify-between items-start mb-4">
-              <span class="status-tag px-2 py-1 rounded text-[10px] font-semibold text-rose-silk border border-rose-silk/30 uppercase tracking-tighter">${escapeHtml(p.status)}</span>
-            </div>
-            <h3 class="text-lg font-bold text-silk-white mb-2 font-serif">${escapeHtml(p.title)}</h3>
-            <p class="text-xs text-muted-lavender mb-3">${escapeHtml(p.category)}</p>
-            <p class="text-sm text-silk-white mb-5 leading-relaxed flex-grow">${escapeHtml(p.excerpt)}</p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              ${p.tags.map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`).join('')}
-            </div>
-            <a href="#writing/${p.slug}" class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-rose-silk text-xs font-medium text-rose-silk hover:bg-rose-silk hover:text-midnight-velvet transition-colors group">
-              Read Article <svg class="w-3 h-3 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6m0 0h14v12m0 0l-4-4m4 4H4"/></svg>
-            </a>
-          </article>
-        `)
-            .join('')}
-      </div>
-    </div>`;
-    }
-    if (html === '') {
-        html = `
-      <div class="col-span-full text-center py-20">
-        <div class="w-16 h-16 rounded-full bg-blue-velvet/50 border border-muted-lavender flex items-center justify-center mx-auto mb-6">
-          <svg class="w-8 h-8 text-muted-lavender" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          `;
+        })
+            .join('');
+        return `
+        <div class="p-6 rounded-2xl border border-muted-blue-grey bg-slate-blue/50 reveal">
+          <h3 class="text-xl font-serif font-bold text-warm-ivory mb-6">${escapeHtml(category.title)}</h3>
+          <div class="space-y-3">
+            ${skillItems}
+          </div>
         </div>
-        <h3 class="text-xl font-bold text-silk-white mb-3">Writing & Experiments</h3>
-        <p class="text-muted-lavender max-w-md mx-auto leading-relaxed">
-          I'm currently working on a few ideas. New notes and experiments will appear here soon.
-        </p>
-      </div>
-    `;
-    }
-    blogGrid.innerHTML = html;
+      `;
+    })
+        .join('');
 }
 /* ---------- Active Nav Highlighting (IntersectionObserver) ---------- */
 function setupActiveNav() {
@@ -222,18 +197,33 @@ function setupActiveNav() {
                     const href = link.getAttribute('href') || '';
                     if (href === `#${id}`) {
                         link.classList.add('active');
-                        link.classList.remove('text-muted-lavender');
-                        link.classList.add('text-rose-silk');
+                        link.classList.remove('text-muted-blue-grey');
+                        link.classList.add('text-soft-sage');
                     }
                     else {
-                        link.classList.remove('active', 'text-rose-silk');
-                        link.classList.add('text-muted-lavender');
+                        link.classList.remove('active', 'text-soft-sage');
+                        link.classList.add('text-muted-blue-grey');
                     }
                 });
             }
         });
     }, { threshold: 0.25, rootMargin: '-100px 0px -60% 0px' });
     sections.forEach((section) => observer.observe(section));
+}
+/* ---------- Scroll Reveal ---------- */
+function setupScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    if (reveals.length === 0)
+        return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    reveals.forEach((el) => observer.observe(el));
 }
 /* ---------- Mobile Menu ---------- */
 function setupMobileMenu() {
@@ -261,35 +251,13 @@ function setupMobileMenu() {
             openMenu();
     });
     closeBtn.addEventListener('click', closeMenu);
-    // Close on Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
             closeMenu();
         }
     });
-    // Close menu when clicking a nav link inside it
     menu.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', closeMenu);
-    });
-}
-/* ---------- Mango Tree Interactions ---------- */
-function setupMangoTree() {
-    const mangoes = document.querySelectorAll('.mango-shine');
-    mangoes.forEach((mango) => {
-        const showShine = () => {
-            mango.classList.add('ring-2', 'ring-rose-silk/50');
-            mango.style.filter = 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 180, 60, 0.6))';
-            mango.style.transform = 'scale(1.08)';
-        };
-        const hideShine = () => {
-            mango.classList.remove('ring-2', 'ring-rose-silk/50');
-            mango.style.filter = '';
-            mango.style.transform = '';
-        };
-        mango.addEventListener('mouseenter', showShine);
-        mango.addEventListener('mouseleave', hideShine);
-        mango.addEventListener('focus', showShine);
-        mango.addEventListener('blur', hideShine);
     });
 }
 /* ---------- Contact Form ---------- */
@@ -309,21 +277,16 @@ function setupContactForm() {
         const email = String(formData.get('email') || '');
         const subject = String(formData.get('subject') || 'Portfolio inquiry');
         const message = String(formData.get('message') || '');
-        // Build mailto URL
         const mailtoUrl = `mailto:bharvadnidhi11@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-        // Open email client
         window.location.href = mailtoUrl;
-        // Show honest feedback
         submitBtn.disabled = true;
         submitBtn.innerHTML = 'Opening Email…';
         feedback.classList.remove('hidden');
-        // Reset button after delay so user can send another
         setTimeout(() => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = 'Send Message';
         }, 2000);
     });
-    // Reset contact form
     if (resetBtnEl) {
         resetBtnEl.addEventListener('click', () => {
             feedback.classList.add('hidden');
@@ -345,11 +308,11 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 document.addEventListener('DOMContentLoaded', () => {
-    renderProjects('all');
-    renderBlog();
+    renderProjects();
+    renderSkills();
     setupActiveNav();
+    setupScrollReveal();
     setupMobileMenu();
-    setupMangoTree();
     setupContactForm();
     setFooterYear();
 });
