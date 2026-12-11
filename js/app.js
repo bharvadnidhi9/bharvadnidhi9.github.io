@@ -51,47 +51,14 @@ const projects = [
     },
 ];
 // Skills data — separate from HTML for easy editing
+// NOTE: Only skills the developer has explicitly confirmed are listed here.
+// Areas of interest (AI, ML, Computer Vision, Generative AI, Agentic AI) are
+// NOT included as skills unless explicitly confirmed.
 const skills = [
     {
         title: 'Programming',
         skills: [
             { name: 'Python', type: 'used' },
-            { name: 'Git and GitHub', type: 'used' },
-            { name: 'C', type: 'concept' },
-            { name: 'Rust', type: 'concept' },
-        ],
-    },
-    {
-        title: 'AI & Machine Learning',
-        skills: [
-            { name: 'Machine Learning Fundamentals', type: 'concept' },
-            { name: 'Deep Learning Fundamentals', type: 'concept' },
-            { name: 'Computer Vision', type: 'concept' },
-            { name: 'Image Segmentation', type: 'concept' },
-            { name: 'Neural Networks', type: 'concept' },
-            { name: 'AI-Based Prototyping', type: 'concept' },
-        ],
-    },
-    {
-        title: 'Generative & Agentic AI',
-        skills: [
-            { name: 'Large Language Models', type: 'concept' },
-            { name: 'Prompt Engineering', type: 'concept' },
-            { name: 'Context Engineering', type: 'concept' },
-            { name: 'Generative AI Fundamentals', type: 'concept' },
-            { name: 'Agentic AI Fundamentals', type: 'concept' },
-            { name: 'AI Agent Concepts', type: 'concept' },
-            { name: 'Model Context Protocol (MCP)', type: 'exploring' },
-        ],
-    },
-    {
-        title: 'Frameworks & Technologies',
-        skills: [
-            { name: 'Streamlit', type: 'concept' },
-            { name: 'U-Net', type: 'concept' },
-            { name: 'ResNet34', type: 'concept' },
-            { name: 'eBPF', type: 'concept' },
-            { name: 'Sigma Rules & AST Parsing', type: 'concept' },
         ],
     },
 ];
