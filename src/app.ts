@@ -78,9 +78,43 @@ interface SkillCategory {
 // NOT included as skills unless explicitly confirmed.
 const skills: SkillCategory[] = [
   {
-    title: 'Programming',
+    title: 'Programming Languages',
     skills: [
       { name: 'Python', type: 'used' },
+      { name: 'C', type: 'used' },
+      { name: 'Rust', type: 'used' },
+      { name: 'Java', type: 'used' },
+    ],
+  },
+  {
+    title: 'Machine Learning & Deep Learning',
+    skills: [
+      { name: 'Machine Learning Fundamentals', type: 'concept' },
+      { name: 'Neural Network Fundamentals', type: 'concept' },
+      { name: 'Deep Learning Model Development', type: 'concept' },
+    ],
+  },
+  {
+    title: 'Computer Vision',
+    skills: [
+      { name: 'Image Segmentation', type: 'concept' },
+      { name: 'U-Net', type: 'concept' },
+      { name: 'ResNet34', type: 'concept' },
+    ],
+  },
+  {
+    title: 'Currently Exploring',
+    skills: [
+      { name: 'AI & Large Language Models (LLMs)', type: 'exploring' },
+      { name: 'Retrieval-Augmented Generation (RAG)', type: 'exploring' },
+      { name: 'Agentic AI', type: 'exploring' },
+      { name: 'Model Context Protocol (MCP)', type: 'exploring' },
+    ],
+  },
+  {
+    title: 'AI Workflow',
+    skills: [
+      { name: 'Prompt Engineering', type: 'exploring' },
     ],
   },
 ];

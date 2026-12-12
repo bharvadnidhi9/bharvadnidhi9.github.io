@@ -19,6 +19,7 @@
             'soft-sage': '#9BAF9D',
             'dusty-rose': '#C99AA6',
             'muted-blue-grey': '#9AA9BD',
+            'warm-golden-yellow': '#F5D66B',
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'serif'],
@@ -31,11 +32,14 @@
             'reveal-up': 'reveal-up 0.8s ease-out forwards',
             'fade-in': 'fade-in 1s ease-out forwards',
             'letter-reveal': 'letter-reveal 0.6s ease-out forwards',
+            'wing-flap': 'wing-flap 3s ease-in-out infinite',
+            'wing-flap-delayed': 'wing-flap 3s ease-in-out infinite 1s',
+            'wing-flap-delayed-2': 'wing-flap 3s ease-in-out infinite 2s',
           },
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-12px)' },
+              '50%': { transform: 'translateY(-14px)' },
             },
             reveal-up: {
               '0%': { opacity: '0', transform: 'translateY(20px)' },
@@ -48,6 +52,10 @@
             'letter-reveal': {
               '0%': { opacity: '0', transform: 'translateY(30px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            'wing-flap': {
+              '0%, 100%': { transform: 'scaleY(1) rotate(0deg)' },
+              '50%': { transform: 'scaleY(0.55) rotate(6deg)' },
             },
           },
         },
@@ -67,6 +75,7 @@
       --soft-sage: #9BAF9D;
       --dusty-rose: #C99AA6;
       --muted-blue-grey: #9AA9BD;
+      --warm-golden-yellow: #F5D66B;
     }
 
     * {
@@ -137,6 +146,7 @@
     .text-soft-sage { color: var(--soft-sage); }
     .text-dusty-rose { color: var(--dusty-rose); }
     .text-muted-blue-grey { color: var(--muted-blue-grey); }
+    .text-warm-golden-yellow { color: var(--warm-golden-yellow); }
     .bg-deep-navy { background-color: var(--deep-navy); }
     .bg-slate-blue { background-color: var(--slate-blue); }
     .bg-warm-ivory { background-color: var(--warm-ivory); }
@@ -195,6 +205,29 @@
       left: 60%;
       background: radial-gradient(circle, var(--dusty-rose), transparent 70%);
       opacity: 0.1;
+    }
+
+    /* Butterfly */
+    .butterfly {
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .butterfly svg {
+      display: block;
+    }
+
+    .butterfly:hover,
+    .butterfly:focus {
+      filter: drop-shadow(0 0 12px var(--warm-golden-yellow)) drop-shadow(0 0 24px rgba(245, 214, 107, 0.5));
+      transform: scale(1.15);
+    }
+
+    .butterfly:focus-visible {
+      outline: 2px solid var(--warm-golden-yellow);
+      outline-offset: 4px;
     }
 
     /* Skill tags */
@@ -269,6 +302,7 @@
 
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
+      .butterfly,
       * {
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
@@ -500,6 +534,31 @@
       </p>
     </div>
   </footer>
+
+  <!-- Decorative butterflies -->
+  <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="butterfly absolute top-20 left-10 w-3 h-3 text-soft-sage/60 animate-[wing-flap_4s_ease-in-out_infinite]" style="--delay: 0s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+    <div class="butterfly absolute top-60 right-15 w-3 h-3 text-dusty-rose/50 animate-[wing-flap_5s_ease-in-out_infinite]" style="--delay: 1.5s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+    <div class="butterfly absolute bottom-40 left-20 w-3 h-3 text-warm-ivory/40 animate-[wing-flap_4_5s_ease-in-out_infinite]" style="--delay: 3s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+    <div class="butterfly absolute bottom-20 right-25 w-3 h-3 text-soft-sage/50 animate-[wing-flap_3_5s_ease-in-out_infinite]" style="--delay: 0.5s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+    <div class="butterfly absolute top-40 left-40 w-3 h-3 text-dusty-rose/40 animate-[wing-flap_5_5s_ease-in-out_infinite]" style="--delay: 2s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+    <div class="butterfly absolute top-10 right-60 w-3 h-3 text-soft-sage/50 animate-[wing-flap_4_5s_ease-in-out_infinite]" style="--delay: 2.5s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+    <div class="butterfly absolute bottom-30 right-10 w-2.5 h-2.5 text-warm-ivory/50 animate-[wing-flap_5s_ease-in-out_infinite]" style="--delay: 1s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
+    </div>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>
