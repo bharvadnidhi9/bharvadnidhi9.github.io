@@ -286,6 +286,20 @@
       transform: translateY(0);
     }
 
+    /* Journey cards */
+    .journey-card {
+      background: var(--slate-blue);
+    }
+
+    /* About: at-a-glance and education cards */
+    .glance-card {
+      background: var(--slate-blue);
+    }
+
+    .edu-entry {
+      background: var(--slate-blue);
+    }
+
     /* About grid */
     .about-grid {
       display: grid;
@@ -337,6 +351,7 @@
         <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#about">About</a>
         <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#skills">Skills</a>
         <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#projects">Projects</a>
+        <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#journey">Journey</a>
         <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#contact">Contact</a>
         <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-muted-blue-grey text-xs font-medium text-warm-ivory hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">Resume</a>
       </div>
@@ -361,6 +376,7 @@
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#about">About</a>
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#skills">Skills</a>
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#projects">Projects</a>
+        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#journey">Journey</a>
         <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#contact">Contact</a>
         <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-lg border border-muted-blue-grey text-xs font-medium text-warm-ivory hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">Resume</a>
       </div>
@@ -387,6 +403,12 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414a1 1 0 00-1.414-1.417L5 10.414A1 1 0 004.707 11H4a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
             View Resume
           </a>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+          <span class="chip px-3 py-1.5 rounded-full text-xs">INSPIRE Award · 2026</span>
+          <span class="chip px-3 py-1.5 rounded-full text-xs">Google Cloud Generative AI Leader Track · 2026</span>
+          <span class="chip px-3 py-1.5 rounded-full text-xs">Diploma in Computer Engineering</span>
         </div>
       </div>
 
@@ -443,6 +465,60 @@
             </p>
           </div>
         </div>
+
+        <div class="space-y-6">
+          <!-- At a glance -->
+          <div class="glance-card p-6 rounded-2xl border border-muted-blue-grey bg-slate-blue/50">
+            <h3 class="text-xl font-serif font-bold text-warm-ivory mb-4">At a glance</h3>
+            <div class="space-y-4">
+              <div class="flex justify-between border-b border-slate-blue pb-2">
+                <span class="text-sm text-muted-blue-grey">Education</span>
+                <span class="text-sm text-warm-ivory">Diploma in Computer Engineering</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-blue pb-2">
+                <span class="text-sm text-muted-blue-grey">Focus</span>
+                <span class="text-sm text-warm-ivory">AI/ML, Computer Vision, Generative and Agentic AI</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-blue pb-2">
+                <span class="text-sm text-muted-blue-grey">Experience</span>
+                <span class="text-sm text-warm-ivory">Self-driven machine learning practice since 2024</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sm text-muted-blue-grey">Recognition</span>
+                <span class="text-sm text-warm-ivory">INSPIRE Award, Government of India hackathon (2026)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h3 class="text-xl font-serif font-bold text-warm-ivory mb-4">Education</h3>
+            <div class="space-y-5">
+              <div class="edu-entry p-4 rounded-xl border border-muted-blue-grey bg-slate-blue/50">
+                <h4 class="text-sm font-sans font-semibold text-soft-sage uppercase tracking-wider mb-1">Government Polytechnic Gandhinagar</h4>
+                <p class="text-xs text-muted-blue-grey mb-1">2024 to Present</p>
+                <p class="text-sm text-warm-ivory">Diploma in Computer Engineering · CPI 9.40</p>
+                <p class="text-xs text-muted-blue-grey">Gandhinagar, Gujarat</p>
+              </div>
+              <div class="edu-entry p-4 rounded-xl border border-muted-blue-grey bg-slate-blue/50">
+                <h4 class="text-sm font-sans font-semibold text-soft-sage uppercase tracking-wider mb-1">Shree Swaminarayan Shishu Vidhyalaya</h4>
+                <p class="text-xs text-muted-blue-grey mb-1">2024</p>
+                <p class="text-sm text-warm-ivory">Percentage: 88%</p>
+                <p class="text-xs text-muted-blue-grey">Gandhinagar, Gujarat</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coursework -->
+          <div class="mt-2">
+            <p class="text-sm font-sans font-semibold text-muted-blue-grey mb-2">Coursework</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip px-3 py-1.5 rounded-full text-xs">Data Structures</span>
+              <span class="chip px-3 py-1.5 rounded-full text-xs">DBMS</span>
+              <span class="chip px-3 py-1.5 rounded-full text-xs">Object-Oriented Programming</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -474,6 +550,57 @@
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-8" id="project-grid">
           <!-- Projects injected by TS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section id="journey" class="py-24 px-6 bg-slate-blue">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-serif font-bold text-warm-ivory mb-4">Journey</h2>
+          <p class="text-xl text-muted-blue-grey">Experience, research, and recognition.</p>
+        </div>
+
+        <div class="space-y-10">
+          <div>
+            <h3 class="text-3xl font-serif font-bold text-warm-ivory mb-8">Experience</h3>
+            <article class="journey-card p-6 rounded-2xl border border-muted-blue-grey">
+              <div class="flex flex-col md:flex-row justify-between gap-4 mb-6">
+                <div>
+                  <h4 class="text-xl font-serif font-bold text-warm-ivory mb-1">Machine Learning Practitioner (Self-Driven)</h4>
+                  <p class="text-sm text-muted-blue-grey">2024 to Present</p>
+                </div>
+                <p class="text-sm font-medium text-soft-sage">Python, Machine Learning and AI Developer · Remote</p>
+              </div>
+              <ul class="list-disc pl-6 space-y-3 text-muted-blue-grey leading-relaxed">
+                <li>Preprocessed and cleaned real-world text datasets with Pandas and NumPy, handling noise, formatting inconsistencies and text normalization.</li>
+                <li>Built and tested classification models with Scikit-learn, using tokenization and TF-IDF feature extraction, and debugged edge-case inputs to improve prediction accuracy.</li>
+                <li>Explored computer vision and deep learning workflows, including semantic image segmentation with U-Net and ResNet34.</li>
+                <li>Prototyped generative and agentic AI workflows using large language models, prompt engineering and context engineering to build structured, interactive AI applications.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div>
+            <h3 class="text-3xl font-serif font-bold text-warm-ivory mb-8">Achievements</h3>
+            <div class="space-y-6">
+              <article class="journey-card p-6 rounded-2xl border border-muted-blue-grey">
+                <h4 class="text-xl font-serif font-bold text-warm-ivory mb-1">INSPIRE Award, Government of India hackathon</h4>
+                <p class="text-sm text-muted-blue-grey">2026</p>
+                <p class="text-sm text-warm-ivory mt-2 leading-relaxed">Prototyped SafePulse, a zero-data smart wearable compiler for women's safety, using LLM-based logic generation and simulated wearable sensor inputs.</p>
+              </article>
+              <article class="journey-card p-6 rounded-2xl border border-muted-blue-grey">
+                <h4 class="text-xl font-serif font-bold text-warm-ivory mb-1">Google Cloud Generative AI Leader Track</h4>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="text-sm text-muted-blue-grey">2026</span>
+                  <span class="text-xs font-sans text-muted-blue-grey">·</span>
+                  <span class="text-sm font-medium text-warm-ivory">Google Cloud</span>
+                </div>
+                <p class="text-sm text-warm-ivory leading-relaxed">Completed hands-on labs and guided learning modules on generative AI concepts, large language models and prompt-driven problem solving.</p>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -512,7 +639,23 @@
           </div>
           <div>
             <p class="text-sm font-medium text-warm-ivory mb-1">Email</p>
-            <a href="mailto:bharvadnidhi11@gmail.com" class="text-sm text-soft-sage hover:underline">bharvadnidhi11@gmail.com</a>
+            <div class="flex items-center gap-2">
+              <a href="mailto:bharvadnidhi11@gmail.com" class="text-sm text-soft-sage hover:underline">bharvadnidhi11@gmail.com</a>
+              <button id="copy-email" class="px-2.5 py-1 rounded border border-muted-blue-grey text-xs text-muted-blue-grey hover:border-soft-sage hover:text-soft-sage transition-colors focus-visible-ring" type="button">Copy email</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded bg-slate-blue flex items-center justify-center shrink-0 text-soft-sage">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.5-2-1.5-2.5S18.5 3 17 3H7c-1.5 0-3 .5-3.5 1.5S1 4.5 1 6v2c0 .5.5 1 1 1h12c.5 0 1-.5 1-1V6zM2 13h20v6c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-6zm4-2h14v-2H6v2z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-warm-ivory mb-1">Resume</p>
+            <div class="flex sm:flex-col gap-3">
+              <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-warm-ivory text-xs font-medium text-warm-ivory hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">View resume</a>
+              <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" download class="px-4 py-2 rounded-lg bg-soft-sage text-deep-navy text-xs font-medium hover:bg-dusty-rose transition-colors">Download PDF</a>
+            </div>
           </div>
         </div>
       </div>
@@ -532,6 +675,8 @@
           <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="hover:text-soft-sage transition-colors">GitHub</a>
           <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="hover:text-soft-sage transition-colors">LinkedIn</a>
           <a href="mailto:bharvadnidhi11@gmail.com" class="hover:text-soft-sage transition-colors">Email</a>
+          <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-soft-sage transition-colors">Resume</a>
+          <a href="#home" class="hover:text-soft-sage transition-colors">Back to top</a>
         </div>
       </div>
 

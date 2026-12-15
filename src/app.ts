@@ -20,9 +20,13 @@ interface Project {
   github?: string;
   demo?: string;
   featured?: boolean;
+  /** One-line summary in plain words */
+  plainWords: string;
+  /** Three short bullets describing the work */
+  bullets: string[];
 }
 
-// Project data — exactly 4 projects, real information only
+// Project data — real information only; links rendered only when a real URL exists
 const projects: Project[] = [
   {
     id: 1,
@@ -30,9 +34,15 @@ const projects: Project[] = [
     description:
       'An academic project focused on using AI and computer vision techniques for flood-related image analysis. Explores image segmentation to identify flooded regions and transform visual information into meaningful insights for disaster management.',
     category: 'Artificial Intelligence | Deep Learning | Computer Vision',
-    technologies: ['Image Segmentation', 'Deep Learning', 'U-Net', 'ResNet34'],
-    status: 'Academic Project',
+    technologies: ['Python', 'U-Net', 'ResNet34', 'Computer Vision'],
+    status: 'Academic project',
     featured: true,
+    plainWords: 'A model that looks at flood images and marks which areas are underwater, to help assess a disaster faster.',
+    bullets: [
+      'Developed an AI and computer vision pipeline for flood-related image analysis, using semantic image segmentation to identify inundated regions.',
+      'Implemented deep learning segmentation with a U-Net architecture and a ResNet34 backbone to extract spatial insights for disaster assessment.',
+      'Turned raw visual flood data into structured segmentation masks to support quick situational awareness in emergency workflows.',
+    ],
   },
   {
     id: 2,
@@ -40,9 +50,15 @@ const projects: Project[] = [
     description:
       'A prototype concept for a Zero-Data Smart Wearable Compiler designed around women\u2019s safety. Explores translating natural-language safety rules into neural-network logic using an LLM-based approach to generate neural-network weights from plain-English instructions. The Streamlit demonstration simulates wearable sensor inputs, including heart rate and accelerometer values.',
     category: 'Artificial Intelligence | Generative AI | Wearable Technology',
-    technologies: ['Large Language Models', 'Neural Network Concepts', 'Natural Language Processing', 'Streamlit', 'Wearable Safety Technology'],
-    status: 'Inspire Award — GDI Hackathon',
+    technologies: ['Python', 'LLMs', 'NLP', 'Streamlit'],
+    status: 'Hackathon prototype · INSPIRE Award',
     featured: true,
+    plainWords: 'A women\u2019s-safety wearable prototype where safety rules written in plain English are turned into logic the device can follow.',
+    bullets: [
+      'Prototyped a compiler that translates plain-English safety rules into executable neural-network logic using an LLM-based approach.',
+      'Built a rule-to-weight generation workflow that removes the need for large labeled training datasets and adapts to custom safety triggers.',
+      'Created an interactive Streamlit demonstration simulating live wearable inputs such as heart rate and accelerometer streams to test automated alerts.',
+    ],
   },
   {
     id: 3,
@@ -53,6 +69,12 @@ const projects: Project[] = [
     technologies: ['Interactive User Experience', 'Creative Application Development', 'Personal Reflection', 'Future AI Integration', 'Vibe Coding'],
     status: 'Personal Experimental Prototype',
     featured: false,
+    plainWords: 'A personal digital garden where everyday thoughts grow into an interactive space, with a responsive frog companion.',
+    bullets: [
+      'Wrote daily thoughts into a digital garden that evolves as you keep writing.',
+      'Built an interactive frog companion that responds to your entries.',
+      'A personal experimental project exploring creative technology and future AI integration.',
+    ],
   },
   {
     id: 4,
@@ -60,15 +82,22 @@ const projects: Project[] = [
     description:
       'An ongoing exploration of Weight Space Programming. The focus is on understanding the concepts, experimenting with implementation, documenting technical findings, and exploring possible applications.',
     category: 'Programming | Experimental Learning | Technology Exploration',
-    technologies: ['Understanding underlying concepts', 'Practical experimentation', 'Implementation', 'Technical documentation'],
-    status: 'In Progress',
+    technologies: ['Python', 'Neural Networks', 'Experimental AI'],
+    status: 'Ongoing research and experiments',
     github: 'https://github.com/bharvadnidhi9/Test',
     featured: false,
+    plainWords: 'Research into directly editing and programming the weights of a neural network, documented so others can reproduce it.',
+    bullets: [
+      'Ongoing research and hands-on experiments on direct manipulation and structured programming of neural network weights.',
+      'Designing modular experimental prototypes to test weight-space representations and analyze model behavior.',
+      'Writing structured technical documentation of the theory, findings and reproducible workflows on GitHub.',
+    ],
   },
 ];
 
 interface SkillCategory {
   title: string;
+  description?: string;
   skills: Array<{ name: string; type: 'used' | 'concept' | 'exploring' }>;
 }
 
@@ -79,6 +108,7 @@ interface SkillCategory {
 const skills: SkillCategory[] = [
   {
     title: 'Programming Languages',
+    description: 'Languages I write code in.',
     skills: [
       { name: 'Python', type: 'used' },
       { name: 'C', type: 'used' },
@@ -88,6 +118,7 @@ const skills: SkillCategory[] = [
   },
   {
     title: 'Machine Learning & Deep Learning',
+    description: 'Core ML and deep learning concepts I apply.',
     skills: [
       { name: 'Machine Learning Fundamentals', type: 'concept' },
       { name: 'Neural Network Fundamentals', type: 'concept' },
@@ -96,6 +127,7 @@ const skills: SkillCategory[] = [
   },
   {
     title: 'Computer Vision',
+    description: 'Image understanding and segmentation techniques.',
     skills: [
       { name: 'Image Segmentation', type: 'concept' },
       { name: 'U-Net', type: 'concept' },
@@ -104,6 +136,7 @@ const skills: SkillCategory[] = [
   },
   {
     title: 'Currently Exploring',
+    description: 'AI areas I am actively exploring.',
     skills: [
       { name: 'AI & Large Language Models (LLMs)', type: 'exploring' },
       { name: 'Retrieval-Augmented Generation (RAG)', type: 'exploring' },
@@ -113,8 +146,41 @@ const skills: SkillCategory[] = [
   },
   {
     title: 'AI Workflow',
+    description: 'Working with generative models through prompts.',
     skills: [
       { name: 'Prompt Engineering', type: 'exploring' },
+    ],
+  },
+  {
+    title: 'AI and Machine Learning',
+    description: 'Machine learning tools and techniques I use in practice.',
+    skills: [
+      { name: 'Computer Vision', type: 'concept' },
+      { name: 'Neural Networks', type: 'concept' },
+      { name: 'Scikit-learn', type: 'concept' },
+      { name: 'Pandas', type: 'concept' },
+      { name: 'NumPy', type: 'concept' },
+      { name: 'TF-IDF', type: 'concept' },
+    ],
+  },
+  {
+    title: 'Generative and Agentic AI',
+    description: 'Large language models, prompts, context and agentic workflows.',
+    skills: [
+      { name: 'Large Language Models', type: 'exploring' },
+      { name: 'Context Engineering', type: 'exploring' },
+      { name: 'AI Agent concepts', type: 'exploring' },
+    ],
+  },
+  {
+    title: 'Frameworks and Tools',
+    description: 'Tools, version control and experimental systems I work with.',
+    skills: [
+      { name: 'Streamlit', type: 'used' },
+      { name: 'Git/GitHub', type: 'used' },
+      { name: 'VS Code', type: 'used' },
+      { name: 'eBPF', type: 'exploring' },
+      { name: 'Sigma Rules and AST parsing', type: 'exploring' },
     ],
   },
 ];
@@ -129,6 +195,10 @@ function renderProjects(): void {
     .map((p) => {
       const techChips = p.technologies
         .map((t) => `<span class="chip px-3 py-1.5 rounded-full text-xs">${escapeHtml(t)}</span>`)
+        .join('');
+
+      const bulletsHtml = p.bullets
+        .map((b) => `<li>${escapeHtml(b)}</li>`)
         .join('');
 
       const links: string[] = [];
@@ -148,9 +218,9 @@ function renderProjects(): void {
             ${p.featured ? '<span class="px-2 py-1 rounded text-[10px] font-semibold text-dusty-rose border border-dusty-rose/30 uppercase tracking-tighter">Featured</span>' : ''}
           </div>
           <h3 class="text-lg font-serif font-bold text-warm-ivory mb-2">${escapeHtml(p.title)}</h3>
-          <p class="text-xs text-muted-blue-grey mb-4 leading-relaxed">${escapeHtml(p.category)}</p>
-          <p class="text-sm text-warm-ivory mb-5 leading-relaxed flex-grow">${escapeHtml(p.description)}</p>
-          <div class="flex flex-wrap gap-2 mb-5">${techChips}</div>
+          <div class="flex flex-wrap gap-2 mb-3">${techChips}</div>
+          <p class="text-sm text-muted-blue-grey mb-3 leading-relaxed"><span class="font-semibold text-warm-ivory">In plain words:</span> ${escapeHtml(p.plainWords)}</p>
+          <ul class="list-disc pl-6 space-y-2 text-muted-blue-grey text-sm mb-5 leading-relaxed">${bulletsHtml}</ul>
           <div class="flex gap-3">${links.join('')}</div>
         </article>
       `;
@@ -188,6 +258,7 @@ function renderSkills(): void {
       return `
         <div class="p-6 rounded-2xl border border-muted-blue-grey bg-slate-blue/50 reveal">
           <h3 class="text-xl font-serif font-bold text-warm-ivory mb-6">${escapeHtml(category.title)}</h3>
+          ${category.description ? `<p class="text-sm text-muted-blue-grey mb-6">${escapeHtml(category.description)}</p>` : ''}
           <div class="space-y-3">
             ${skillItems}
           </div>
@@ -348,6 +419,55 @@ function setFooterYear(): void {
   }
 }
 
+/* ---------- Copy email ---------- */
+
+function copyText(text: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => resolve(true))
+        .catch(() => resolve(fallbackCopyText(text)));
+      return;
+    }
+    resolve(fallbackCopyText(text));
+  });
+}
+
+function fallbackCopyText(text: string): boolean {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.left = '-9999px';
+  textarea.style.top = '-9999px';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  try {
+    const ok = document.execCommand('copy');
+    return ok;
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
+
+function setupCopyEmail(): void {
+  const btnEl = document.getElementById('copy-email');
+  const email = 'bharvadnidhi11@gmail.com';
+  if (!btnEl) return;
+  const btn = btnEl as HTMLButtonElement;
+  const originalLabel = btn.textContent || 'Copy email';
+  btn.addEventListener('click', async () => {
+    await copyText(email);
+    btn.textContent = 'Copied';
+    setTimeout(() => {
+      btn.textContent = originalLabel;
+    }, 2000);
+  });
+}
+
 /* ---------- Helpers ---------- */
 
 function escapeHtml(text: string): string {
@@ -363,5 +483,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollReveal();
   setupMobileMenu();
   setupContactForm();
+  setupCopyEmail();
   setFooterYear();
 });
