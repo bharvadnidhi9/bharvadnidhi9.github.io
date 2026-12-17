@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
+  <link rel="canonical" href="https://bharvadnidhi9.github.io/" />
+  <meta name="theme-color" content="#101A2C" />
+  <meta property="og:title" content="Nidhi Bharvad — AI Developer Portfolio" />
+  <meta property="og:description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
+  <meta property="og:url" content="https://bharvadnidhi9.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nidhi Bharvad" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nidhi Bharvad — AI Developer Portfolio" />
+  <meta name="twitter:description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
   <title>Nidhi Bharvad — AI Developer Portfolio</title>
 
   <!-- Tailwind CSS (CDN) -->
@@ -274,16 +284,266 @@
       border: 1px solid rgba(201, 154, 166, 0.3);
     }
 
-    /* Reveal utilities */
+    /* Reveal utilities — visible by default if JS fails; JS fades up on scroll */
     .reveal {
-      opacity: 0;
-      transform: translateY(30px);
+      opacity: 1;
+      transform: none;
       transition: opacity 0.8s ease-out, transform 0.8s ease-out;
     }
-
-    .reveal.visible {
+    .reveal.fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .reveal.fade-up.in {
       opacity: 1;
+      transform: none;
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    /* ===== Upgrade 2: design tokens (spacing only; colors reuse existing CSS vars) ===== */
+    :root {
+      --section-pad: clamp(64px, 9vw, 120px);
+      --card-pad: 1.5rem;
+      --gap-sm: 0.5rem;
+      --gap: 1rem;
+      --gap-lg: 2rem;
+      --container: 1200px;
+      --radius: 12px;
+      --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 16px 40px -14px rgba(155, 175, 157, 0.35);
+      --focus-ring: 2px solid var(--soft-sage);
+      --nav-height: 72px;
+    }
+
+    /* Global typography, smoothing and scroll padding */
+    html {
+      scroll-padding-top: var(--nav-height);
+      color-scheme: dark;
+    }
+    body {
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    p {
+      max-width: 65ch;
+      text-wrap: pretty;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+    h3 { font-size: clamp(1.375rem, 3vw, 2.125rem); }
+    h4 { font-size: clamp(1.125rem, 2.5vw, 1.625rem); }
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Section padding rhythm + shared content edge */
+    section {
+      padding-top: var(--section-pad);
+      padding-bottom: var(--section-pad);
+    }
+    section > .max-w-5xl,
+    section > .max-w-6xl,
+    section > .max-w-4xl {
+      max-width: min(var(--container), 100%);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    /* Section dividers */
+    section + section {
+      border-top: 1px solid var(--muted-blue-grey);
+      padding-top: calc(var(--section-pad) + 1px);
+      margin-top: calc(-1px);
+    }
+
+    /* Component unification: cards, chips, buttons */
+    .card,
+    .project-card,
+    .journey-card,
+    .glance-card,
+    .edu-entry {
+      border-radius: var(--radius);
+      border: 1px solid var(--muted-blue-grey);
+      box-shadow: var(--shadow);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .card:hover,
+    .project-card:hover,
+    .journey-card:hover,
+    .glance-card:hover,
+    .edu-entry:hover {
+      transform: translateY(-4px);
+      border-color: var(--soft-sage);
+      box-shadow: var(--shadow-hover);
+    }
+    .chip {
+      border-radius: 9999px;
+      border: 1px solid var(--muted-blue-grey);
+      transition: transform 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+    .chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--soft-sage);
+      color: var(--soft-sage);
+    }
+    .btn-primary,
+    .btn-outline {
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+    }
+    .btn-primary:hover,
+    .btn-outline:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Navbar: hairline accent appears after scrolling */
+    nav.scrolled {
+      border-bottom-color: var(--soft-sage);
+    }
+
+    /* ===== Upgrade 2: butterflies (pure CSS + inline SVG) ===== */
+    .butterflies {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .bf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      opacity: 0.9;
+      will-change: transform;
+    }
+    .bf-1 { width: 34px; height: 34px; animation: fly-1 38s linear infinite; animation-delay: -4s; }
+    .bf-2 { width: 28px; height: 28px; animation: fly-2 46s linear infinite; animation-delay: -15s; }
+    .bf-3 { width: 38px; height: 38px; animation: fly-3 52s linear infinite; animation-delay: -27s; }
+    .bf-4 { width: 30px; height: 30px; animation: fly-4 42s linear infinite; animation-delay: -9s; }
+
+    .bf svg { display: block; width: 100%; height: 100%; }
+    .bf .body { fill: var(--deep-navy); }
+    .bf .antennae { stroke: var(--deep-navy); stroke-width: 1; fill: none; stroke-linecap: round; }
+
+    /* bf-1: accent (soft-sage) */
+    .bf-1 .wing { fill: var(--soft-sage); fill-opacity: 0.85; stroke: var(--muted-blue-grey); stroke-width: 1; }
+    .bf-1 .inner { fill: var(--deep-navy); }
+    /* bf-2 & bf-4: lighter/secondary accent (dusty-rose) */
+    .bf-2 .wing, .bf-4 .wing { fill: var(--dusty-rose); fill-opacity: 0.85; stroke: var(--muted-blue-grey); stroke-width: 1; }
+    .bf-2 .inner, .bf-4 .inner { fill: var(--deep-navy); }
+    /* bf-3: warm golden accent */
+    .bf-3 .wing { fill: var(--warm-golden-yellow); fill-opacity: 0.85; stroke: var(--muted-blue-grey); stroke-width: 1; }
+    .bf-3 .inner { fill: var(--deep-navy); }
+
+    @keyframes fly-1 {
+      0%   { transform: translate(-10vw, 75vh) rotate(15deg); }
+      25%  { transform: translate(22vw, 42vh) rotate(-12deg); }
+      50%  { transform: translate(52vw, 68vh) rotate(18deg); }
+      75%  { transform: translate(80vw, 28vh) rotate(-14deg); }
+      100% { transform: translate(110vw, 48vh) rotate(10deg); }
+    }
+    @keyframes fly-2 {
+      0%   { transform: translate(120vw, 20vh) rotate(-10deg); }
+      25%  { transform: translate(70vw, 55vh) rotate(8deg); }
+      50%  { transform: translate(30vw, 22vh) rotate(-16deg); }
+      75%  { transform: translate(-5vw, 60vh) rotate(12deg); }
+      100% { transform: translate(-40vw, 30vh) rotate(-6deg); }
+    }
+    @keyframes fly-3 {
+      0%   { transform: translate(-10vw, 60vh) rotate(20deg); }
+      25%  { transform: translate(40vw, 18vh) rotate(-10deg); }
+      50%  { transform: translate(90vw, 52vh) rotate(14deg); }
+      75%  { transform: translate(50vw, 10vh) rotate(-18deg); }
+      100% { transform: translate(130vw, 40vh) rotate(5deg); }
+    }
+    @keyframes fly-4 {
+      0%   { transform: translate(140vw, 70vh) rotate(-8deg); }
+      25%  { transform: translate(85vw, 40vh) rotate(10deg); }
+      50%  { transform: translate(40vw, 75vh) rotate(-12deg); }
+      75%  { transform: translate(-10vw, 50vh) rotate(6deg); }
+      100% { transform: translate(-50vw, 20vh) rotate(-4deg); }
+    }
+    @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.25); } }
+
+    /* Wing groups flap around the body center; both close toward the body */
+    .bf .wings {
+      transform-origin: 32px 32px;
+      animation: flap ease-in-out infinite alternate;
+    }
+    .bf-1 .wings { animation-duration: 0.4s; }
+    .bf-2 .wings { animation-duration: 0.45s; }
+    .bf-3 .wings { animation-duration: 0.5s; }
+    .bf-4 .wings { animation-duration: 0.55s; }
+
+    /* Back to top button */
+    #back-to-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--warm-ivory);
+      background: var(--slate-blue);
+      color: var(--warm-ivory);
+      font: inherit;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: opacity 400ms ease, transform 400ms ease, border-color 200ms ease;
+      z-index: 60;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
       transform: translateY(0);
+    }
+    #back-to-top:hover {
+      border-color: var(--warm-golden-yellow);
+      color: var(--warm-golden-yellow);
+      transform: translateY(-2px);
+    }
+
+    /* Themed scrollbar and selection */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--deep-navy); }
+    ::-webkit-scrollbar-thumb { background: var(--slate-blue); border: 2px solid var(--deep-navy); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted-blue-grey); }
+    ::selection { background: var(--soft-sage); color: var(--deep-navy); }
+
+    /* Responsive butterflies + reduced motion */
+    @media (max-width: 639px) {
+      .bf-3, .bf-4 { display: none; }
+      .bf-1, .bf-2 { width: 27px; height: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .butterfly,
+      * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0.001ms !important;
+      }
+      .butterflies { display: none; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     /* Journey cards */
@@ -340,7 +600,8 @@
   <a href="#home" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-6 focus:py-2 focus:bg-soft-sage focus:text-deep-navy focus:rounded focus:font-bold">Skip to content</a>
 
   <!-- Navbar -->
-  <nav class="sticky top-0 z-50 bg-deep-navy/95 backdrop-blur-md border-b border-slate-blue">
+  <header>
+    <nav class="sticky top-0 z-50 bg-deep-navy/95 backdrop-blur-md border-b border-slate-blue">
     <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2 cursor-pointer focus-visible-ring" role="button" tabindex="0" aria-label="Go to home">
         <span class="font-serif font-bold text-2xl text-warm-ivory tracking-tight">Nidhi Bharvad</span>
@@ -382,6 +643,7 @@
       </div>
     </div>
   </nav>
+  </header>
 
   <!-- Pages container -->
   <main class="flex-grow">
@@ -686,30 +948,104 @@
     </div>
   </footer>
 
-  <!-- Decorative butterflies -->
-  <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div class="butterfly absolute top-20 left-10 w-3 h-3 text-soft-sage/60 animate-[wing-flap_4s_ease-in-out_infinite]" style="--delay: 0s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
-    <div class="butterfly absolute top-60 right-15 w-3 h-3 text-dusty-rose/50 animate-[wing-flap_5s_ease-in-out_infinite]" style="--delay: 1.5s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
-    <div class="butterfly absolute bottom-40 left-20 w-3 h-3 text-warm-ivory/40 animate-[wing-flap_4_5s_ease-in-out_infinite]" style="--delay: 3s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
-    <div class="butterfly absolute bottom-20 right-25 w-3 h-3 text-soft-sage/50 animate-[wing-flap_3_5s_ease-in-out_infinite]" style="--delay: 0.5s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
-    <div class="butterfly absolute top-40 left-40 w-3 h-3 text-dusty-rose/40 animate-[wing-flap_5_5s_ease-in-out_infinite]" style="--delay: 2s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
-    <div class="butterfly absolute top-10 right-60 w-3 h-3 text-soft-sage/50 animate-[wing-flap_4_5s_ease-in-out_infinite]" style="--delay: 2.5s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
-    <div class="butterfly absolute bottom-30 right-10 w-2.5 h-2.5 text-warm-ivory/50 animate-[wing-flap_5s_ease-in-out_infinite]" style="--delay: 1s">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L18 11L15 14L12 16L9 14L6 11L9 9L12 2Z"/></svg>
-    </div>
+  <!-- Butterflies (pure CSS, exactly 4, inline SVG) -->
+  <div class="butterflies" aria-hidden="true">
+    <span class="bf bf-1" aria-hidden="true">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
+        <g class="wings left">
+          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
+          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
+          <circle class="inner" cx="18" cy="24" r="2" />
+        </g>
+        <g class="wings right">
+          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
+          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
+          <circle class="inner" cx="46" cy="24" r="2" />
+        </g>
+        <g class="antennae">
+          <line x1="32" y1="19" x2="29" y2="9" />
+          <line x1="32" y1="19" x2="35" y2="9" />
+        </g>
+      </svg>
+    </span>
+    <span class="bf bf-2" aria-hidden="true">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
+        <g class="wings left">
+          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
+          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
+          <circle class="inner" cx="18" cy="24" r="2" />
+        </g>
+        <g class="wings right">
+          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
+          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
+          <circle class="inner" cx="46" cy="24" r="2" />
+        </g>
+        <g class="antennae">
+          <line x1="32" y1="19" x2="29" y2="9" />
+          <line x1="32" y1="19" x2="35" y2="9" />
+        </g>
+      </svg>
+    </span>
+    <span class="bf bf-3" aria-hidden="true">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
+        <g class="wings left">
+          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
+          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
+          <circle class="inner" cx="18" cy="24" r="2" />
+        </g>
+        <g class="wings right">
+          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
+          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
+          <circle class="inner" cx="46" cy="24" r="2" />
+        </g>
+        <g class="antennae">
+          <line x1="32" y1="19" x2="29" y2="9" />
+          <line x1="32" y1="19" x2="35" y2="9" />
+        </g>
+      </svg>
+    </span>
+    <span class="bf bf-4" aria-hidden="true">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
+        <g class="wings left">
+          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
+          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
+          <circle class="inner" cx="18" cy="24" r="2" />
+        </g>
+        <g class="wings right">
+          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
+          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
+          <circle class="inner" cx="46" cy="24" r="2" />
+        </g>
+        <g class="antennae">
+          <line x1="32" y1="19" x2="29" y2="9" />
+          <line x1="32" y1="19" x2="35" y2="9" />
+        </g>
+      </svg>
+    </span>
   </div>
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top" type="button">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nidhi Bharvad",
+      "url": "https://bharvadnidhi9.github.io/",
+      "jobTitle": "Computer Engineering Student and Aspiring AI Engineer",
+      "sameAs": [
+        "https://github.com/bharvadnidhi9",
+        "https://www.linkedin.com/in/nidhi-bharvad-0520a1366"
+      ]
+    }
+  </script>
 
   <script type="module" src="js/app.js"></script>
 </body>

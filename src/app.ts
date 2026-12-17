@@ -310,11 +310,17 @@ function setupScrollReveal(): void {
 
   if (reveals.length === 0) return;
 
+  // Hide via JS only; if JS fails, .reveal stays visible (opacity 1).
+  reveals.forEach((el, index) => {
+    el.classList.add('fade-up');
+    el.style.setProperty('--reveal-delay', `${index * 0.06}s`);
+  });
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          entry.target.classList.add('in');
           observer.unobserve(entry.target);
         }
       });
@@ -323,6 +329,44 @@ function setupScrollReveal(): void {
   );
 
   reveals.forEach((el) => observer.observe(el));
+}
+
+/* ---------- Back to top ---------- */
+
+function setupBackToTop(): void {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  const show = () => {
+    if (window.scrollY > 600) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  };
+
+  window.addEventListener('scroll', show, { passive: true });
+  show();
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ---------- Navbar scroll hairline ---------- */
+
+function setupNavbarHairline(): void {
+  const nav = document.querySelector<HTMLElement>('nav');
+  if (!nav) return;
+  const show = () => {
+    if (window.scrollY > 0) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', show, { passive: true });
+  show();
 }
 
 /* ---------- Mobile Menu ---------- */
@@ -484,5 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMobileMenu();
   setupContactForm();
   setupCopyEmail();
+  setupBackToTop();
+  setupNavbarHairline();
   setFooterYear();
 });
