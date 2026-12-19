@@ -3,18 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
+  <meta name="description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/" />
-  <meta name="theme-color" content="#101A2C" />
-  <meta property="og:title" content="Nidhi Bharvad — AI Developer Portfolio" />
-  <meta property="og:description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
+  <meta name="theme-color" content="#4C3B4D" />
+  <meta property="og:title" content="Nidhi Bharvad | AI/ML Developer (Vision and LLM tools)" />
+  <meta property="og:description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nidhi Bharvad" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Nidhi Bharvad — AI Developer Portfolio" />
-  <meta name="twitter:description" content="Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer | AI/ML &amp; Computer Vision Enthusiast" />
-  <title>Nidhi Bharvad — AI Developer Portfolio</title>
+  <meta property="og:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nidhi Bharvad | AI/ML Developer (Vision and LLM tools)" />
+  <meta name="twitter:description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
+  <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
+  <title>Nidhi Bharvad | AI/ML Developer (Vision and LLM tools)</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,50 +29,18 @@
       theme: {
         extend: {
           colors: {
-            'deep-navy': '#101A2C',
-            'slate-blue': '#1D2B43',
-            'warm-ivory': '#F3F0E8',
-            'soft-sage': '#9BAF9D',
-            'dusty-rose': '#C99AA6',
-            'muted-blue-grey': '#9AA9BD',
-            'warm-golden-yellow': '#F5D66B',
+            plum: '#4C3B4D',
+            'plum-deep': '#2E232F',
+            mint: '#C9EDDC',
+            'mint-pale': '#EAF7F0',
+            sage: '#89B6A5',
+            'gray-green': '#82968C',
+            slate: '#6A706E',
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Inter"', 'sans-serif'],
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'float-delayed': 'float 6s ease-in-out infinite 2s',
-            'float-delayed-2': 'float 6s ease-in-out infinite 4s',
-            'reveal-up': 'reveal-up 0.8s ease-out forwards',
-            'fade-in': 'fade-in 1s ease-out forwards',
-            'letter-reveal': 'letter-reveal 0.6s ease-out forwards',
-            'wing-flap': 'wing-flap 3s ease-in-out infinite',
-            'wing-flap-delayed': 'wing-flap 3s ease-in-out infinite 1s',
-            'wing-flap-delayed-2': 'wing-flap 3s ease-in-out infinite 2s',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-14px)' },
-            },
-            reveal-up: {
-              '0%': { opacity: '0', transform: 'translateY(20px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            'fade-in': {
-              '0%': { opacity: '0' },
-              '100%': { opacity: '1' },
-            },
-            'letter-reveal': {
-              '0%': { opacity: '0', transform: 'translateY(30px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            'wing-flap': {
-              '0%, 100%': { transform: 'scaleY(1) rotate(0deg)' },
-              '50%': { transform: 'scaleY(0.55) rotate(6deg)' },
-            },
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
         },
       },
@@ -75,848 +49,595 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300,400;400,600;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --deep-navy: #101A2C;
-      --slate-blue: #1D2B43;
-      --warm-ivory: #F3F0E8;
-      --soft-sage: #9BAF9D;
-      --dusty-rose: #C99AA6;
-      --muted-blue-grey: #9AA9BD;
-      --warm-golden-yellow: #F5D66B;
+      --plum: #4C3B4D;
+      --plum-deep: #2E232F;
+      --mint: #C9EDDC;
+      --mint-pale: #EAF7F0;
+      --sage: #89B6A5;
+      --gray-green: #82968C;
+      --slate: #6A706E;
+      --nav-height: 64px;
+      --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--deep-navy);
-      color: var(--warm-ivory);
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, .font-serif {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    /* All sections visible — no JS router hiding them */
-    section {
-      display: block;
-    }
-
-    .nav-link {
-      transition: color 0.25s ease;
-    }
-
-    .nav-link.active {
-      color: var(--soft-sage);
-    }
-
-    .btn-primary {
-      background-color: var(--soft-sage);
-      color: var(--deep-navy);
-      transition: background-color 0.25s ease, transform 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--dusty-rose);
-      color: var(--deep-navy);
-    }
-
-    .btn-outline {
-      border: 1.5px solid var(--warm-ivory);
-      color: var(--warm-ivory);
-      background: transparent;
-      transition: all 0.25s ease;
-    }
-
-    .btn-outline:hover {
-      background-color: var(--warm-ivory);
-      color: var(--deep-navy);
-    }
-
-    .focus-visible-ring:focus-visible {
-      outline: 2px solid var(--soft-sage);
-      outline-offset: 2px;
-    }
-
-    .text-deep-navy { color: var(--deep-navy); }
-    .text-slate-blue { color: var(--slate-blue); }
-    .text-warm-ivory { color: var(--warm-ivory); }
-    .text-soft-sage { color: var(--soft-sage); }
-    .text-dusty-rose { color: var(--dusty-rose); }
-    .text-muted-blue-grey { color: var(--muted-blue-grey); }
-    .text-warm-golden-yellow { color: var(--warm-golden-yellow); }
-    .bg-deep-navy { background-color: var(--deep-navy); }
-    .bg-slate-blue { background-color: var(--slate-blue); }
-    .bg-warm-ivory { background-color: var(--warm-ivory); }
-    .bg-soft-sage { background-color: var(--soft-sage); }
-    .border-soft-sage { border-color: var(--soft-sage); }
-    .border-warm-ivory { border-color: var(--warm-ivory); }
-    .border-dusty-rose { border-color: var(--dusty-rose); }
-
-    /* Skip to content */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border-width: 0;
-    }
-
-    /* Mobile nav drawer */
-    #mobile-menu {
-      display: none;
-    }
-
-    /* Background gradient layers — subtle, minimal */
-    .bg-layer {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.15;
-      z-index: -1;
-    }
-
-    .bg-layer-1 {
-      width: 600px;
-      height: 600px;
-      top: -200px;
-      left: -200px;
-      background: radial-gradient(circle, var(--slate-blue), transparent 70%);
-    }
-
-    .bg-layer-2 {
-      width: 500px;
-      height: 500px;
-      bottom: -150px;
-      right: -150px;
-      background: radial-gradient(circle, var(--soft-sage), transparent 70%);
-    }
-
-    .bg-layer-3 {
-      width: 400px;
-      height: 400px;
-      top: 30%;
-      left: 60%;
-      background: radial-gradient(circle, var(--dusty-rose), transparent 70%);
-      opacity: 0.1;
-    }
-
-    /* Butterfly */
-    .butterfly {
-      position: absolute;
-      pointer-events: none;
-      z-index: 10;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-    }
-
-    .butterfly svg {
-      display: block;
-    }
-
-    .butterfly:hover,
-    .butterfly:focus {
-      filter: drop-shadow(0 0 12px var(--warm-golden-yellow)) drop-shadow(0 0 24px rgba(245, 214, 107, 0.5));
-      transform: scale(1.15);
-    }
-
-    .butterfly:focus-visible {
-      outline: 2px solid var(--warm-golden-yellow);
-      outline-offset: 4px;
-    }
-
-    /* Skill tags */
-    .skill-tag {
-      background: var(--slate-blue);
-      border: 1px solid var(--muted-blue-grey);
-      color: var(--warm-ivory);
-      transition: all 0.25s ease;
-    }
-
-    .skill-tag:hover {
-      border-color: var(--soft-sage);
-      color: var(--soft-sage);
-    }
-
-    /* Category chips */
-    .chip {
-      background: rgba(29, 43, 67, 0.6);
-      border: 1px solid var(--muted-blue-grey);
-      color: var(--warm-ivory);
-      transition: all 0.25s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--soft-sage);
-      color: var(--soft-sage);
-    }
-
-    /* Project card */
-    .project-card {
-      background: var(--slate-blue);
-      border: 1px solid var(--muted-blue-grey);
-      transition: all 0.3s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--soft-sage);
-      transform: translateY(-4px);
-    }
-
-    .project-card .status-tag {
-      background: rgba(201, 154, 166, 0.15);
-      color: var(--dusty-rose);
-      border: 1px solid rgba(201, 154, 166, 0.3);
-    }
-
-    /* Reveal utilities — visible by default if JS fails; JS fades up on scroll */
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-    .reveal.fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    .reveal.fade-up.in {
-      opacity: 1;
-      transform: none;
-      transition-delay: var(--reveal-delay, 0s);
-    }
-
-    /* ===== Upgrade 2: design tokens (spacing only; colors reuse existing CSS vars) ===== */
-    :root {
-      --section-pad: clamp(64px, 9vw, 120px);
-      --card-pad: 1.5rem;
-      --gap-sm: 0.5rem;
-      --gap: 1rem;
-      --gap-lg: 2rem;
-      --container: 1200px;
-      --radius: 12px;
-      --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
-      --shadow-hover: 0 16px 40px -14px rgba(155, 175, 157, 0.35);
-      --focus-ring: 2px solid var(--soft-sage);
-      --nav-height: 72px;
-    }
-
-    /* Global typography, smoothing and scroll padding */
     html {
       scroll-padding-top: var(--nav-height);
-      color-scheme: dark;
+      color-scheme: light;
     }
+
     body {
-      line-height: 1.7;
+      background: var(--mint);
+      color: var(--plum);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
-    p {
-      max-width: 65ch;
-      text-wrap: pretty;
-    }
+
     h1, h2, h3, h4 {
+      font-family: 'Fraunces', Georgia, serif;
       line-height: 1.15;
+      color: var(--plum);
       text-wrap: balance;
     }
-    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
-    h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
-    h3 { font-size: clamp(1.375rem, 3vw, 2.125rem); }
-    h4 { font-size: clamp(1.125rem, 2.5vw, 1.625rem); }
+
+    p { text-wrap: pretty; max-width: 65ch; }
+
+    a { color: var(--sage); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--plum-deep); }
+    a[href^="http"]::after { content: ''; } /* external links keep text underline */
+
     :focus-visible {
-      outline: var(--focus-ring);
+      outline: 2.5px solid var(--sage);
       outline-offset: 3px;
+      border-radius: 2px;
     }
 
-    /* Section padding rhythm + shared content edge */
-    section {
-      padding-top: var(--section-pad);
-      padding-bottom: var(--section-pad);
-    }
-    section > .max-w-5xl,
-    section > .max-w-6xl,
-    section > .max-w-4xl {
-      max-width: min(var(--container), 100%);
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-
-    /* Section dividers */
-    section + section {
-      border-top: 1px solid var(--muted-blue-grey);
-      padding-top: calc(var(--section-pad) + 1px);
-      margin-top: calc(-1px);
-    }
-
-    /* Component unification: cards, chips, buttons */
-    .card,
-    .project-card,
-    .journey-card,
-    .glance-card,
-    .edu-entry {
-      border-radius: var(--radius);
-      border: 1px solid var(--muted-blue-grey);
-      box-shadow: var(--shadow);
-      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-    }
-    .card:hover,
-    .project-card:hover,
-    .journey-card:hover,
-    .glance-card:hover,
-    .edu-entry:hover {
-      transform: translateY(-4px);
-      border-color: var(--soft-sage);
-      box-shadow: var(--shadow-hover);
-    }
-    .chip {
-      border-radius: 9999px;
-      border: 1px solid var(--muted-blue-grey);
-      transition: transform 200ms ease, border-color 200ms ease, color 200ms ease;
-    }
-    .chip:hover {
-      transform: translateY(-1px);
-      border-color: var(--soft-sage);
-      color: var(--soft-sage);
-    }
-    .btn-primary,
-    .btn-outline {
-      border-radius: var(--radius);
-      border: 1px solid transparent;
-      transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, color 200ms ease;
-    }
-    .btn-primary:hover,
-    .btn-outline:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Navbar: hairline accent appears after scrolling */
-    nav.scrolled {
-      border-bottom-color: var(--soft-sage);
-    }
-
-    /* ===== Upgrade 2: butterflies (pure CSS + inline SVG) ===== */
-    .butterflies {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 40;
-    }
-    .bf {
+    /* Skip to content */
+    .skip-link {
       position: absolute;
-      top: 0;
       left: 0;
-      width: 34px;
-      height: 34px;
-      opacity: 0.9;
-      will-change: transform;
+      top: -10000px;
+      background: var(--plum);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.8rem;
+      z-index: 100;
+      text-decoration: none;
     }
-    .bf-1 { width: 34px; height: 34px; animation: fly-1 38s linear infinite; animation-delay: -4s; }
-    .bf-2 { width: 28px; height: 28px; animation: fly-2 46s linear infinite; animation-delay: -15s; }
-    .bf-3 { width: 38px; height: 38px; animation: fly-3 52s linear infinite; animation-delay: -27s; }
-    .bf-4 { width: 30px; height: 30px; animation: fly-4 42s linear infinite; animation-delay: -9s; }
+    .skip-link:focus { top: 1rem; left: 1rem; }
 
-    .bf svg { display: block; width: 100%; height: 100%; }
-    .bf .body { fill: var(--deep-navy); }
-    .bf .antennae { stroke: var(--deep-navy); stroke-width: 1; fill: none; stroke-linecap: round; }
+    /* Layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: clamp(64px, 9vw, 100px) 0; }
+    section + section { border-top: 1px solid var(--gray-green); margin-top: calc(-1px); padding-top: calc(clamp(64px, 9vw, 100px) + 1px); }
+    section.plum-band { border-top: none; margin-top: 0; }
 
-    /* bf-1: accent (soft-sage) */
-    .bf-1 .wing { fill: var(--soft-sage); fill-opacity: 0.85; stroke: var(--muted-blue-grey); stroke-width: 1; }
-    .bf-1 .inner { fill: var(--deep-navy); }
-    /* bf-2 & bf-4: lighter/secondary accent (dusty-rose) */
-    .bf-2 .wing, .bf-4 .wing { fill: var(--dusty-rose); fill-opacity: 0.85; stroke: var(--muted-blue-grey); stroke-width: 1; }
-    .bf-2 .inner, .bf-4 .inner { fill: var(--deep-navy); }
-    /* bf-3: warm golden accent */
-    .bf-3 .wing { fill: var(--warm-golden-yellow); fill-opacity: 0.85; stroke: var(--muted-blue-grey); stroke-width: 1; }
-    .bf-3 .inner { fill: var(--deep-navy); }
+    .eyebrow {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--sage);
+      text-transform: uppercase;
+    }
 
-    @keyframes fly-1 {
-      0%   { transform: translate(-10vw, 75vh) rotate(15deg); }
-      25%  { transform: translate(22vw, 42vh) rotate(-12deg); }
-      50%  { transform: translate(52vw, 68vh) rotate(18deg); }
-      75%  { transform: translate(80vw, 28vh) rotate(-14deg); }
-      100% { transform: translate(110vw, 48vh) rotate(10deg); }
+    /* Header / Nav */
+    header { position: sticky; top: 0; z-index: 50; }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      padding: 0 1.5rem;
+      border-bottom: 1px solid var(--gray-green);
     }
-    @keyframes fly-2 {
-      0%   { transform: translate(120vw, 20vh) rotate(-10deg); }
-      25%  { transform: translate(70vw, 55vh) rotate(8deg); }
-      50%  { transform: translate(30vw, 22vh) rotate(-16deg); }
-      75%  { transform: translate(-5vw, 60vh) rotate(12deg); }
-      100% { transform: translate(-40vw, 30vh) rotate(-6deg); }
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--plum);
+      text-decoration: none;
     }
-    @keyframes fly-3 {
-      0%   { transform: translate(-10vw, 60vh) rotate(20deg); }
-      25%  { transform: translate(40vw, 18vh) rotate(-10deg); }
-      50%  { transform: translate(90vw, 52vh) rotate(14deg); }
-      75%  { transform: translate(50vw, 10vh) rotate(-18deg); }
-      100% { transform: translate(130vw, 40vh) rotate(5deg); }
+    .brand:hover { color: var(--plum-deep); text-decoration: none; }
+    .nav-links { display: none; gap: 1.75rem; align-items: center; list-style: none; }
+    .nav-links a {
+      color: var(--slate);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
     }
-    @keyframes fly-4 {
-      0%   { transform: translate(140vw, 70vh) rotate(-8deg); }
-      25%  { transform: translate(85vw, 40vh) rotate(10deg); }
-      50%  { transform: translate(40vw, 75vh) rotate(-12deg); }
-      75%  { transform: translate(-10vw, 50vh) rotate(6deg); }
-      100% { transform: translate(-50vw, 20vh) rotate(-4deg); }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--plum); }
+    .nav-resume {
+      color: var(--plum) !important;
+      font-weight: 700;
+      text-decoration: none;
     }
-    @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.25); } }
-
-    /* Wing groups flap around the body center; both close toward the body */
-    .bf .wings {
-      transform-origin: 32px 32px;
-      animation: flap ease-in-out infinite alternate;
-    }
-    .bf-1 .wings { animation-duration: 0.4s; }
-    .bf-2 .wings { animation-duration: 0.45s; }
-    .bf-3 .wings { animation-duration: 0.5s; }
-    .bf-4 .wings { animation-duration: 0.55s; }
-
-    /* Back to top button */
-    #back-to-top {
-      position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid var(--warm-ivory);
-      background: var(--slate-blue);
-      color: var(--warm-ivory);
-      font: inherit;
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      background: none;
+      border: 1px solid var(--gray-green);
+      border-radius: var(--radius);
+      padding: 0.4rem 0.6rem;
       cursor: pointer;
+      color: var(--plum);
+    }
+    .menu-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+    /* Mobile drawer */
+    #mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--gray-green);
+    }
+    #mobile-menu[hidden] { display: none; }
+    #mobile-menu:not([hidden]) { display: flex; }
+    #mobile-menu a {
+      display: block;
+      padding: 0.7rem 1rem;
+      color: var(--slate);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #mobile-menu a:hover, #mobile-menu a[aria-current="page"] { background: var(--mint-pale); color: var(--plum); }
+    #menu-close {
+      display: inline-flex;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 0.25rem;
+      cursor: pointer;
+      color: var(--plum);
+    }
+    #menu-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+    /* Hero */
+    .hero {
       display: grid;
-      place-items: center;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(20px);
-      transition: opacity 400ms ease, transform 400ms ease, border-color 200ms ease;
-      z-index: 60;
-    }
-    #back-to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    #back-to-top:hover {
-      border-color: var(--warm-golden-yellow);
-      color: var(--warm-golden-yellow);
-      transform: translateY(-2px);
-    }
-
-    /* Themed scrollbar and selection */
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: var(--deep-navy); }
-    ::-webkit-scrollbar-thumb { background: var(--slate-blue); border: 2px solid var(--deep-navy); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--muted-blue-grey); }
-    ::selection { background: var(--soft-sage); color: var(--deep-navy); }
-
-    /* Responsive butterflies + reduced motion */
-    @media (max-width: 639px) {
-      .bf-3, .bf-4 { display: none; }
-      .bf-1, .bf-2 { width: 27px; height: 27px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .butterfly,
-      * {
-        animation-duration: 0.001ms !important;
-        transition-duration: 0.001ms !important;
-        transition-delay: 0.001ms !important;
-      }
-      .butterflies { display: none; }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
-
-    /* Journey cards */
-    .journey-card {
-      background: var(--slate-blue);
-    }
-
-    /* About: at-a-glance and education cards */
-    .glance-card {
-      background: var(--slate-blue);
-    }
-
-    .edu-entry {
-      background: var(--slate-blue);
-    }
-
-    /* About grid */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
       gap: 3rem;
+      align-items: center;
+      min-height: 80vh;
+      padding-top: calc(var(--nav-height) + 1rem);
+    }
+    .hero-text { display: flex; flex-direction: column; gap: 1rem; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.25rem; }
+    .hero-headline {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 600;
+      color: var(--plum-deep);
+      margin: 0;
+    }
+    .hero-status {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin: 0;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    .hero-ctas { display: flex; flex-direction: column; gap: 0.75rem; }
+    .hero-art { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .hero-art svg { width: min(440px, 92vw); height: auto; display: block; }
+    .art-caption {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: var(--gray-green);
+      text-align: center;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      color: var(--gray-green);
+      margin-top: 0.35rem;
+    }
+    .legend-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--plum-deep);
+      margin-right: 0.35rem;
     }
 
-    @media (min-width: 1024px) {
-      .about-grid {
-        grid-template-columns: 1fr 340px;
-        gap: 4rem;
-      }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.7rem 1.25rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 2.5px solid var(--sage); outline-offset: 3px; }
+    .btn-plum { background: var(--plum); color: #fff; border: none; }
+    .btn-plum:hover { background: var(--plum-deep); color: #fff; }
+    .btn-sage-outline { background: transparent; border: 1.5px solid var(--sage); color: var(--sage); }
+    .btn-sage-outline:hover { background: var(--sage); color: var(--plum); }
+    .btn-mint { background: var(--mint-pale); color: var(--plum); border: none; }
+    .btn-mint:hover { background: var(--plum); color: #fff; }
+    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.78rem; }
+
+    /* Section headings */
+    .section-head { margin-bottom: 2.5rem; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.5rem; }
+    .subhead { color: var(--slate); font-size: 1rem; }
+
+    /* Cards */
+    .card {
+      background: var(--mint-pale);
+      border: 1.5px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--plum); transform: translateY(-3px); }
+    .status-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--plum);
+      border: 1px solid var(--sage);
+      border-radius: 6px;
+      padding: 0.22rem 0.6rem;
+      margin-bottom: 0.75rem;
+      background: var(--mint);
+    }
+    .card h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .one-liner { color: var(--slate); font-size: 0.95rem; margin-bottom: 1rem; max-width: none; }
+    .card-field { margin-bottom: 1rem; }
+    .card-field:last-child { margin-bottom: 0; }
+    .label {
+      display: block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gray-green);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .card-field p { color: var(--plum); font-size: 0.92rem; margin: 0; }
+    .tech-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--plum);
+      border: 1px solid var(--sage);
+      border-radius: 6px;
+      padding: 0.22rem 0.6rem;
+      background: var(--mint-pale);
+    }
+    .project-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Skills */
+    .skill-group { margin-bottom: 1.75rem; }
+    .skill-group h4 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--plum-deep); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skills-note {
+      color: var(--slate);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
     }
 
-    /* Reduced motion */
+    /* Experience & Recognition */
+    .exp-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .exp-grid { grid-template-columns: 1fr 320px; } }
+    .exp-card { background: var(--mint-pale); border: 1.5px solid var(--sage); border-radius: var(--radius); padding: 1.5rem; }
+    .exp-card h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .exp-period { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--sage); margin-bottom: 0.9rem; }
+    .exp-card ul { list-style: none; padding: 0; margin: 0; color: var(--plum); font-size: 0.92rem; }
+    .exp-card li { margin-bottom: 0.65rem; padding-left: 0.9rem; text-indent: -0.9rem; }
+    .rec-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .rec-item { display: flex; gap: 0.7rem; align-items: flex-start; }
+    .rec-item .rec-year {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+      min-width: 56px;
+      margin-top: 0.05rem;
+    }
+    .rec-item .rec-text { color: var(--plum); font-size: 0.92rem; }
+
+    /* Contact (plum band) */
+    section.plum-band { background: var(--plum); color: #fff; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); padding-left: 50vw; padding-right: 50vw; }
+    section.plum-band .container { color: #fff; position: relative; z-index: 1; }
+    section.plum-band h2 { color: #fff; }
+    section.plum-band p, section.plum-band .subhead { color: #e8e2e4; }
+    section.plum-band a { color: var(--mint-pale); text-decoration: underline; }
+    section.plum-band a:hover { color: #fff; }
+    .contact-grid { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+    @media (min-width: 768px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
+    .contact-item { display: flex; gap: 0.85rem; align-items: flex-start; }
+    .contact-item .item-icon { flex-shrink: 0; color: var(--sage); margin-top: 0.1rem; }
+    .contact-item .item-body .item-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; color: var(--mint-pale); margin-bottom: 0.15rem; }
+    .contact-item .item-body .item-value { color: #e8e2e4; font-size: 0.92rem; }
+    .contact-item .item-value a { color: #fff; font-weight: 600; text-decoration: none; }
+    .contact-item .item-value a:hover { color: var(--mint-pale); text-decoration: underline; }
+    .copy-feedback { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--sage); min-height: 1.2rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--gray-green); padding: 2.5rem 0; color: var(--slate); }
+    .footer-inner { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    @media (min-width: 768px) {
+      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+    .footer-name { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.1rem; color: var(--plum); text-decoration: none; }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { color: var(--slate); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+    .footer-links a:hover { color: var(--plum); }
+    .footer-copy { font-size: 0.72rem; color: var(--gray-green); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .back-to-top { color: var(--sage); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+    .back-to-top:hover { color: var(--plum); }
+
+    /* Responsive hero text stacking handled by grid (1 col mobile, 2 col desktop) */
+    @media (min-width: 1024px) { .hero { grid-template-columns: 1fr 1fr; } }
+
+    /* Reduced motion: kill scroll-triggered / smooth motion and hero animation */
     @media (prefers-reduced-motion: reduce) {
-      .butterfly,
-      * {
-        animation-duration: 0.001ms !important;
-        transition-duration: 0.001ms !important;
-        transition-delay: 0.001ms !important;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
+      html { scroll-behavior: auto !important; }
+      .btn { transition: none; }
+      .card { transition: none; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Background layers -->
-  <div class="bg-layer bg-layer-1"></div>
-  <div class="bg-layer bg-layer-2"></div>
-  <div class="bg-layer bg-layer-3"></div>
+<body>
 
   <!-- Skip to content -->
-  <a href="#home" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-6 focus:py-2 focus:bg-soft-sage focus:text-deep-navy focus:rounded focus:font-bold">Skip to content</a>
+  <a href="#home" class="skip-link">Skip to content</a>
 
-  <!-- Navbar -->
+  <!-- Header -->
   <header>
-    <nav class="sticky top-0 z-50 bg-deep-navy/95 backdrop-blur-md border-b border-slate-blue">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2 cursor-pointer focus-visible-ring" role="button" tabindex="0" aria-label="Go to home">
-        <span class="font-serif font-bold text-2xl text-warm-ivory tracking-tight">Nidhi Bharvad</span>
-      </div>
-
-      <div class="hidden md:flex items-center gap-8">
-        <a class="nav-link text-sm font-medium text-muted-blue-grey active font-sans" href="#home">Home</a>
-        <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#about">About</a>
-        <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#skills">Skills</a>
-        <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#projects">Projects</a>
-        <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#journey">Journey</a>
-        <a class="nav-link text-sm font-medium text-muted-blue-grey font-sans" href="#contact">Contact</a>
-        <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-muted-blue-grey text-xs font-medium text-warm-ivory hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">Resume</a>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <button class="md:hidden p-2 text-muted-blue-grey hover:text-warm-ivory focus-visible-ring" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-      </div>
+    <nav class="container">
+      <a href="#home" class="brand">Nidhi Bharvad</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link text-slate">Home</a></li>
+        <li><a href="#projects" class="nav-link text-slate">Projects</a></li>
+        <li><a href="#about" class="nav-link text-slate">About</a></li>
+        <li><a href="#skills" class="nav-link text-slate">Skills</a></li>
+        <li><a href="#contact" class="nav-link text-slate">Contact</a></li>
+        <li><a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-resume">Resume</a></li>
+      </ul>
+      <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" hidden>
+      <button id="menu-close" aria-label="Close menu">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-resume">Resume</a>
     </div>
-
-    <!-- Mobile drawer -->
-    <div id="mobile-menu" class="md:hidden hidden bg-deep-navy border-b border-slate-blue absolute top-14 left-0 right-0 z-40">
-      <div class="p-6 flex justify-between items-center border-b border-slate-blue">
-        <span class="font-bold text-warm-ivory font-sans">Menu</span>
-        <button id="mobile-menu-close" class="p-2 text-muted-blue-grey hover:text-warm-ivory focus-visible-ring" aria-label="Close menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-      </div>
-      <div class="p-6 space-y-3">
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#home">Home</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#about">About</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#skills">Skills</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#projects">Projects</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#journey">Journey</a>
-        <a class="block px-4 py-3 rounded-lg text-sm font-medium text-muted-blue-grey hover:bg-slate-blue hover:text-warm-ivory transition-colors font-sans" href="#contact">Contact</a>
-        <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-lg border border-muted-blue-grey text-xs font-medium text-warm-ivory hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">Resume</a>
-      </div>
-    </div>
-  </nav>
   </header>
 
-  <!-- Pages container -->
-  <main class="flex-grow">
-    
-    <!-- Home -->
-    <section id="home" class="min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center relative overflow-hidden">
-      <div class="relative z-10 max-w-2xl">
-        <h1 class="text-5xl md:text-7xl font-serif font-bold text-warm-ivory mb-6 leading-tight reveal">
-          NIDHI BHARVAD
-        </h1>
-        <p class="text-xl md:text-2xl text-soft-sage font-sans font-medium mb-8 reveal">Computer Engineering Student &bull; Aspiring AI Engineer</p>
-        <p class="text-base md:text-lg text-muted-blue-grey font-sans mb-10 max-w-lg mx-auto leading-relaxed reveal">
-          "Learning deeply. Building creatively. Exploring endlessly."
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
-          <a href="#projects" class="w-full sm:w-auto px-8 py-4 btn-primary rounded-xl font-semibold font-sans flex items-center justify-center gap-2">Explore My Work</a>
-          <a href="#contact" class="w-full sm:w-auto px-8 py-4 btn-outline rounded-xl font-semibold font-sans flex items-center justify-center gap-2">Get In Touch</a>
-          <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-warm-ivory text-warm-ivory font-sans flex items-center justify-center gap-2 hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414a1 1 0 00-1.414-1.417L5 10.414A1 1 0 004.707 11H4a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            View Resume
-          </a>
-        </div>
+  <main class="container">
 
-        <div class="flex flex-wrap justify-center gap-3 mt-6">
-          <span class="chip px-3 py-1.5 rounded-full text-xs">INSPIRE Award · 2026</span>
-          <span class="chip px-3 py-1.5 rounded-full text-xs">Google Cloud Generative AI Leader Track · 2026</span>
-          <span class="chip px-3 py-1.5 rounded-full text-xs">Diploma in Computer Engineering</span>
+    <!-- Hero -->
+    <section id="home" class="hero" aria-labelledby="home-heading">
+      <h2 id="home-heading" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0">Hero</h2>
+      <div class="hero-text">
+        <span class="eyebrow">AI/ML Developer &middot; Vision and LLM tools</span>
+        <h1>Nidhi Bharvad</h1>
+        <p class="hero-headline">I build vision and LLM-powered tools.</p>
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML internships and jobs.</p>
+        <div class="hero-ctas">
+          <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">Download Resume</a>
+          <a href="#projects" class="btn btn-sage-outline">Explore Projects</a>
         </div>
       </div>
-
-      <!-- Scroll indicator -->
-      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 reveal">
-        <svg class="w-4 h-6 text-muted-blue-grey" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+      <div class="hero-art">
+        <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
+          <title>Segmentation map — illustrative</title>
+          <desc>Aerial-style tile shown as a semantic segmentation output: fields, a river, roads, a settlement cluster, and semi-transparent sage flood masks over vegetation.</desc>
+          <defs>
+            <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EAF7F0" />
+              <stop offset="100%" stop-color="#C9EDDC" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="432" height="292" rx="10" fill="url(#tileGrad)" stroke="#89B6A5" stroke-width="2" />
+          <path d="M 20,30 L 420,30 M 20,150 L 420,150 M 20,270 L 420,270 M 30,20 L 30,290 M 180,20 L 180,290 M 330,20 L 330,290" fill="none" stroke="#EAF7F0" stroke-width="1" />
+          <path d="M 10,260 Q 120,270 140,220 Q 160,180 250,160 Q 320,140 430,30" fill="none" stroke="#82968C" stroke-width="11" stroke-linecap="round" />
+          <path d="M 40,290 L 400,290 M 430,30 L 340,230" fill="none" stroke="#82968C" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+          <polygon points="70,170 170,160 180,210 80,220" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+          <polygon points="190,150 300,140 310,190 200,200" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+          <polygon points="70,70 160,65 170,110 60,120" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+          <polygon points="310,70 400,60 405,110 315,120" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+          <g fill="#4C3B4D">
+            <rect x="335" y="185" width="12" height="12" rx="2" />
+            <rect x="350" y="178" width="12" height="12" rx="2" />
+            <rect x="340" y="165" width="12" height="12" rx="2" />
+            <rect x="355" y="160" width="12" height="12" rx="2" />
+            <rect x="370" y="170" width="12" height="12" rx="2" />
+          </g>
+          <path d="M 80,180 L 140,175 L 130,205 L 90,210 Z" fill="#89B6A5" fill-opacity="0.55" stroke="#89B6A5" stroke-width="2" aria-hidden="true" />
+          <path d="M 200,155 L 260,150 L 250,180 L 210,185 Z" fill="#89B6A5" fill-opacity="0.55" stroke="#89B6A5" stroke-width="2" aria-hidden="true" />
+          <text x="95" y="197" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">flood 0.93</text>
+          <text x="348" y="156" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">built-up 0.88</text>
+        </svg>
+        <p class="art-caption">illustrative segmentation output</p>
+        <div class="legend" aria-hidden="true">
+          <span><span class="legend-swatch" style="background:#89B6A5"></span>flood</span>
+          <span><span class="legend-swatch" style="background:#82968C"></span>vegetation</span>
+          <span><span class="legend-swatch" style="background:#4C3B4D"></span>built-up</span>
+          <span><span class="legend-swatch" style="background:#C9EDDC"></span>water</span>
+        </div>
       </div>
     </section>
 
-    <!-- About Me -->
-    <section id="about" class="py-24 px-6 max-w-5xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-serif font-bold text-warm-ivory mb-4">About Me</h2>
-        <p class="text-xl text-soft-sage font-serif italic">Curious by nature. Technical by practice. Creative by instinct.</p>
+    <!-- Selected Projects -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 id="projects-heading">Selected Projects</h2>
+        <p class="subhead">A focused selection of work in vision, language, and adaptive systems.</p>
       </div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
 
-      <div class="about-grid">
-        <div class="space-y-8">
-          <div class="reveal">
-            <h3 class="text-2xl font-serif font-bold text-warm-ivory mb-3">Introduction</h3>
-            <p class="text-muted-blue-grey text-lg leading-relaxed">
-              I'm Nidhi Bharvad, a Computer Engineering student interested in Artificial Intelligence, Machine Learning, Computer Vision, and emerging technologies.
-              I enjoy understanding how technology works beneath the surface, exploring new concepts, and experimenting with ideas through practical projects.
-            </p>
+    <!-- About -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-head">
+        <h2 id="about-heading">About</h2>
+      </div>
+      <p>
+        Nidhi Bharvad is a <strong>Diploma in Computer Engineering student</strong> focused on AI, machine learning, and software development. She builds vision and LLM-powered tools and is open to AI/ML internships and jobs.
+      </p>
+      <div style="margin-top:1.5rem;">
+        <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Interests</span>
+        <div class="chips" style="margin-top:0.5rem;">
+          <span class="chip">Artificial Intelligence</span>
+          <span class="chip">Machine Learning and Deep Learning</span>
+          <span class="chip">Computer Vision</span>
+          <span class="chip">Large Language Models</span>
+          <span class="chip">Retrieval-Augmented Generation</span>
+          <span class="chip">Agentic AI</span>
+        </div>
+      </div>
+      <div style="margin-top:1.75rem;">
+        <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Education</span>
+        <div style="margin-top:0.5rem;">
+          <div style="margin-bottom:0.75rem;">
+            <span class="label">Government Polytechnic Gandhinagar</span>
+            <p style="margin:0;color:var(--plum);">Diploma in Computer Engineering &middot; 2024 to Present &middot; CPI 9.40</p>
+            <p style="margin:0;color:var(--gray-green);font-size:0.85rem;">Gandhinagar, Gujarat</p>
           </div>
-
-          <div class="reveal">
-            <h3 class="text-2xl font-serif font-bold text-warm-ivory mb-3">Technical Interests</h3>
-            <p class="text-muted-blue-grey text-lg leading-relaxed">
-              My primary areas of interest are:
-            </p>
-            <ul class="space-y-3 text-muted-blue-grey leading-relaxed list-disc pl-6">
-              <li>Artificial Intelligence and Machine Learning</li>
-              <li>Computer Vision and Deep Learning</li>
-              <li>Generative AI and Large Language Models</li>
-              <li>Agentic AI and emerging technologies</li>
-            </ul>
-          </div>
-
-          <div class="reveal">
-            <h3 class="text-2xl font-serif font-bold text-warm-ivory mb-3">Beyond Technology</h3>
-            <p class="text-muted-blue-grey text-lg leading-relaxed">
-              Outside technical learning, I enjoy creative experimentation, sharing what I learn, exploring new ideas, and spending time appreciating nature.
-            </p>
-          </div>
-
-          <div class="reveal">
-            <h3 class="text-2xl font-serif font-bold text-warm-ivory mb-3">Career Direction</h3>
-            <p class="text-muted-blue-grey text-lg leading-relaxed">
-              I'm working towards becoming an AI Engineer with strong foundations in Computer Science and practical experience in developing intelligent applications.
-            </p>
-            <p class="text-muted-blue-grey text-lg leading-relaxed mt-4">
-              I'm particularly interested in AI/ML, Computer Vision, Generative AI, and Agentic AI. I'm looking forward to working on challenging projects, learning from experienced people, collaborating with other builders, and contributing to meaningful technology.
-            </p>
+          <div>
+            <span class="label">Shree Swaminarayan Shishu Vidhyalaya</span>
+            <p style="margin:0;color:var(--plum);">2024 &middot; Percentage: 88%</p>
+            <p style="margin:0;color:var(--gray-green);font-size:0.85rem;">Gandhinagar, Gujarat</p>
           </div>
         </div>
-
-        <div class="space-y-6">
-          <!-- At a glance -->
-          <div class="glance-card p-6 rounded-2xl border border-muted-blue-grey bg-slate-blue/50">
-            <h3 class="text-xl font-serif font-bold text-warm-ivory mb-4">At a glance</h3>
-            <div class="space-y-4">
-              <div class="flex justify-between border-b border-slate-blue pb-2">
-                <span class="text-sm text-muted-blue-grey">Education</span>
-                <span class="text-sm text-warm-ivory">Diploma in Computer Engineering</span>
-              </div>
-              <div class="flex justify-between border-b border-slate-blue pb-2">
-                <span class="text-sm text-muted-blue-grey">Focus</span>
-                <span class="text-sm text-warm-ivory">AI/ML, Computer Vision, Generative and Agentic AI</span>
-              </div>
-              <div class="flex justify-between border-b border-slate-blue pb-2">
-                <span class="text-sm text-muted-blue-grey">Experience</span>
-                <span class="text-sm text-warm-ivory">Self-driven machine learning practice since 2024</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-sm text-muted-blue-grey">Recognition</span>
-                <span class="text-sm text-warm-ivory">INSPIRE Award, Government of India hackathon (2026)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Education -->
-          <div>
-            <h3 class="text-xl font-serif font-bold text-warm-ivory mb-4">Education</h3>
-            <div class="space-y-5">
-              <div class="edu-entry p-4 rounded-xl border border-muted-blue-grey bg-slate-blue/50">
-                <h4 class="text-sm font-sans font-semibold text-soft-sage uppercase tracking-wider mb-1">Government Polytechnic Gandhinagar</h4>
-                <p class="text-xs text-muted-blue-grey mb-1">2024 to Present</p>
-                <p class="text-sm text-warm-ivory">Diploma in Computer Engineering · CPI 9.40</p>
-                <p class="text-xs text-muted-blue-grey">Gandhinagar, Gujarat</p>
-              </div>
-              <div class="edu-entry p-4 rounded-xl border border-muted-blue-grey bg-slate-blue/50">
-                <h4 class="text-sm font-sans font-semibold text-soft-sage uppercase tracking-wider mb-1">Shree Swaminarayan Shishu Vidhyalaya</h4>
-                <p class="text-xs text-muted-blue-grey mb-1">2024</p>
-                <p class="text-sm text-warm-ivory">Percentage: 88%</p>
-                <p class="text-xs text-muted-blue-grey">Gandhinagar, Gujarat</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Coursework -->
-          <div class="mt-2">
-            <p class="text-sm font-sans font-semibold text-muted-blue-grey mb-2">Coursework</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip px-3 py-1.5 rounded-full text-xs">Data Structures</span>
-              <span class="chip px-3 py-1.5 rounded-full text-xs">DBMS</span>
-              <span class="chip px-3 py-1.5 rounded-full text-xs">Object-Oriented Programming</span>
-            </div>
-          </div>
+      </div>
+      <div style="margin-top:1.75rem;">
+        <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Recognition</span>
+        <div style="margin-top:0.5rem;">
+          <p style="color:var(--plum);margin:0 0 0.4rem 0;font-size:0.92rem;">INSPIRE Award &mdash; Girl Develop It Virtual Hackathon (2026)</p>
+          <p style="color:var(--plum);margin:0;font-size:0.92rem;">Google Cloud Generative AI Leader Track (2026)</p>
         </div>
       </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="py-24 px-6 bg-slate-blue">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-serif font-bold text-warm-ivory mb-4">Skills</h2>
-          <p class="text-xl text-muted-blue-grey">Technologies I work with and concepts I explore.</p>
-        </div>
-
-        <div id="skills-grid" class="grid md:grid-cols-3 gap-6">
-          <!-- Skills injected by TS -->
-        </div>
-
-        <p class="mt-16 text-center text-sm text-muted-blue-grey max-w-xl mx-auto leading-relaxed">
-          I distinguish between technologies I have used, concepts I understand, and areas I am currently exploring. No arbitrary proficiency percentages — just honest representation of where I am in my journey.
-        </p>
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <h2 id="skills-heading">Skills</h2>
+        <p class="subhead">Grouped by how I actually use them. No proficiency percentages.</p>
       </div>
+      <div id="skill-grid"></div>
+      <p class="skills-note">Grouped by how I actually use them. No proficiency percentages.</p>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="py-24 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-serif font-bold text-warm-ivory mb-4">Projects</h2>
-          <p class="text-xl text-muted-blue-grey">A selection of academic, experimental, and personal work.</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-8" id="project-grid">
-          <!-- Projects injected by TS -->
-        </div>
+    <!-- Experience & Recognition -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <div class="section-head">
+        <h2 id="experience-heading">Experience &amp; Recognition</h2>
+        <p class="subhead">Concise, self-driven practice and recognition.</p>
       </div>
-    </section>
-
-    <!-- Journey -->
-    <section id="journey" class="py-24 px-6 bg-slate-blue">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-serif font-bold text-warm-ivory mb-4">Journey</h2>
-          <p class="text-xl text-muted-blue-grey">Experience, research, and recognition.</p>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <h3>Machine Learning Practitioner (Self-Driven)</h3>
+          <p class="exp-period">2024 to Present</p>
+          <ul>
+            <li>Preprocessed and cleaned text datasets with Pandas and NumPy, handling noise and formatting inconsistencies.</li>
+            <li>Built classification models with Scikit-learn, using tokenization and TF-IDF feature extraction.</li>
+            <li>Explored image segmentation with U-Net, and prototyped generative and agentic AI workflows using large language models.</li>
+          </ul>
         </div>
-
-        <div class="space-y-10">
-          <div>
-            <h3 class="text-3xl font-serif font-bold text-warm-ivory mb-8">Experience</h3>
-            <article class="journey-card p-6 rounded-2xl border border-muted-blue-grey">
-              <div class="flex flex-col md:flex-row justify-between gap-4 mb-6">
-                <div>
-                  <h4 class="text-xl font-serif font-bold text-warm-ivory mb-1">Machine Learning Practitioner (Self-Driven)</h4>
-                  <p class="text-sm text-muted-blue-grey">2024 to Present</p>
-                </div>
-                <p class="text-sm font-medium text-soft-sage">Python, Machine Learning and AI Developer · Remote</p>
-              </div>
-              <ul class="list-disc pl-6 space-y-3 text-muted-blue-grey leading-relaxed">
-                <li>Preprocessed and cleaned real-world text datasets with Pandas and NumPy, handling noise, formatting inconsistencies and text normalization.</li>
-                <li>Built and tested classification models with Scikit-learn, using tokenization and TF-IDF feature extraction, and debugged edge-case inputs to improve prediction accuracy.</li>
-                <li>Explored computer vision and deep learning workflows, including semantic image segmentation with U-Net and ResNet34.</li>
-                <li>Prototyped generative and agentic AI workflows using large language models, prompt engineering and context engineering to build structured, interactive AI applications.</li>
-              </ul>
-            </article>
-          </div>
-
-          <div>
-            <h3 class="text-3xl font-serif font-bold text-warm-ivory mb-8">Achievements</h3>
-            <div class="space-y-6">
-              <article class="journey-card p-6 rounded-2xl border border-muted-blue-grey">
-                <h4 class="text-xl font-serif font-bold text-warm-ivory mb-1">INSPIRE Award, Government of India hackathon</h4>
-                <p class="text-sm text-muted-blue-grey">2026</p>
-                <p class="text-sm text-warm-ivory mt-2 leading-relaxed">Prototyped SafePulse, a zero-data smart wearable compiler for women's safety, using LLM-based logic generation and simulated wearable sensor inputs.</p>
-              </article>
-              <article class="journey-card p-6 rounded-2xl border border-muted-blue-grey">
-                <h4 class="text-xl font-serif font-bold text-warm-ivory mb-1">Google Cloud Generative AI Leader Track</h4>
-                <div class="flex items-baseline gap-2 mb-2">
-                  <span class="text-sm text-muted-blue-grey">2026</span>
-                  <span class="text-xs font-sans text-muted-blue-grey">·</span>
-                  <span class="text-sm font-medium text-warm-ivory">Google Cloud</span>
-                </div>
-                <p class="text-sm text-warm-ivory leading-relaxed">Completed hands-on labs and guided learning modules on generative AI concepts, large language models and prompt-driven problem solving.</p>
-              </article>
+        <div>
+          <div class="rec-list">
+            <div class="rec-item">
+              <span class="rec-year">2026</span>
+              <div class="rec-text"><strong>INSPIRE Award</strong> &mdash; Girl Develop It Virtual Hackathon</div>
+            </div>
+            <div class="rec-item">
+              <span class="rec-year">2026</span>
+              <div class="rec-text"><strong>Google Cloud Generative AI Leader Track</strong></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-serif font-bold text-warm-ivory mb-4">Let's Create Something Meaningful.</h2>
-        <p class="text-xl text-muted-blue-grey mb-10">
-          I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.
-        </p>
-      </div>
-
-      <div class="space-y-8">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded bg-slate-blue flex items-center justify-center shrink-0 text-soft-sage">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.5-2-1.5-2.5S18.5 3 17 3H7c-1.5 0-3 .5-3.5 1.5S1 4.5 1 6v2c0 .5.5 1 1 1h12c.5 0 1-.5 1-1V6zM2 13h20v6c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-6zm4-2h14v-2H6v2z"/></svg>
-          </div>
-          <div>
-            <p class="text-sm font-medium text-warm-ivory mb-1">GitHub</p>
-            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="text-sm text-soft-sage hover:underline">github.com/bharvadnidhi9</a>
-          </div>
+    <!-- Contact (plum band) -->
+    <section id="contact" class="plum-band" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:1.25rem;">
+          <h2 id="contact-heading">Let's talk.</h2>
+          <p class="subhead">I'm available for AI/ML internships and jobs in vision, language, and adaptive systems.</p>
         </div>
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded bg-slate-blue flex items-center justify-center shrink-0 text-soft-sage">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.779-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm4.47-1.75h-3v11h3v-11zm7.975-1.182c-.18-.427-.64-1.008-1.13-1.19.491-.178.982-.299 1.481-.299 1.949 0 3.57 1.357 3.57 3.04v1.443c0 1.684-1.621 3.039-3.583 3.039-1.923 0-2.551-.92-2.859-2.167H13v1.328c0 1.092-.59 1.842-1.37 1.842-0.77 0-1.326-.652-1.326-1.541V9.5h1.873c.346 0 .679-.113.897-.317.654-.608.72-1.568.182-2.361h-.018l-.011-.014c-.79-1.196-1.886-1.923-3.217-1.923-2.303 0-3.868 1.491-3.868 3.303v1.428c0 1.083-.37 1.896-.99 2.34-.463.332-.811.784-.965 1.353-.076.284-.109.589-.109.925v2.8h3.272v-2.8c0-.508.208-.892.636-1.152.602-.366 1.084-.634 1.584-.634 1.031 0 1.632.721 1.632 1.722v2.843h3.567V9.5c0-2.107 1.042-3.639 3.267-3.639 1.82 0 3.003 1.19 3.214 2.281.087.449.134.913.134 1.355v3.24c0 1.688-1.395 3.05-3.42 3.05-1.666 0-2.438-.866-2.837-2.018h-.016c-.192-.54-.67-.959-1.292-.959-.872 0-1.48.829-1.48 1.719v2.25H9v-8.76h1.667c.444 0 .804-.332.95-.763.262-.772.192-1.746-.472-2.561-.643-.784-1.49-1.239-2.39-1.239-1.733 0-2.886 1.188-2.886 2.748v1.395c0 .61.296 1.055.662 1.293l.012.008c.494.326.869.622 1.134.867.229.212.341.472.341.77v2.919H6v-2.919c0-1.031.628-1.711 1.326-1.711.633 0 1.145.661 1.145 1.54V19h-3.25v-11h3.437c.292 0 .61-.125.841-.367.552-.578.649-1.557.224-2.382-.736-1.444-1.894-2.332-3.356-2.332-2.089 0-3.506 1.338-3.506 3.002v2.076c0 .951.372 1.715.959 2.245.436.394.803.939.962 1.59.078.322.117.658.117 1.034v2.843H13v-9h3.668c.316 0 .635-.127.858-.367l.001-.001c.647-.646.827-1.689.353-2.537-.735-1.32-1.875-2.111-3.271-2.111-2.045 0-3.418 1.334-3.418 2.976v2.091c0 .825.421 1.485.971 1.947l.002.002c.468.394.713.897.713 1.457v2.859H13z"/></svg>
-          </div>
-          <div>
-            <p class="text-sm font-medium text-warm-ivory mb-1">LinkedIn</p>
-            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="text-sm text-soft-sage hover:underline">linkedin.com/in/nidhi-bharvad-0520a1366</a>
-          </div>
-        </div>
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded bg-slate-blue flex items-center justify-center shrink-0 text-soft-sage">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-          </div>
-          <div>
-            <p class="text-sm font-medium text-warm-ivory mb-1">Email</p>
-            <div class="flex items-center gap-2">
-              <a href="mailto:bharvadnidhi11@gmail.com" class="text-sm text-soft-sage hover:underline">bharvadnidhi11@gmail.com</a>
-              <button id="copy-email" class="px-2.5 py-1 rounded border border-muted-blue-grey text-xs text-muted-blue-grey hover:border-soft-sage hover:text-soft-sage transition-colors focus-visible-ring" type="button">Copy email</button>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="item-icon" aria-hidden="true">&#9993;</span>
+            <div class="item-body">
+              <span class="item-title">Email</span>
+              <span class="item-value">
+                <a href="mailto:bharvadnidhi11@gmail.com">bharvadnidhi11@gmail.com</a>
+                <button id="copy-email" class="btn btn-sm btn-mint" style="margin-left:0.6rem;padding:0.35rem 0.75rem;font-size:0.72rem;">Copy email</button>
+                <span id="copy-live" class="copy-feedback"></span>
+              </span>
             </div>
           </div>
-        </div>
-
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded bg-slate-blue flex items-center justify-center shrink-0 text-soft-sage">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.5-2-1.5-2.5S18.5 3 17 3H7c-1.5 0-3 .5-3.5 1.5S1 4.5 1 6v2c0 .5.5 1 1 1h12c.5 0 1-.5 1-1V6zM2 13h20v6c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-6zm4-2h14v-2H6v2z"/></svg>
+          <div class="contact-item">
+            <span class="item-icon" aria-hidden="true">&#x1F426;</span>
+            <div class="item-body">
+              <span class="item-title">GitHub</span>
+              <span class="item-value"><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">github.com/bharvadnidhi9</a></span>
+            </div>
           </div>
-          <div>
-            <p class="text-sm font-medium text-warm-ivory mb-1">Resume</p>
-            <div class="flex sm:flex-col gap-3">
-              <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-warm-ivory text-xs font-medium text-warm-ivory hover:border-warm-golden-yellow hover:text-warm-golden-yellow transition-colors">View resume</a>
-              <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" download class="px-4 py-2 rounded-lg bg-soft-sage text-deep-navy text-xs font-medium hover:bg-dusty-rose transition-colors">Download PDF</a>
+          <div class="contact-item">
+            <span class="item-icon" aria-hidden="true">&#x1F4CD;</span>
+            <div class="item-body">
+              <span class="item-title">LinkedIn</span>
+              <span class="item-value"><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">linkedin.com/in/nidhi-bharvad-0520a1366</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="item-icon" aria-hidden="true">&#x1F4C4;</span>
+            <div class="item-body">
+              <span class="item-title">Resume</span>
+              <span class="item-value"><a href="assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn-mint" style="display:inline-flex;align-items:center;gap:0.5rem;">Download Resume</a></span>
             </div>
           </div>
         </div>
@@ -926,112 +647,18 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-blue bg-deep-navy mt-auto">
-    <div class="px-6 py-10 md:flex md:items-center md:justify-between gap-6">
-      <div class="flex items-center gap-2 mb-6 md:mb-0">
-        <span class="font-serif font-bold text-xl text-warm-ivory tracking-tight">Nidhi Bharvad</span>
-      </div>
-
-      <div class="flex flex-col md:flex-row items-center gap-4 text-sm">
-        <div class="flex items-center gap-6 text-muted-blue-grey font-sans">
-          <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="hover:text-soft-sage transition-colors">GitHub</a>
-          <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="hover:text-soft-sage transition-colors">LinkedIn</a>
-          <a href="mailto:bharvadnidhi11@gmail.com" class="hover:text-soft-sage transition-colors">Email</a>
-          <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-soft-sage transition-colors">Resume</a>
-          <a href="#home" class="hover:text-soft-sage transition-colors">Back to top</a>
-        </div>
-      </div>
-
-      <p class="mt-8 md:mt-0 text-xs text-muted-blue-grey">
-        &copy; <span id="year"></span> Nidhi Bharvad.
-      </p>
+  <footer class="container">
+    <div class="footer-inner">
+      <a href="#home" class="footer-name">Nidhi Bharvad</a>
+      <ul class="footer-links">
+        <li><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:bharvadnidhi11@gmail.com">Email</a></li>
+        <li><a href="#home" class="back-to-top">Back to top</a></li>
+      </ul>
     </div>
+    <p class="footer-copy">&copy; <span id="year"></span> Nidhi Bharvad.</p>
   </footer>
-
-  <!-- Butterflies (pure CSS, exactly 4, inline SVG) -->
-  <div class="butterflies" aria-hidden="true">
-    <span class="bf bf-1" aria-hidden="true">
-      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
-        <g class="wings left">
-          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
-          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
-          <circle class="inner" cx="18" cy="24" r="2" />
-        </g>
-        <g class="wings right">
-          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
-          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
-          <circle class="inner" cx="46" cy="24" r="2" />
-        </g>
-        <g class="antennae">
-          <line x1="32" y1="19" x2="29" y2="9" />
-          <line x1="32" y1="19" x2="35" y2="9" />
-        </g>
-      </svg>
-    </span>
-    <span class="bf bf-2" aria-hidden="true">
-      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
-        <g class="wings left">
-          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
-          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
-          <circle class="inner" cx="18" cy="24" r="2" />
-        </g>
-        <g class="wings right">
-          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
-          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
-          <circle class="inner" cx="46" cy="24" r="2" />
-        </g>
-        <g class="antennae">
-          <line x1="32" y1="19" x2="29" y2="9" />
-          <line x1="32" y1="19" x2="35" y2="9" />
-        </g>
-      </svg>
-    </span>
-    <span class="bf bf-3" aria-hidden="true">
-      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
-        <g class="wings left">
-          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
-          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
-          <circle class="inner" cx="18" cy="24" r="2" />
-        </g>
-        <g class="wings right">
-          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
-          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
-          <circle class="inner" cx="46" cy="24" r="2" />
-        </g>
-        <g class="antennae">
-          <line x1="32" y1="19" x2="29" y2="9" />
-          <line x1="32" y1="19" x2="35" y2="9" />
-        </g>
-      </svg>
-    </span>
-    <span class="bf bf-4" aria-hidden="true">
-      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <g class="body"><ellipse cx="32" cy="32" rx="2.5" ry="13" /></g>
-        <g class="wings left">
-          <path class="wing upper" d="M30,22 C18,16 8,14 12,22 C16,30 24,28 30,26 Z" />
-          <path class="wing lower" d="M30,30 C24,36 16,42 20,36 C24,32 26,30 30,32 Z" />
-          <circle class="inner" cx="18" cy="24" r="2" />
-        </g>
-        <g class="wings right">
-          <path class="wing upper" d="M34,22 C46,16 56,14 52,22 C48,30 40,28 34,26 Z" />
-          <path class="wing lower" d="M34,30 C40,36 48,42 44,36 C40,32 38,30 34,32 Z" />
-          <circle class="inner" cx="46" cy="24" r="2" />
-        </g>
-        <g class="antennae">
-          <line x1="32" y1="19" x2="29" y2="9" />
-          <line x1="32" y1="19" x2="35" y2="9" />
-        </g>
-      </svg>
-    </span>
-  </div>
-
-  <!-- Back to top -->
-  <button id="back-to-top" aria-label="Back to top" type="button">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
-  </button>
 
   <script type="application/ld+json">
     {
