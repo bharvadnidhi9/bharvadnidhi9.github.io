@@ -4,7 +4,7 @@
   "description": "Nidhi Bharvad - Developer Portfolio built with TypeScript, Tailwind CSS, and vanilla JS. Hosted on GitHub Pages.",
   "private": true,
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/build-pages.mjs",
     "dev": "tsc --watch"
   },
   "devDependencies": {

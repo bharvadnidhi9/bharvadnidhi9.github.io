@@ -1,0 +1,9 @@
+[
+  { "label": "Home", "href": "/" },
+  { "label": "Projects", "href": "/projects.html" },
+  { "label": "About", "href": "/about.html" },
+  { "label": "Skills", "href": "/skills.html" },
+  { "label": "Experience", "href": "/experience.html" },
+  { "label": "Contact", "href": "/contact.html" },
+  { "label": "Resume", "href": "/assets/resume/Nidhi-Bharvad-Resume.pdf", "external": true }
+]

@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
   <title>Nidhi Bharvad | AI/ML Developer (Vision and LLM tools)</title>
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -66,17 +66,16 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-padding-top: var(--nav-height);
-      color-scheme: light;
-    }
+    html { color-scheme: light; }
 
     body {
       background: var(--mint);
       color: var(--plum);
       font-family: 'DM Sans', system-ui, sans-serif;
       line-height: 1.6;
-      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -92,7 +91,6 @@
 
     a { color: var(--sage); text-decoration: underline; text-underline-offset: 2px; }
     a:hover { color: var(--plum-deep); }
-    a[href^="http"]::after { content: ''; } /* external links keep text underline */
 
     :focus-visible {
       outline: 2.5px solid var(--sage);
@@ -117,9 +115,9 @@
 
     /* Layout */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    main { flex: 1; }
     section { padding: clamp(64px, 9vw, 100px) 0; }
     section + section { border-top: 1px solid var(--gray-green); margin-top: calc(-1px); padding-top: calc(clamp(64px, 9vw, 100px) + 1px); }
-    section.plum-band { border-top: none; margin-top: 0; }
 
     .eyebrow {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -128,6 +126,18 @@
       letter-spacing: 0.14em;
       color: var(--sage);
       text-transform: uppercase;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
     }
 
     /* Header / Nav */
@@ -156,12 +166,9 @@
       font-weight: 600;
       text-decoration: none;
     }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--plum); }
-    .nav-resume {
-      color: var(--plum) !important;
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .nav-links a:hover { color: var(--plum); }
+    .nav-links a[aria-current="page"] { color: var(--plum); font-weight: 700; }
+    .nav-resume { color: var(--plum) !important; font-weight: 700; text-decoration: none; }
     .menu-btn {
       display: inline-flex;
       align-items: center;
@@ -210,8 +217,8 @@
       display: grid;
       gap: 3rem;
       align-items: center;
-      min-height: 80vh;
-      padding-top: calc(var(--nav-height) + 1rem);
+      min-height: 55dvh;
+      padding-top: calc(var(--nav-height) + 0.5rem);
     }
     .hero-text { display: flex; flex-direction: column; gap: 1rem; }
     .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.25rem; }
@@ -240,7 +247,7 @@
     }
     .hero-ctas { display: flex; flex-direction: column; gap: 0.75rem; }
     .hero-art { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-    .hero-art svg { width: min(440px, 92vw); height: auto; display: block; }
+    .hero-art svg { width: min(460px, 94vw); height: auto; display: block; }
     .art-caption {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.7rem;
@@ -265,6 +272,10 @@
       border: 1px solid var(--plum-deep);
       margin-right: 0.35rem;
     }
+
+    /* Explore row (homepage) */
+    .explore-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1rem; }
+    .explore-row .btn { font-size: 0.8rem; padding: 0.6rem 1rem; }
 
     /* Buttons */
     .btn {
@@ -291,7 +302,8 @@
 
     /* Section headings */
     .section-head { margin-bottom: 2.5rem; }
-    .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.5rem; }
+    .section-head h1,
+    .section-head h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
     .subhead { color: var(--slate); font-size: 1rem; }
 
     /* Cards */
@@ -376,22 +388,27 @@
     }
     .rec-item .rec-text { color: var(--plum); font-size: 0.92rem; }
 
-    /* Contact (plum band) */
-    section.plum-band { background: var(--plum); color: #fff; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); padding-left: 50vw; padding-right: 50vw; }
-    section.plum-band .container { color: #fff; position: relative; z-index: 1; }
-    section.plum-band h2 { color: #fff; }
-    section.plum-band p, section.plum-band .subhead { color: #e8e2e4; }
-    section.plum-band a { color: var(--mint-pale); text-decoration: underline; }
-    section.plum-band a:hover { color: #fff; }
-    .contact-grid { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
-    @media (min-width: 768px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
-    .contact-item { display: flex; gap: 0.85rem; align-items: flex-start; }
-    .contact-item .item-icon { flex-shrink: 0; color: var(--sage); margin-top: 0.1rem; }
-    .contact-item .item-body .item-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; color: var(--mint-pale); margin-bottom: 0.15rem; }
-    .contact-item .item-body .item-value { color: #e8e2e4; font-size: 0.92rem; }
-    .contact-item .item-value a { color: #fff; font-weight: 600; text-decoration: none; }
-    .contact-item .item-value a:hover { color: var(--mint-pale); text-decoration: underline; }
-    .copy-feedback { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--sage); min-height: 1.2rem; }
+    /* Contact page */
+    .contact-page { background: var(--plum); color: #fff; }
+    .contact-page h1, .contact-page h2, .contact-page h3, .contact-page h4 { color: #fff; }
+    .contact-page p { color: #e8e2e4; }
+    .contact-page a { color: #fff; text-decoration: underline; }
+    .contact-page a:hover { color: var(--mint-pale); }
+    .contact-page .label { color: var(--mint-pale); }
+    .contact-page .chip,
+    .contact-page .status-chip { background: var(--mint-pale); color: var(--plum); border-color: var(--mint-pale); }
+    .contact-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+    @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 340px; gap: 2rem; } }
+    .contact-item { display: flex; gap: 0.85rem; align-items: flex-start; border-bottom: 1px solid rgba(234,231,228,0.35); padding-bottom: 0.9rem; }
+    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-item .item-icon { flex-shrink: 0; color: var(--sage); margin-top: 0.1rem; font-size: 1.1rem; }
+    .contact-item .item-body .item-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; color: var(--mint-pale); margin-bottom: 0.15rem; display: block; }
+    .contact-item .item-body .item-value { color: #e8e2e4; font-size: 0.92rem; display: block; }
+    .contact-item .item-body .item-value a { color: #fff; font-weight: 600; text-decoration: none; }
+    .contact-item .item-body .item-value a:hover { color: var(--mint-pale); text-decoration: underline; }
+    .copy-feedback { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--sage); min-height: 1.2rem; display: block; margin-top: 0.25rem; }
+    .btn-copy { background: var(--sage); color: var(--plum); border: none; }
+    .btn-copy:hover { background: var(--mint-pale); }
 
     /* Footer */
     footer { border-top: 1px solid var(--gray-green); padding: 2.5rem 0; color: var(--slate); }
@@ -407,33 +424,28 @@
     .back-to-top { color: var(--sage); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
     .back-to-top:hover { color: var(--plum); }
 
-    /* Responsive hero text stacking handled by grid (1 col mobile, 2 col desktop) */
-    @media (min-width: 1024px) { .hero { grid-template-columns: 1fr 1fr; } }
-
-    /* Reduced motion: kill scroll-triggered / smooth motion and hero animation */
+    /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto !important; }
       .btn { transition: none; }
       .card { transition: none; }
     }
   </style>
 </head>
 <body>
-
   <!-- Skip to content -->
-  <a href="#home" class="skip-link">Skip to content</a>
+  <a href="/" class="skip-link">Skip to content</a>
 
-  <!-- Header -->
-  <header>
+      <header>
     <nav class="container">
-      <a href="#home" class="brand">Nidhi Bharvad</a>
+      <a href="/" class="brand">Nidhi Bharvad</a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link text-slate">Home</a></li>
-        <li><a href="#projects" class="nav-link text-slate">Projects</a></li>
-        <li><a href="#about" class="nav-link text-slate">About</a></li>
-        <li><a href="#skills" class="nav-link text-slate">Skills</a></li>
-        <li><a href="#contact" class="nav-link text-slate">Contact</a></li>
-        <li><a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-resume">Resume</a></li>
+        <li><a href="/" class="nav-link text-slate ">Home</a></li>
+        <li><a href="/projects.html" class="nav-link text-slate ">Projects</a></li>
+        <li><a href="/about.html" class="nav-link text-slate ">About</a></li>
+        <li><a href="/skills.html" class="nav-link text-slate ">Skills</a></li>
+        <li><a href="/experience.html" class="nav-link text-slate ">Experience</a></li>
+        <li><a href="/contact.html" class="nav-link text-slate ">Contact</a></li>
+        <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
       </ul>
       <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -443,224 +455,114 @@
       <button id="menu-close" aria-label="Close menu">
         <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#contact" class="nav-link">Contact</a>
-      <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-resume">Resume</a>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="/skills.html" class="nav-link">Skills</a>
+        <a href="/experience.html" class="nav-link">Experience</a>
+        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a>
     </div>
   </header>
 
   <main class="container">
+    <section class="hero" aria-labelledby="home-heading">
+  <h2 id="home-heading" class="sr-only">Hero</h2>
+  <div class="hero-text">
+    <span class="eyebrow">AI/ML Developer &middot; Vision and LLM tools</span>
+    <h1>Nidhi Bharvad</h1>
+    <p class="hero-headline">I build vision and LLM-powered tools.</p>
+    <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML internships and jobs.</p>
+    <div class="hero-ctas">
+      <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">Download Resume</a>
+      <a href="/projects.html" class="btn btn-sage-outline">Explore Projects</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
+      <title>Segmentation map — illustrative</title>
+      <desc>An aerial tile split down the middle: left shows muted aerial photography (fields, river, roads, settlement), right shows the corresponding semantic segmentation mask with sage flood regions, plum built-up areas, gray-green vegetation and mint roads.</desc>
+      <defs>
+        <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#EAF7F0" />
+          <stop offset="100%" stop-color="#C9EDDC" />
+        </linearGradient>
+        <clipPath id="hero-left"><rect x="4" y="4" width="212" height="292" rx="10" /></clipPath>
+        <clipPath id="hero-right"><rect x="224" y="4" width="212" height="292" rx="10" /></clipPath>
+      </defs>
+      <rect x="4" y="4" width="432" height="292" rx="10" fill="url(#tileGrad)" stroke="#89B6A5" stroke-width="2" />
+      <path d="M 220 4 L 220 300" fill="none" stroke="#89B6A5" stroke-width="2" stroke-dasharray="6 4" />
 
-    <!-- Hero -->
-    <section id="home" class="hero" aria-labelledby="home-heading">
-      <h2 id="home-heading" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0">Hero</h2>
-      <div class="hero-text">
-        <span class="eyebrow">AI/ML Developer &middot; Vision and LLM tools</span>
-        <h1>Nidhi Bharvad</h1>
-        <p class="hero-headline">I build vision and LLM-powered tools.</p>
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML internships and jobs.</p>
-        <div class="hero-ctas">
-          <a href="assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">Download Resume</a>
-          <a href="#projects" class="btn btn-sage-outline">Explore Projects</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
-          <title>Segmentation map — illustrative</title>
-          <desc>Aerial-style tile shown as a semantic segmentation output: fields, a river, roads, a settlement cluster, and semi-transparent sage flood masks over vegetation.</desc>
-          <defs>
-            <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#EAF7F0" />
-              <stop offset="100%" stop-color="#C9EDDC" />
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="432" height="292" rx="10" fill="url(#tileGrad)" stroke="#89B6A5" stroke-width="2" />
-          <path d="M 20,30 L 420,30 M 20,150 L 420,150 M 20,270 L 420,270 M 30,20 L 30,290 M 180,20 L 180,290 M 330,20 L 330,290" fill="none" stroke="#EAF7F0" stroke-width="1" />
-          <path d="M 10,260 Q 120,270 140,220 Q 160,180 250,160 Q 320,140 430,30" fill="none" stroke="#82968C" stroke-width="11" stroke-linecap="round" />
-          <path d="M 40,290 L 400,290 M 430,30 L 340,230" fill="none" stroke="#82968C" stroke-width="3" stroke-linecap="round" opacity="0.55" />
-          <polygon points="70,170 170,160 180,210 80,220" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-          <polygon points="190,150 300,140 310,190 200,200" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-          <polygon points="70,70 160,65 170,110 60,120" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-          <polygon points="310,70 400,60 405,110 315,120" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-          <g fill="#4C3B4D">
-            <rect x="335" y="185" width="12" height="12" rx="2" />
-            <rect x="350" y="178" width="12" height="12" rx="2" />
-            <rect x="340" y="165" width="12" height="12" rx="2" />
-            <rect x="355" y="160" width="12" height="12" rx="2" />
-            <rect x="370" y="170" width="12" height="12" rx="2" />
-          </g>
-          <path d="M 80,180 L 140,175 L 130,205 L 90,210 Z" fill="#89B6A5" fill-opacity="0.55" stroke="#89B6A5" stroke-width="2" aria-hidden="true" />
-          <path d="M 200,155 L 260,150 L 250,180 L 210,185 Z" fill="#89B6A5" fill-opacity="0.55" stroke="#89B6A5" stroke-width="2" aria-hidden="true" />
-          <text x="95" y="197" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">flood 0.93</text>
-          <text x="348" y="156" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">built-up 0.88</text>
-        </svg>
-        <p class="art-caption">illustrative segmentation output</p>
-        <div class="legend" aria-hidden="true">
-          <span><span class="legend-swatch" style="background:#89B6A5"></span>flood</span>
-          <span><span class="legend-swatch" style="background:#82968C"></span>vegetation</span>
-          <span><span class="legend-swatch" style="background:#4C3B4D"></span>built-up</span>
-          <span><span class="legend-swatch" style="background:#C9EDDC"></span>water</span>
-        </div>
-      </div>
-    </section>
+      <!-- Left: aerial view (muted, natural-style map) -->
+      <g clip-path="url(#hero-left)">
+        <path d="M 10,270 Q 60,280 90,240 Q 120,200 160,170 Q 200,140 210,40" fill="none" stroke="#6A706E" stroke-width="9" stroke-linecap="round" />
+        <path d="M 4,150 L 216,150 M 100,4 L 100,300" fill="none" stroke="#82968C" stroke-width="2.5" opacity="0.7" />
+        <polygon points="30,40 100,30 110,80 40,90" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+        <polygon points="120,50 200,45 210,100 130,110" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+        <polygon points="40,140 150,130 160,190 50,200" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+        <g fill="#4C3B4D">
+          <rect x="175" y="220" width="12" height="12" rx="2" />
+          <rect x="190" y="212" width="12" height="12" rx="2" />
+          <rect x="180" y="198" width="12" height="12" rx="2" />
+        </g>
+      </g>
 
-    <!-- Selected Projects -->
-    <section id="projects" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <h2 id="projects-heading">Selected Projects</h2>
-        <p class="subhead">A focused selection of work in vision, language, and adaptive systems.</p>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
+      <!-- Right: segmentation mask (flat class colors) -->
+      <g clip-path="url(#hero-right)">
+        <rect x="224" y="4" width="212" height="292" rx="10" fill="#82968C" fill-opacity="0.55" />
+        <path d="M 230,270 Q 280,280 310,240 Q 340,200 380,170 Q 420,140 430,40" fill="#89B6A5" fill-opacity="0.6" stroke="#89B6A5" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" />
+        <g fill="#4C3B4D">
+          <rect x="335" y="185" width="12" height="12" rx="2" aria-hidden="true" />
+          <rect x="350" y="178" width="12" height="12" rx="2" aria-hidden="true" />
+          <rect x="340" y="165" width="12" height="12" rx="2" aria-hidden="true" />
+          <rect x="355" y="160" width="12" height="12" rx="2" aria-hidden="true" />
+          <rect x="370" y="170" width="12" height="12" rx="2" aria-hidden="true" />
+        </g>
+        <path d="M 224,150 L 436,150 M 330,4 L 330,300" fill="none" stroke="#C9EDDC" stroke-width="2.5" opacity="0.8" aria-hidden="true" />
+      </g>
 
-    <!-- About -->
-    <section id="about" aria-labelledby="about-heading">
-      <div class="section-head">
-        <h2 id="about-heading">About</h2>
-      </div>
-      <p>
-        Nidhi Bharvad is a <strong>Diploma in Computer Engineering student</strong> focused on AI, machine learning, and software development. She builds vision and LLM-powered tools and is open to AI/ML internships and jobs.
-      </p>
-      <div style="margin-top:1.5rem;">
-        <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Interests</span>
-        <div class="chips" style="margin-top:0.5rem;">
-          <span class="chip">Artificial Intelligence</span>
-          <span class="chip">Machine Learning and Deep Learning</span>
-          <span class="chip">Computer Vision</span>
-          <span class="chip">Large Language Models</span>
-          <span class="chip">Retrieval-Augmented Generation</span>
-          <span class="chip">Agentic AI</span>
-        </div>
-      </div>
-      <div style="margin-top:1.75rem;">
-        <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Education</span>
-        <div style="margin-top:0.5rem;">
-          <div style="margin-bottom:0.75rem;">
-            <span class="label">Government Polytechnic Gandhinagar</span>
-            <p style="margin:0;color:var(--plum);">Diploma in Computer Engineering &middot; 2024 to Present &middot; CPI 9.40</p>
-            <p style="margin:0;color:var(--gray-green);font-size:0.85rem;">Gandhinagar, Gujarat</p>
-          </div>
-          <div>
-            <span class="label">Shree Swaminarayan Shishu Vidhyalaya</span>
-            <p style="margin:0;color:var(--plum);">2024 &middot; Percentage: 88%</p>
-            <p style="margin:0;color:var(--gray-green);font-size:0.85rem;">Gandhinagar, Gujarat</p>
-          </div>
-        </div>
-      </div>
-      <div style="margin-top:1.75rem;">
-        <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">Recognition</span>
-        <div style="margin-top:0.5rem;">
-          <p style="color:var(--plum);margin:0 0 0.4rem 0;font-size:0.92rem;">INSPIRE Award &mdash; Girl Develop It Virtual Hackathon (2026)</p>
-          <p style="color:var(--plum);margin:0;font-size:0.92rem;">Google Cloud Generative AI Leader Track (2026)</p>
-        </div>
-      </div>
-    </section>
+      <text x="245" y="255" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">flood 0.93</text>
+      <text x="340" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">built-up 0.88</text>
+    </svg>
+    <p class="art-caption">Illustrative semantic segmentation map of an aerial tile with flood regions highlighted.</p>
+    <div class="legend" aria-hidden="true">
+      <span><span class="legend-swatch" style="background:#89B6A5"></span>flood</span>
+      <span><span class="legend-swatch" style="background:#82968C"></span>vegetation</span>
+      <span><span class="legend-swatch" style="background:#4C3B4D"></span>built-up</span>
+      <span><span class="legend-swatch" style="background:#C9EDDC"></span>road</span>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills -->
-    <section id="skills" aria-labelledby="skills-heading">
-      <div class="section-head">
-        <h2 id="skills-heading">Skills</h2>
-        <p class="subhead">Grouped by how I actually use them. No proficiency percentages.</p>
-      </div>
-      <div id="skill-grid"></div>
-      <p class="skills-note">Grouped by how I actually use them. No proficiency percentages.</p>
-    </section>
-
-    <!-- Experience & Recognition -->
-    <section id="experience" aria-labelledby="experience-heading">
-      <div class="section-head">
-        <h2 id="experience-heading">Experience &amp; Recognition</h2>
-        <p class="subhead">Concise, self-driven practice and recognition.</p>
-      </div>
-      <div class="exp-grid">
-        <div class="exp-card">
-          <h3>Machine Learning Practitioner (Self-Driven)</h3>
-          <p class="exp-period">2024 to Present</p>
-          <ul>
-            <li>Preprocessed and cleaned text datasets with Pandas and NumPy, handling noise and formatting inconsistencies.</li>
-            <li>Built classification models with Scikit-learn, using tokenization and TF-IDF feature extraction.</li>
-            <li>Explored image segmentation with U-Net, and prototyped generative and agentic AI workflows using large language models.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="rec-list">
-            <div class="rec-item">
-              <span class="rec-year">2026</span>
-              <div class="rec-text"><strong>INSPIRE Award</strong> &mdash; Girl Develop It Virtual Hackathon</div>
-            </div>
-            <div class="rec-item">
-              <span class="rec-year">2026</span>
-              <div class="rec-text"><strong>Google Cloud Generative AI Leader Track</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact (plum band) -->
-    <section id="contact" class="plum-band" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-head" style="margin-bottom:1.25rem;">
-          <h2 id="contact-heading">Let's talk.</h2>
-          <p class="subhead">I'm available for AI/ML internships and jobs in vision, language, and adaptive systems.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-item">
-            <span class="item-icon" aria-hidden="true">&#9993;</span>
-            <div class="item-body">
-              <span class="item-title">Email</span>
-              <span class="item-value">
-                <a href="mailto:bharvadnidhi11@gmail.com">bharvadnidhi11@gmail.com</a>
-                <button id="copy-email" class="btn btn-sm btn-mint" style="margin-left:0.6rem;padding:0.35rem 0.75rem;font-size:0.72rem;">Copy email</button>
-                <span id="copy-live" class="copy-feedback"></span>
-              </span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span class="item-icon" aria-hidden="true">&#x1F426;</span>
-            <div class="item-body">
-              <span class="item-title">GitHub</span>
-              <span class="item-value"><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">github.com/bharvadnidhi9</a></span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span class="item-icon" aria-hidden="true">&#x1F4CD;</span>
-            <div class="item-body">
-              <span class="item-title">LinkedIn</span>
-              <span class="item-value"><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">linkedin.com/in/nidhi-bharvad-0520a1366</a></span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span class="item-icon" aria-hidden="true">&#x1F4C4;</span>
-            <div class="item-body">
-              <span class="item-title">Resume</span>
-              <span class="item-value"><a href="assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn-mint" style="display:inline-flex;align-items:center;gap:0.5rem;">Download Resume</a></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+<section aria-labelledby="explore-heading">
+  <div class="section-head">
+    <h2 id="explore-heading">Explore</h2>
+    <p class="subhead">Select a section to learn more.</p>
+  </div>
+  <div class="explore-row">
+    <a href="/projects.html" class="btn btn-sage-outline">Selected Projects</a>
+    <a href="/about.html" class="btn btn-mint">About</a>
+    <a href="/skills.html" class="btn btn-mint">Skills</a>
+    <a href="/experience.html" class="btn btn-mint">Experience</a>
+    <a href="/contact.html" class="btn btn-mint">Contact</a>
+  </div>
+</section>
   </main>
 
-  <!-- Footer -->
-  <footer class="container">
+    <footer class="container">
     <div class="footer-inner">
-      <a href="#home" class="footer-name">Nidhi Bharvad</a>
+      <a href="/" class="footer-name">Nidhi Bharvad</a>
       <ul class="footer-links">
         <li><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="mailto:bharvadnidhi11@gmail.com">Email</a></li>
-        <li><a href="#home" class="back-to-top">Back to top</a></li>
+        <li><a href="/" class="back-to-top">Back to top</a></li>
       </ul>
     </div>
     <p class="footer-copy">&copy; <span id="year"></span> Nidhi Bharvad.</p>
   </footer>
 
-  <script type="application/ld+json">
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",

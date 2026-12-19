@@ -2,15 +2,17 @@
  * Portfolio Application - TypeScript ES Module
  * Identity: Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer
  *
- * Single source of truth for project and skills data.
+ * Single source of truth for project and skills data (with src/nav.json).
  * Handles:
- * - Project and skills rendering
- * - Active nav highlighting via IntersectionObserver (graceful if it fails)
+ * - Project and skills rendering (only on the pages that need them)
+ * - Active page highlighting in the shared nav (by pathname)
  * - Mobile menu toggle (keyboard accessible)
  * - Copy email with accessible feedback (aria-live)
- * - Smooth scrolling that respects prefers-reduced-motion
+ * - Legacy single-page hash anchors redirect to their new pages
  * - Footer year
  */
+
+import navItems from './nav.json';
 
 interface Project {
   id: number;
@@ -29,7 +31,7 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
-    title: 'Rowee',
+    title: 'Rowiee',
     oneLiner:
       'A personal AI learning companion that teaches through structured lessons, quizzes, revision and weekly challenges.',
     problem:
@@ -95,7 +97,7 @@ const skills: SkillGroup[] = [
   { title: 'Currently Exploring', skills: ['RAG', 'Agentic AI', 'MCP'] },
 ];
 
-/* ---------- Render Projects ---------- */
+/* ---------- Helpers ---------- */
 
 function escapeHtml(text: string): string {
   const div = document.createElement('div');
@@ -106,6 +108,8 @@ function escapeHtml(text: string): string {
 function chipHtml(label: string): string {
   return `<span class="chip">${escapeHtml(label)}</span>`;
 }
+
+/* ---------- Render Projects (projects.html) ---------- */
 
 function renderProjects(): void {
   const projectGrid = document.getElementById('project-grid');
@@ -140,7 +144,7 @@ function renderProjects(): void {
     .join('');
 }
 
-/* ---------- Render Skills ---------- */
+/* ---------- Render Skills (skills.html) ---------- */
 
 function renderSkills(): void {
   const skillGrid = document.getElementById('skill-grid');
@@ -159,57 +163,28 @@ function renderSkills(): void {
     .join('');
 }
 
-/* ---------- Active Nav Highlighting ---------- */
+/* ---------- Active nav by path (single source: src/nav.json) ---------- */
 
-function setupActiveNav(): void {
-  const navLinks = document.querySelectorAll<HTMLElement>('.nav-link');
-  const sections = document.querySelectorAll<HTMLElement>('section[id]');
-  if (navLinks.length === 0 || sections.length === 0) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          if (!id) return;
-          navLinks.forEach((link) => {
-            const isActive = link.getAttribute('href') === `#${id}`;
-            link.toggleAttribute('aria-current', isActive);
-            if (isActive) {
-              link.classList.add('nav-link--active');
-              link.classList.remove('text-slate');
-              link.classList.add('text-plum');
-            } else {
-              link.classList.remove('nav-link--active', 'text-plum');
-              link.classList.add('text-slate');
-            }
-          });
-        }
-      });
-    },
-    { threshold: 0.3, rootMargin: '-100px 0px -60% 0px' }
-  );
-  sections.forEach((section) => observer.observe(section));
-}
-
-/* ---------- Smooth scroll (respects reduced motion) ---------- */
-
-function setupSmoothScroll(): void {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLElement>('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
-      const target = document.getElementById(href.slice(1));
-      if (!target) return;
-      e.preventDefault();
-      if (reduced) {
-        target.focus({ preventScroll: true });
-        target.scrollIntoView();
-      } else {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
+function setupActiveNavByPath(): void {
+  const path = location.pathname;
+  document.querySelectorAll<HTMLElement>('.nav-link').forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('http')) return;
+    let active = false;
+    if (href === '/') {
+      active = path === '/' || path === '/index.html';
+    } else {
+      active = path === href;
+    }
+    link.toggleAttribute('aria-current', active);
+    if (active) {
+      link.classList.add('nav-link--active');
+      link.classList.remove('text-slate');
+      link.classList.add('text-plum');
+    } else {
+      link.classList.remove('nav-link--active', 'text-plum');
+      link.classList.add('text-slate');
+    }
   });
 }
 
@@ -246,7 +221,7 @@ function setupMobileMenu(): void {
   });
 }
 
-/* ---------- Copy email ---------- */
+/* ---------- Copy email (contact.html) ---------- */
 
 function copyText(text: string): Promise<boolean> {
   return new Promise((resolve) => {
@@ -311,12 +286,32 @@ function setFooterYear(): void {
   }
 }
 
+/* ---------- Legacy single-page hash anchors -> new pages ---------- */
+
+const HASH_TO_PAGE: Record<string, string> = {
+  '#home': '/index.html',
+  '#projects': '/projects.html',
+  '#about': '/about.html',
+  '#skills': '/skills.html',
+  '#contact': '/contact.html',
+  '#experience': '/experience.html',
+};
+
+function redirectLegacyHash(): void {
+  const hash = location.hash;
+  if (!hash) return;
+  const target = HASH_TO_PAGE[hash];
+  if (target) {
+    location.href = location.origin + target;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
   renderSkills();
-  setupActiveNav();
-  setupSmoothScroll();
+  setupActiveNavByPath();
   setupMobileMenu();
   setupCopyEmail();
   setFooterYear();
+  redirectLegacyHash();
 });
