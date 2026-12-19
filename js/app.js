@@ -2,68 +2,17 @@
  * Portfolio Application - TypeScript ES Module
  * Identity: Nidhi Bharvad — Computer Engineering Student | Aspiring AI Engineer
  *
- * Single source of truth for project and skills data (with src/nav.json).
- * Handles:
- * - Project and skills rendering (only on the pages that need them)
+ * Shared behavior used on every page:
  * - Active page highlighting in the shared nav (by pathname)
  * - Mobile menu toggle (keyboard accessible)
- * - Copy email with accessible feedback (aria-live)
+ * - Copy email with accessible feedback (aria-live) — only runs on Contact
  * - Legacy single-page hash anchors redirect to their new pages
  * - Footer year
+ *
+ * Every function that touches an element first checks that the element exists,
+ * so the same script runs safely on every page without errors.
  */
-// Project data — real information only; links rendered only when a real URL exists.
-// This is the ONLY place project data lives.
-const projects = [
-    {
-        id: 1,
-        title: 'Rowiee',
-        oneLiner: 'A personal AI learning companion that teaches through structured lessons, quizzes, revision and weekly challenges.',
-        problem: 'Self-learners lack a single system that plans a syllabus, tests understanding and adapts revision to their progress.',
-        built: 'Curriculum and syllabus management, assessment and evaluation, adaptive revision, and a Challenge of the Week.',
-        technologies: ['Python', 'FastAPI', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'SQLAlchemy'],
-        status: 'In progress (Web V1)',
-        github: 'https://github.com/bharvadnidhi9/Rowiee',
-    },
-    {
-        id: 2,
-        title: 'SafePulse',
-        oneLiner: "An experimental women's-safety prototype that turns plain-English safety rules into neural-network logic using an LLM.",
-        problem: 'OWNER TO CONFIRM — Exploring whether safety behavior can be specified in plain language instead of trained from large labeled datasets.',
-        built: 'A prototype that interprets natural-language safety rules, generates rule-based network weights, and runs against simulated heart-rate and accelerometer inputs in an interactive Streamlit demo.',
-        technologies: ['Python', 'LLMs', 'NLP', 'Streamlit'],
-        status: 'Prototype (not a deployed device)',
-        recognition: 'INSPIRE Award · Girl Develop It Virtual Hackathon',
-    },
-    {
-        id: 3,
-        title: 'AI-Based Disaster Management — Flood Segmentation',
-        oneLiner: 'A computer vision project that finds flooded regions in images using semantic segmentation.',
-        problem: 'Manually assessing flood extent from imagery is slow when quick disaster assessment matters.',
-        built: 'A U-Net segmentation model that outputs masks marking flood regions.',
-        technologies: ['Python', 'Deep Learning', 'U-Net', 'Computer Vision'],
-        status: 'Academic project',
-    },
-    {
-        id: 4,
-        title: 'Weight Space Programming (WSP)',
-        oneLiner: 'An experiment in programming neural-network behavior by editing weights directly.',
-        problem: "Explores whether a network's behavior can be specified by manipulating its weights instead of only training it.",
-        built: 'Reproducible experiments and technical documentation on direct weight manipulation and the resulting model behavior.',
-        technologies: ['Python', 'Neural Networks'],
-        status: 'Experimental',
-        github: 'https://github.com/bharvadnidhi9/Test',
-    },
-];
-// Skills data — honest, grouped, no percentages, no bars.
-// Only the skills listed here are shown.
-const skills = [
-    { title: 'Programming Languages', skills: ['Python', 'C', 'Rust', 'Java'] },
-    { title: 'Machine Learning', skills: ['Supervised Learning', 'NLP'] },
-    { title: 'Deep Learning', skills: ['Neural Networks', 'U-Net'] },
-    { title: 'Generative AI', skills: ['LLMs', 'Prompt Engineering'] },
-    { title: 'Computer Vision', skills: ['Image Segmentation', 'Computer Vision'] },
-    { title: 'Currently Exploring', skills: ['RAG', 'Agentic AI', 'MCP'] },
-];
+
 /* ---------- Helpers ---------- */
 function escapeHtml(text) {
     const div = document.createElement('div');
@@ -72,55 +21,6 @@ function escapeHtml(text) {
 }
 function chipHtml(label) {
     return `<span class="chip">${escapeHtml(label)}</span>`;
-}
-/* ---------- Render Projects (projects.html) ---------- */
-function renderProjects() {
-    const projectGrid = document.getElementById('project-grid');
-    if (!projectGrid)
-        return;
-    projectGrid.innerHTML = projects
-        .map((p) => {
-        const techChips = p.technologies.map(chipHtml).join('');
-        const recognitionChip = p.recognition ? chipHtml(p.recognition) : '';
-        const link = p.github
-            ? `<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub</a>`
-            : '';
-        return `
-        <article class="card">
-          <span class="status-chip">${escapeHtml(p.status)}</span>
-          <h3>${escapeHtml(p.title)}</h3>
-          <p class="one-liner">${escapeHtml(p.oneLiner)}</p>
-          <div class="card-field">
-            <span class="label">Problem</span>
-            <p>${escapeHtml(p.problem)}</p>
-          </div>
-          <div class="card-field">
-            <span class="label">Built</span>
-            <p>${escapeHtml(p.built)}</p>
-          </div>
-          <div class="tech-row">${techChips}${recognitionChip}</div>
-          ${link}
-        </article>
-      `;
-    })
-        .join('');
-}
-/* ---------- Render Skills (skills.html) ---------- */
-function renderSkills() {
-    const skillGrid = document.getElementById('skill-grid');
-    if (!skillGrid)
-        return;
-    skillGrid.innerHTML = skills
-        .map((g) => {
-        const chips = g.skills.map(chipHtml).join('');
-        return `
-        <div class="skill-group">
-          <h4>${escapeHtml(g.title)}</h4>
-          <div class="chips">${chips}</div>
-        </div>
-      `;
-    })
-        .join('');
 }
 /* ---------- Active nav by path (single source: src/nav.json) ---------- */
 function setupActiveNavByPath() {
@@ -132,6 +32,9 @@ function setupActiveNavByPath() {
         let active = false;
         if (href === '/') {
             active = path === '/' || path === '/index.html';
+        }
+        else if (href.endsWith('/')) {
+            active = path === href || path === href + 'index.html';
         }
         else {
             active = path === href;
@@ -246,12 +149,12 @@ function setFooterYear() {
 }
 /* ---------- Legacy single-page hash anchors -> new pages ---------- */
 const HASH_TO_PAGE = {
-    '#home': '/index.html',
-    '#projects': '/projects.html',
-    '#about': '/about.html',
-    '#skills': '/skills.html',
-    '#contact': '/contact.html',
-    '#experience': '/experience.html',
+    '#home': '/',
+    '#about': '/about/',
+    '#skills': '/skills/',
+    '#projects': '/projects/',
+    '#journey': '/journey/',
+    '#contact': '/contact/',
 };
 function redirectLegacyHash() {
     const hash = location.hash;
@@ -259,12 +162,10 @@ function redirectLegacyHash() {
         return;
     const target = HASH_TO_PAGE[hash];
     if (target) {
-        location.href = location.origin + target;
+        location.replace(location.origin + target);
     }
 }
 document.addEventListener('DOMContentLoaded', () => {
-    renderProjects();
-    renderSkills();
     setupActiveNavByPath();
     setupMobileMenu();
     setupCopyEmail();

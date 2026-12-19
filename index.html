@@ -433,18 +433,19 @@
 </head>
 <body>
   <!-- Skip to content -->
-  <a href="/" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-      <header>
+  <!-- NAV:START -->
+  <header>
     <nav class="container">
       <a href="/" class="brand">Nidhi Bharvad</a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="/" class="nav-link text-slate ">Home</a></li>
-        <li><a href="/projects.html" class="nav-link text-slate ">Projects</a></li>
-        <li><a href="/about.html" class="nav-link text-slate ">About</a></li>
-        <li><a href="/skills.html" class="nav-link text-slate ">Skills</a></li>
-        <li><a href="/experience.html" class="nav-link text-slate ">Experience</a></li>
-        <li><a href="/contact.html" class="nav-link text-slate ">Contact</a></li>
+        <li><a href="/" class="nav-link nav-link--active text-plum" aria-current="page">Home</a></li>
+        <li><a href="/projects/" class="nav-link text-slate">Projects</a></li>
+        <li><a href="/about/" class="nav-link text-slate">About</a></li>
+        <li><a href="/skills/" class="nav-link text-slate">Skills</a></li>
+        <li><a href="/journey/" class="nav-link text-slate">Journey</a></li>
+        <li><a href="/contact/" class="nav-link text-slate">Contact</a></li>
         <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
       </ul>
       <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -455,101 +456,124 @@
       <button id="menu-close" aria-label="Close menu">
         <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
-        <a href="/" class="nav-link">Home</a>
-        <a href="/projects.html" class="nav-link">Projects</a>
-        <a href="/about.html" class="nav-link">About</a>
-        <a href="/skills.html" class="nav-link">Skills</a>
-        <a href="/experience.html" class="nav-link">Experience</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/" class="nav-link nav-link--active text-plum" aria-current="page">Home</a>
+        <a href="/projects/" class="nav-link text-slate">Projects</a>
+        <a href="/about/" class="nav-link text-slate">About</a>
+        <a href="/skills/" class="nav-link text-slate">Skills</a>
+        <a href="/journey/" class="nav-link text-slate">Journey</a>
+        <a href="/contact/" class="nav-link text-slate">Contact</a>
         <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a>
     </div>
   </header>
+  <!-- NAV:END -->
 
-  <main class="container">
+  <main id="main" class="container">
     <section class="hero" aria-labelledby="home-heading">
-  <h2 id="home-heading" class="sr-only">Hero</h2>
-  <div class="hero-text">
-    <span class="eyebrow">AI/ML Developer &middot; Vision and LLM tools</span>
-    <h1>Nidhi Bharvad</h1>
-    <p class="hero-headline">I build vision and LLM-powered tools.</p>
-    <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML internships and jobs.</p>
-    <div class="hero-ctas">
-      <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">Download Resume</a>
-      <a href="/projects.html" class="btn btn-sage-outline">Explore Projects</a>
-    </div>
-  </div>
-  <div class="hero-art">
-    <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
-      <title>Segmentation map — illustrative</title>
-      <desc>An aerial tile split down the middle: left shows muted aerial photography (fields, river, roads, settlement), right shows the corresponding semantic segmentation mask with sage flood regions, plum built-up areas, gray-green vegetation and mint roads.</desc>
-      <defs>
-        <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#EAF7F0" />
-          <stop offset="100%" stop-color="#C9EDDC" />
-        </linearGradient>
-        <clipPath id="hero-left"><rect x="4" y="4" width="212" height="292" rx="10" /></clipPath>
-        <clipPath id="hero-right"><rect x="224" y="4" width="212" height="292" rx="10" /></clipPath>
-      </defs>
-      <rect x="4" y="4" width="432" height="292" rx="10" fill="url(#tileGrad)" stroke="#89B6A5" stroke-width="2" />
-      <path d="M 220 4 L 220 300" fill="none" stroke="#89B6A5" stroke-width="2" stroke-dasharray="6 4" />
+      <h2 id="home-heading" class="sr-only">Hero</h2>
+      <div class="hero-text">
+        <span class="eyebrow">AI/ML Developer &middot; Vision and LLM tools</span>
+        <h1>Nidhi Bharvad</h1>
+        <p class="hero-headline">I build vision and LLM-powered tools.</p>
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML internships and jobs.</p>
+        <div class="hero-ctas">
+          <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">View Resume</a>
+          <a href="/projects/" class="btn btn-sage-outline">Explore Projects</a>
+          <a href="/contact/" class="btn btn-mint">Get In Touch</a>
+        </div>
+        <div class="flex flex-wrap gap-2" style="margin-top: 1rem;">
+          <span class="chip px-3 py-1.5 rounded-full text-xs">INSPIRE Award · 2026</span>
+          <span class="chip px-3 py-1.5 rounded-full text-xs">Google Cloud Generative AI Leader Track · 2026</span>
+          <span class="chip px-3 py-1.5 rounded-full text-xs">Diploma in Computer Engineering</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
+          <title>Segmentation map — illustrative</title>
+          <desc>An aerial tile split down the middle: left shows muted aerial photography (fields, river, roads, settlement), right shows the corresponding semantic segmentation mask with sage flood regions, plum built-up areas, gray-green vegetation and mint roads.</desc>
+          <defs>
+            <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EAF7F0" />
+              <stop offset="100%" stop-color="#C9EDDC" />
+            </linearGradient>
+            <clipPath id="hero-left"><rect x="4" y="4" width="212" height="292" rx="10" /></clipPath>
+            <clipPath id="hero-right"><rect x="224" y="4" width="212" height="292" rx="10" /></clipPath>
+          </defs>
+          <rect x="4" y="4" width="432" height="292" rx="10" fill="url(#tileGrad)" stroke="#89B6A5" stroke-width="2" />
+          <path d="M 220 4 L 220 300" fill="none" stroke="#89B6A5" stroke-width="2" stroke-dasharray="6 4" />
+          <g clip-path="url(#hero-left)">
+            <path d="M 10,270 Q 60,280 90,240 Q 120,200 160,170 Q 200,140 210,40" fill="none" stroke="#6A706E" stroke-width="9" stroke-linecap="round" />
+            <path d="M 4,150 L 216,150 M 100,4 L 100,300" fill="none" stroke="#82968C" stroke-width="2.5" opacity="0.7" />
+            <polygon points="30,40 100,30 110,80 40,90" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+            <polygon points="120,50 200,45 210,100 130,110" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+            <polygon points="40,140 150,130 160,190 50,200" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+            <g fill="#4C3B4D">
+              <rect x="175" y="220" width="12" height="12" rx="2" />
+              <rect x="190" y="212" width="12" height="12" rx="2" />
+              <rect x="180" y="198" width="12" height="12" rx="2" />
+            </g>
+          </g>
+          <g clip-path="url(#hero-right)">
+            <rect x="224" y="4" width="212" height="292" rx="10" fill="#82968C" fill-opacity="0.55" />
+            <path d="M 230,270 Q 280,280 310,240 Q 340,200 380,170 Q 420,140 430,40" fill="#89B6A5" fill-opacity="0.6" stroke="#89B6A5" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" />
+            <g fill="#4C3B4D">
+              <rect x="335" y="185" width="12" height="12" rx="2" aria-hidden="true" />
+              <rect x="350" y="178" width="12" height="12" rx="2" aria-hidden="true" />
+              <rect x="340" y="165" width="12" height="12" rx="2" aria-hidden="true" />
+              <rect x="355" y="160" width="12" height="12" rx="2" aria-hidden="true" />
+              <rect x="370" y="170" width="12" height="12" rx="2" aria-hidden="true" />
+            </g>
+            <path d="M 224,150 L 436,150 M 330,4 L 330,300" fill="none" stroke="#C9EDDC" stroke-width="2.5" opacity="0.8" aria-hidden="true" />
+          </g>
+          <text x="245" y="255" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">flood 0.93</text>
+          <text x="340" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">built-up 0.88</text>
+        </svg>
+        <p class="art-caption">Illustrative semantic segmentation map of an aerial tile with flood regions highlighted.</p>
+        <div class="legend" aria-hidden="true">
+          <span><span class="legend-swatch" style="background:#89B6A5"></span>flood</span>
+          <span><span class="legend-swatch" style="background:#82968C"></span>vegetation</span>
+          <span><span class="legend-swatch" style="background:#4C3B4D"></span>built-up</span>
+          <span><span class="legend-swatch" style="background:#C9EDDC"></span>road</span>
+        </div>
+      </div>
+    </section>
 
-      <!-- Left: aerial view (muted, natural-style map) -->
-      <g clip-path="url(#hero-left)">
-        <path d="M 10,270 Q 60,280 90,240 Q 120,200 160,170 Q 200,140 210,40" fill="none" stroke="#6A706E" stroke-width="9" stroke-linecap="round" />
-        <path d="M 4,150 L 216,150 M 100,4 L 100,300" fill="none" stroke="#82968C" stroke-width="2.5" opacity="0.7" />
-        <polygon points="30,40 100,30 110,80 40,90" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-        <polygon points="120,50 200,45 210,100 130,110" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-        <polygon points="40,140 150,130 160,190 50,200" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
-        <g fill="#4C3B4D">
-          <rect x="175" y="220" width="12" height="12" rx="2" />
-          <rect x="190" y="212" width="12" height="12" rx="2" />
-          <rect x="180" y="198" width="12" height="12" rx="2" />
-        </g>
-      </g>
-
-      <!-- Right: segmentation mask (flat class colors) -->
-      <g clip-path="url(#hero-right)">
-        <rect x="224" y="4" width="212" height="292" rx="10" fill="#82968C" fill-opacity="0.55" />
-        <path d="M 230,270 Q 280,280 310,240 Q 340,200 380,170 Q 420,140 430,40" fill="#89B6A5" fill-opacity="0.6" stroke="#89B6A5" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" />
-        <g fill="#4C3B4D">
-          <rect x="335" y="185" width="12" height="12" rx="2" aria-hidden="true" />
-          <rect x="350" y="178" width="12" height="12" rx="2" aria-hidden="true" />
-          <rect x="340" y="165" width="12" height="12" rx="2" aria-hidden="true" />
-          <rect x="355" y="160" width="12" height="12" rx="2" aria-hidden="true" />
-          <rect x="370" y="170" width="12" height="12" rx="2" aria-hidden="true" />
-        </g>
-        <path d="M 224,150 L 436,150 M 330,4 L 330,300" fill="none" stroke="#C9EDDC" stroke-width="2.5" opacity="0.8" aria-hidden="true" />
-      </g>
-
-      <text x="245" y="255" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">flood 0.93</text>
-      <text x="340" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">built-up 0.88</text>
-    </svg>
-    <p class="art-caption">Illustrative semantic segmentation map of an aerial tile with flood regions highlighted.</p>
-    <div class="legend" aria-hidden="true">
-      <span><span class="legend-swatch" style="background:#89B6A5"></span>flood</span>
-      <span><span class="legend-swatch" style="background:#82968C"></span>vegetation</span>
-      <span><span class="legend-swatch" style="background:#4C3B4D"></span>built-up</span>
-      <span><span class="legend-swatch" style="background:#C9EDDC"></span>road</span>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="explore-heading">
-  <div class="section-head">
-    <h2 id="explore-heading">Explore</h2>
-    <p class="subhead">Select a section to learn more.</p>
-  </div>
-  <div class="explore-row">
-    <a href="/projects.html" class="btn btn-sage-outline">Selected Projects</a>
-    <a href="/about.html" class="btn btn-mint">About</a>
-    <a href="/skills.html" class="btn btn-mint">Skills</a>
-    <a href="/experience.html" class="btn btn-mint">Experience</a>
-    <a href="/contact.html" class="btn btn-mint">Contact</a>
-  </div>
-</section>
+    <section aria-labelledby="explore-heading">
+      <div class="section-head">
+        <h2 id="explore-heading">Explore the portfolio</h2>
+        <p class="subhead">Select a section to learn more.</p>
+      </div>
+      <div class="project-grid">
+        <article class="card">
+          <h3>About</h3>
+          <p class="one-liner">Diploma in Computer Engineering student focused on AI, machine learning, and software development.</p>
+          <a href="/about/" class="btn btn-sage-outline btn-sm">Go to About &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Skills</h3>
+          <p class="one-liner">Grouped by how I actually use them. No proficiency percentages.</p>
+          <a href="/skills/" class="btn btn-sage-outline btn-sm">Go to Skills &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Projects</h3>
+          <p class="one-liner">A focused selection of work in vision, language, and adaptive systems.</p>
+          <a href="/projects/" class="btn btn-sage-outline btn-sm">Go to Projects &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Journey</h3>
+          <p class="one-liner">Self-driven machine learning practice and recognition.</p>
+          <a href="/journey/" class="btn btn-sage-outline btn-sm">Go to Journey &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Contact</h3>
+          <p class="one-liner">Open to AI/ML internships and jobs in vision, language, and adaptive systems.</p>
+          <a href="/contact/" class="btn btn-sage-outline btn-sm">Go to Contact &rarr;</a>
+        </article>
+      </div>
+    </section>
   </main>
 
-    <footer class="container">
+  <!-- FOOTER:START -->
+  <footer class="container">
     <div class="footer-inner">
       <a href="/" class="footer-name">Nidhi Bharvad</a>
       <ul class="footer-links">
@@ -561,8 +585,9 @@
     </div>
     <p class="footer-copy">&copy; <span id="year"></span> Nidhi Bharvad.</p>
   </footer>
+  <!-- FOOTER:END -->
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
@@ -576,6 +601,6 @@
     }
   </script>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="/js/app.js" defer></script>
 </body>
 </html>
