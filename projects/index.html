@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A focused selection of Nidhi Bharvad's work in vision, language, and adaptive systems." />
+  <meta name="description" content="A curated selection of academic, experimental, and personal work in vision, language, and adaptive systems." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/projects/" />
   <meta name="theme-color" content="#4C3B4D" />
-  <meta property="og:title" content="Projects | Nidhi Bharvad" />
-  <meta property="og:description" content="A focused selection of Nidhi Bharvad's work in vision, language, and adaptive systems." />
+  <meta property="og:title" content="About | Nidhi Bharvad" />
+  <meta property="og:description" content="A curated selection of academic, experimental, and personal work in vision, language, and adaptive systems." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/projects/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nidhi Bharvad" />
@@ -16,573 +16,162 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Projects | Nidhi Bharvad" />
-  <meta name="twitter:description" content="A focused selection of Nidhi Bharvad's work in vision, language, and adaptive systems." />
+  <meta name="twitter:description" content="A curated selection of academic, experimental, and personal work in vision, language, and adaptive systems." />
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
   <title>Projects | Nidhi Bharvad</title>
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 
-  <!-- Tailwind CSS (CDN) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            plum: '#4C3B4D',
-            'plum-deep': '#2E232F',
-            mint: '#C9EDDC',
-            'mint-pale': '#EAF7F0',
-            sage: '#89B6A5',
-            'gray-green': '#82968C',
-            slate: '#6A706E',
-          },
-          fontFamily: {
-            serif: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <style>
-    :root {
-      --plum: #4C3B4D;
-      --plum-deep: #2E232F;
-      --mint: #C9EDDC;
-      --mint-pale: #EAF7F0;
-      --sage: #89B6A5;
-      --gray-green: #82968C;
-      --slate: #6A706E;
-      --nav-height: 64px;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { color-scheme: light; }
-
-    body {
-      background: var(--mint);
-      color: var(--plum);
-      font-family: 'DM Sans', system-ui, sans-serif;
-      line-height: 1.6;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Fraunces', Georgia, serif;
-      line-height: 1.15;
-      color: var(--plum);
-      text-wrap: balance;
-    }
-
-    p { text-wrap: pretty; max-width: 65ch; }
-
-    a { color: var(--sage); text-decoration: underline; text-underline-offset: 2px; }
-    a:hover { color: var(--plum-deep); }
-
-    :focus-visible {
-      outline: 2.5px solid var(--sage);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    /* Skip to content */
-    .skip-link {
-      position: absolute;
-      left: 0;
-      top: -10000px;
-      background: var(--plum);
-      color: #fff;
-      padding: 0.5rem 1rem;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.8rem;
-      z-index: 100;
-      text-decoration: none;
-    }
-    .skip-link:focus { top: 1rem; left: 1rem; }
-
-    /* Layout */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-    main { flex: 1; }
-    section { padding: clamp(64px, 9vw, 100px) 0; }
-    section + section { border-top: 1px solid var(--gray-green); margin-top: calc(-1px); padding-top: calc(clamp(64px, 9vw, 100px) + 1px); }
-
-    .eyebrow {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--sage);
-      text-transform: uppercase;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border-width: 0;
-    }
-
-    /* Header / Nav */
-    header { position: sticky; top: 0; z-index: 50; }
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: var(--nav-height);
-      padding: 0 1.5rem;
-      border-bottom: 1px solid var(--gray-green);
-    }
-    .brand {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 700;
-      font-size: 1.4rem;
-      color: var(--plum);
-      text-decoration: none;
-    }
-    .brand:hover { color: var(--plum-deep); text-decoration: none; }
-    .nav-links { display: none; gap: 1.75rem; align-items: center; list-style: none; }
-    .nav-links a {
-      color: var(--slate);
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .nav-links a:hover { color: var(--plum); }
-    .nav-links a[aria-current="page"] { color: var(--plum); font-weight: 700; }
-    .nav-resume { color: var(--plum) !important; font-weight: 700; text-decoration: none; }
-    .menu-btn {
-      display: inline-flex;
-      align-items: center;
-      background: none;
-      border: 1px solid var(--gray-green);
-      border-radius: var(--radius);
-      padding: 0.4rem 0.6rem;
-      cursor: pointer;
-      color: var(--plum);
-    }
-    .menu-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-
-    /* Mobile drawer */
-    #mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 0;
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--gray-green);
-    }
-    #mobile-menu[hidden] { display: none; }
-    #mobile-menu:not([hidden]) { display: flex; }
-    #mobile-menu a {
-      display: block;
-      padding: 0.7rem 1rem;
-      color: var(--slate);
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    #mobile-menu a:hover, #mobile-menu a[aria-current="page"] { background: var(--mint-pale); color: var(--plum); }
-    #menu-close {
-      display: inline-flex;
-      align-items: center;
-      background: none;
-      border: none;
-      padding: 0.25rem;
-      cursor: pointer;
-      color: var(--plum);
-    }
-    #menu-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      gap: 3rem;
-      align-items: center;
-      min-height: 55dvh;
-      padding-top: calc(var(--nav-height) + 0.5rem);
-    }
-    .hero-text { display: flex; flex-direction: column; gap: 1rem; }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.25rem; }
-    .hero-headline {
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-      font-weight: 600;
-      color: var(--plum-deep);
-      margin: 0;
-    }
-    .hero-status {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--slate);
-      margin: 0;
-    }
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--sage);
-    }
-    .hero-ctas { display: flex; flex-direction: column; gap: 0.75rem; }
-    .hero-art { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-    .hero-art svg { width: min(460px, 94vw); height: auto; display: block; }
-    .art-caption {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.7rem;
-      color: var(--gray-green);
-      text-align: center;
-    }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.68rem;
-      color: var(--gray-green);
-      margin-top: 0.35rem;
-    }
-    .legend-swatch {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      border: 1px solid var(--plum-deep);
-      margin-right: 0.35rem;
-    }
-
-    /* Explore row (homepage) */
-    .explore-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1rem; }
-    .explore-row .btn { font-size: 0.8rem; padding: 0.6rem 1rem; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius);
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 0.7rem 1.25rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:focus-visible { outline: 2.5px solid var(--sage); outline-offset: 3px; }
-    .btn-plum { background: var(--plum); color: #fff; border: none; }
-    .btn-plum:hover { background: var(--plum-deep); color: #fff; }
-    .btn-sage-outline { background: transparent; border: 1.5px solid var(--sage); color: var(--sage); }
-    .btn-sage-outline:hover { background: var(--sage); color: var(--plum); }
-    .btn-mint { background: var(--mint-pale); color: var(--plum); border: none; }
-    .btn-mint:hover { background: var(--plum); color: #fff; }
-    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.78rem; }
-
-    /* Section headings */
-    .section-head { margin-bottom: 2.5rem; }
-    .section-head h1,
-    .section-head h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
-    .subhead { color: var(--slate); font-size: 1rem; }
-
-    /* Cards */
-    .card {
-      background: var(--mint-pale);
-      border: 1.5px solid var(--sage);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .card:hover { border-color: var(--plum); transform: translateY(-3px); }
-    .status-chip {
-      display: inline-block;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--plum);
-      border: 1px solid var(--sage);
-      border-radius: 6px;
-      padding: 0.22rem 0.6rem;
-      margin-bottom: 0.75rem;
-      background: var(--mint);
-    }
-    .card h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
-    .one-liner { color: var(--slate); font-size: 0.95rem; margin-bottom: 1rem; max-width: none; }
-    .card-field { margin-bottom: 1rem; }
-    .card-field:last-child { margin-bottom: 0; }
-    .label {
-      display: block;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--gray-green);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-    .card-field p { color: var(--plum); font-size: 0.92rem; margin: 0; }
-    .tech-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-    .chip {
-      display: inline-block;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size:  0.72rem;
-      font-weight: 600;
-      color: var(--plum);
-      border: 1px solid var(--sage);
-      border-radius: 6px;
-      padding: 0.22rem 0.6rem;
-      background: var(--mint-pale);
-    }
-    .project-grid { display: grid; gap: 1.5rem; }
-    @media (min-width: 768px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    /* Skills */
-    .skill-group { margin-bottom: 1.75rem; }
-    .skill-group h4 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--plum-deep); }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skills-note {
-      color: var(--slate);
-      font-size: 0.85rem;
-      margin-top: 1rem;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-    }
-
-    /* Experience & Recognition */
-    .exp-grid { display: grid; gap: 1.5rem; }
-    @media (min-width: 768px) { .exp-grid { grid-template-columns: 1fr 320px; } }
-    .exp-card { background: var(--mint-pale); border: 1.5px solid var(--sage); border-radius: var(--radius); padding: 1.5rem; }
-    .exp-card h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
-    .exp-period { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--sage); margin-bottom: 0.9rem; }
-    .exp-card ul { list-style: none; padding: 0; margin: 0; color: var(--plum); font-size: 0.92rem; }
-    .exp-card li { margin-bottom: 0.65rem; padding-left: 0.9rem; text-indent: -0.9rem; }
-    .rec-list { display: flex; flex-direction: column; gap: 0.8rem; }
-    .rec-item { display: flex; gap: 0.7rem; align-items: flex-start; }
-    .rec-item .rec-year {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--slate);
-      min-width: 56px;
-      margin-top: 0.05rem;
-    }
-    .rec-item .rec-text { color: var(--plum); font-size: 0.92rem; }
-
-    /* Contact page */
-    .contact-page { background: var(--plum); color: #fff; }
-    .contact-page h1, .contact-page h2, .contact-page h3, .contact-page h4 { color: #fff; }
-    .contact-page p { color: #e8e2e4; }
-    .contact-page a { color: #fff; text-decoration: underline; }
-    .contact-page a:hover { color: var(--mint-pale); }
-    .contact-page .label { color: var(--mint-pale); }
-    .contact-page .chip,
-    .contact-page .status-chip { background: var(--mint-pale); color: var(--plum); border-color: var(--mint-pale); }
-    .contact-grid { display: grid; gap: 1rem; margin-top: 1rem; }
-    @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 340px; gap: 2rem; } }
-    .contact-item { display: flex; gap: 0.85rem; align-items: flex-start; border-bottom: 1px solid rgba(234,231,228,0.35); padding-bottom: 0.9rem; }
-    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .contact-item .item-icon { flex-shrink: 0; color: var(--sage); margin-top: 0.1rem; font-size: 1.1rem; }
-    .contact-item .item-body .item-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; color: var(--mint-pale); margin-bottom: 0.15rem; display: block; }
-    .contact-item .item-body .item-value { color: #e8e2e4; font-size: 0.92rem; display: block; }
-    .contact-item .item-body .item-value a { color: #fff; font-weight: 600; text-decoration: none; }
-    .contact-item .item-body .item-value a:hover { color: var(--mint-pale); text-decoration: underline; }
-    .copy-feedback { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--sage); min-height: 1.2rem; display: block; margin-top: 0.25rem; }
-    .btn-copy { background: var(--sage); color: var(--plum); border: none; }
-    .btn-copy:hover { background: var(--mint-pale); }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--gray-green); padding: 2.5rem 0; color: var(--slate); }
-    .footer-inner { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
-    @media (min-width: 768px) {
-      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
-    }
-    .footer-name { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.1rem; color: var(--plum); text-decoration: none; }
-    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
-    .footer-links a { color: var(--slate); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
-    .footer-links a:hover { color: var(--plum); }
-    .footer-copy { font-size: 0.72rem; color: var(--gray-green); font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .back-to-top { color: var(--sage); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
-    .back-to-top:hover { color: var(--plum); }
-
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
-      .card { transition: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script>(document.documentElement.classList.add('js'));</script>
+  <script src="/assets/js/main.js" defer></script>
 </head>
-<body>
-  <!-- Skip to content -->
+<body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- NAV:START -->
   <header>
-    <nav class="container">
-      <a href="/" class="brand">Nidhi Bharvad</a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="/" class="nav-link text-slate">Home</a></li>
-        <li><a href="/projects/" class="nav-link nav-link--active text-plum" aria-current="page">Projects</a></li>
-        <li><a href="/about/" class="nav-link text-slate">About</a></li>
-        <li><a href="/skills/" class="nav-link text-slate">Skills</a></li>
-        <li><a href="/journey/" class="nav-link text-slate">Journey</a></li>
-        <li><a href="/contact/" class="nav-link text-slate">Contact</a></li>
-        <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
-      </ul>
-      <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-      </button>
-    </nav>
-    <div id="mobile-menu" hidden>
-      <button id="menu-close" aria-label="Close menu">
-        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
-        <a href="/" class="nav-link text-slate">Home</a>
-        <a href="/projects/" class="nav-link nav-link--active text-plum" aria-current="page">Projects</a>
-        <a href="/about/" class="nav-link text-slate">About</a>
-        <a href="/skills/" class="nav-link text-slate">Skills</a>
-        <a href="/journey/" class="nav-link text-slate">Journey</a>
-        <a href="/contact/" class="nav-link text-slate">Contact</a>
-        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" class="nav-logo" aria-label="Nidhi Bharvad homepage">NB</a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/projects/" class="nav-link" aria-current="page">Projects</a></li>
+          <li><a href="/about/" class="nav-link" aria-current="page">About</a></li>
+          <li><a href="/skills/" class="nav-link">Skills</a></li>
+          <li><a href="/contact/" class="nav-link">Contact</a></li>
+          <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
+        </ul>
+        <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </nav>
+      <div class="nav-mobile" id="nav-mobile">
+        <a href="/">Home</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/about/" aria-current="page">About</a>
+        <a href="/skills/">Skills</a>
+        <a href="/contact/">Contact</a>
+        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a>
+      </div>
     </div>
   </header>
   <!-- NAV:END -->
 
-  <main id="main" class="container">
-    <section aria-labelledby="projects-heading">
-      <div class="section-head">
-        <div style="display:flex;align-items:center;gap:0.5rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;color:var(--sage);text-transform:uppercase;margin-bottom:0.25rem;">
-          <span>Home / Projects</span>
-        </div>
-        <h1 id="projects-heading">Selected Projects</h1>
-        <p class="subhead">A focused selection of work in vision, language, and adaptive systems.</p>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
+  <main id="main">
+    <!-- Phase 3: page content -->
   </main>
 
   <!-- FOOTER:START -->
-  <footer class="container">
-    <div class="footer-inner">
-      <a href="/" class="footer-name">Nidhi Bharvad</a>
-      <ul class="footer-links">
-        <li><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="mailto:bharvadnidhi11@gmail.com">Email</a></li>
-        <li><a href="/" class="back-to-top">Back to top</a></li>
-      </ul>
+  <footer>
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">Nidhi Bharvad</div>
+      <div class="footer-grid">
+        <div class="footer-col footer-col-1">
+          <a href="/" class="footer-logo" aria-label="Nidhi Bharvad homepage">NB</a>
+          <a href="/" class="footer-name">Nidhi Bharvad</a>
+          <p>Computer Engineering student exploring AI, machine learning and computer vision.</p>
+        </div>
+        <div class="footer-col footer-col-2">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/skills/">Skills</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-3">
+          <ul>
+            <li><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" aria-label="Nidhi Bharvad on GitHub">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" aria-label="Nidhi Bharvad on LinkedIn">LinkedIn</a></li>
+            <li><a href="mailto:bharvadnidhi11@gmail.com">bharvadnidhi11@gmail.com</a></li>
+            <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; Nidhi Bharvad</p>
+        <a href="#top" class="back-to-top">Back to top</a>
+      </div>
     </div>
-    <p class="footer-copy">&copy; <span id="year"></span> Nidhi Bharvad.</p>
   </footer>
   <!-- FOOTER:END -->
 
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Nidhi Bharvad",
-      "url": "https://bharvadnidhi9.github.io/",
-      "jobTitle": "Computer Engineering Student and Aspiring AI Engineer",
-      "sameAs": [
-        "https://github.com/bharvadnidhi9",
-        "https://www.linkedin.com/in/nidhi-bharvad-0520a1366"
-      ]
-    }
-  </script>
-
-  <!-- Projects data and renderer (loaded only on this page) -->
-  <script>
-    (function () {
-      function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-      }
-      function chipHtml(label) {
-        return '<span class="chip">' + escapeHtml(label) + '</span>';
-      }
-      const projects = [
-        {
-          id: 1,
-          title: 'Rowee',
-          oneLiner: 'A personal AI learning companion that teaches through structured lessons, quizzes, revision and weekly challenges.',
-          problem: 'Self-learners lack a single system that plans a syllabus, tests understanding and adapts revision to their progress.',
-          built: 'Curriculum and syllabus management, assessment and evaluation, adaptive revision, and a Challenge of the Week.',
-          technologies: ['Python', 'FastAPI', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'SQLAlchemy'],
-          status: 'In progress (Web V1)',
-          github: 'https://github.com/bharvadnidhi9/Rowiee',
-        },
-        {
-          id: 2,
-          title: 'SafePulse',
-          oneLiner: "An experimental women's-safety prototype that turns plain-English safety rules into neural-network logic using an LLM.",
-          problem: 'OWNER TO CONFIRM — Exploring whether safety behavior can be specified in plain language instead of trained from large labeled datasets.',
-          built: 'A prototype that interprets natural-language safety rules, generates rule-based network weights, and runs against simulated heart-rate and accelerometer inputs in an interactive Streamlit demo.',
-          technologies: ['Python', 'LLMs', 'NLP', 'Streamlit'],
-          status: 'Prototype (not a deployed device)',
-          recognition: 'INSPIRE Award · Girl Develop It Virtual Hackathon',
-        },
-        {
-          id: 3,
-          title: 'AI-Based Disaster Management — Flood Segmentation',
-          oneLiner: 'A computer vision project that finds flooded regions in images using semantic segmentation.',
-          problem: 'Manually assessing flood extent from imagery is slow when quick disaster assessment matters.',
-          built: 'A U-Net segmentation model that outputs masks marking flood regions.',
-          technologies: ['Python', 'Deep Learning', 'U-Net', 'Computer Vision'],
-          status: 'Academic project',
-        },
-        {
-          id: 4,
-          title: 'Weight Space Programming (WSP)',
-          oneLiner: 'An experiment in programming neural-network behavior by editing weights directly.',
-          problem: "Explores whether a network's behavior can be specified by manipulating its weights instead of only training it.",
-          built: 'Reproducible experiments and technical documentation on direct weight manipulation and the resulting model behavior.',
-          technologies: ['Python', 'Neural Networks'],
-          status: 'Experimental',
-          github: 'https://github.com/bharvadnidhi9/Test',
-        },
-      ];
-      const grid = document.getElementById('project-grid');
-      if (!grid) return;
-      grid.innerHTML = projects.map(function (p) {
-        const techChips = p.technologies.map(chipHtml).join('');
-        const recognitionChip = p.recognition ? chipHtml(p.recognition) : '';
-        const link = p.github
-          ? '<a href="' + escapeHtml(p.github) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub</a>'
-          : '';
-        const bullets = (p.bullets || []).map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('');
-        return '<article class="card">' +
-          '<span class="status-chip">' + escapeHtml(p.status) + '</span>' +
-          '<h3>' + escapeHtml(p.title) + '</h3>' +
-          '<p class="one-liner">' + escapeHtml(p.oneLiner) + '</p>' +
-          '<div class="card-field"><span class="label">Problem</span><p>' + escapeHtml(p.problem) + '</p></div>' +
-          '<div class="card-field"><span class="label">Built</span><p>' + escapeHtml(p.built) + '</p></div>' +
-          '<div class="tech-row">' + techChips + recognitionChip + '</div>' +
-          link +
-          '</article>';
-      }).join('');
-    })();
-  </script>
-
-  <script type="module" src="/js/app.js" defer></script>
+  <!-- FLY:START -->
+  <div class="butterflies" aria-hidden="true">
+    <span class="bf bf-1"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
+      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
+      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
+      <g class="wing wing--left">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+      <g class="wing wing--right">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+    </svg></span>
+    <span class="bf bf-2"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
+      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
+      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
+      <g class="wing wing--left">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+      <g class="wing wing--right">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+    </svg></span>
+    <span class="bf bf-3"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
+      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
+      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
+      <g class="wing wing--left">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+      <g class="wing wing--right">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+    </svg></span>
+    <span class="bf bf-4"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
+      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
+      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
+      <g class="wing wing--left">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+      <g class="wing wing--right">
+        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
+        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
+        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
+      </g>
+    </svg></span>
+  </div>
+  <!-- FLY:END -->
 </body>
 </html>
+
+
+
+
+
+
+
