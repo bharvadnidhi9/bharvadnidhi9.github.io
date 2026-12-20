@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bharvadnidhi9.github.io/</loc></url>
-  <url><loc>https://bharvadnidhi9.github.io/about/</loc></url>
-  <url><loc>https://bharvadnidhi9.github.io/skills/</loc></url>
   <url><loc>https://bharvadnidhi9.github.io/projects/</loc></url>
-  <url><loc>https://bharvadnidhi9.github.io/journey/</loc></url>
+  <url><loc>https://bharvadnidhi9.github.io/projects/flood-segmentation/</loc></url>
+  <url><loc>https://bharvadnidhi9.github.io/projects/safepulse/</loc></url>
+  <url><loc>https://bharvadnidhi9.github.io/projects/weight-space-programming/</loc></url>
+  <url><loc>https://bharvadnidhi9.github.io/skills/</loc></url>
+  <url><loc>https://bharvadnidhi9.github.io/about/</loc></url>
   <url><loc>https://bharvadnidhi9.github.io/contact/</loc></url>
 </urlset>
