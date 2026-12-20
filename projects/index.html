@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A curated selection of academic, experimental, and personal work in vision, language, and adaptive systems." />
+  <meta name="description" content="A selection of academic, experimental, and personal work. Each project has its own page explaining what I built and what technologies it uses." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/projects/" />
   <meta name="theme-color" content="#4C3B4D" />
-  <meta property="og:title" content="About | Nidhi Bharvad" />
-  <meta property="og:description" content="A curated selection of academic, experimental, and personal work in vision, language, and adaptive systems." />
+  <meta property="og:title" content="Projects | Nidhi Bharvad" />
+  <meta property="og:description" content="A selection of academic, experimental, and personal work. Each project has its own page explaining what I built and what technologies it uses." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/projects/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nidhi Bharvad" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Projects | Nidhi Bharvad" />
-  <meta name="twitter:description" content="A curated selection of academic, experimental, and personal work in vision, language, and adaptive systems." />
+  <meta name="twitter:description" content="A selection of academic, experimental, and personal work. Each project has its own page explaining what I built and what technologies it uses." />
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
   <title>Projects | Nidhi Bharvad</title>
 
@@ -41,7 +41,7 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="/" class="nav-link">Home</a></li>
           <li><a href="/projects/" class="nav-link" aria-current="page">Projects</a></li>
-          <li><a href="/about/" class="nav-link" aria-current="page">About</a></li>
+          <li><a href="/about/" class="nav-link">About</a></li>
           <li><a href="/skills/" class="nav-link">Skills</a></li>
           <li><a href="/contact/" class="nav-link">Contact</a></li>
           <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
@@ -53,7 +53,7 @@
       <div class="nav-mobile" id="nav-mobile">
         <a href="/">Home</a>
         <a href="/projects/" aria-current="page">Projects</a>
-        <a href="/about/" aria-current="page">About</a>
+        <a href="/about/">About</a>
         <a href="/skills/">Skills</a>
         <a href="/contact/">Contact</a>
         <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a>
@@ -63,7 +63,126 @@
   <!-- NAV:END -->
 
   <main id="main">
-    <!-- Phase 3: page content -->
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <div class="container">
+        <div class="breadcrumb">Home / Projects</div>
+        <h1>Projects</h1>
+        <p class="intro reveal">A selection of academic, experimental, and personal work. Each project has its own page explaining what I built and what technologies it uses.</p>
+      </div>
+    </header>
+
+    <!-- 01 FEATURED WORK -->
+    <section class="featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">01 · Featured work</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 id="featured-heading">Featured work</h2>
+        <div class="featured-grid">
+          <div class="featured-row reveal">
+            <div class="featured-number">
+              <div class="card">
+                <span class="work-number">01</span>
+                <span class="chip chip--used">Academic project</span>
+              </div>
+            </div>
+            <div class="featured-body">
+              <a href="/projects/flood-segmentation/" class="work-title">AI-Based Disaster Management: Flood Segmentation</a>
+              <p class="work-plain">A model that looks at flood images and marks which areas are underwater, to help assess a disaster faster.</p>
+              <p class="work-summary">Developed an AI and computer vision pipeline for flood-related image analysis, using semantic image segmentation to identify inundated regions.</p>
+              <div class="work-tech"><span class="chip">Python</span><span class="chip">U-Net</span><span class="chip">ResNet34</span><span class="chip">Computer Vision</span></div>
+              <div class="work-actions"><a href="/projects/flood-segmentation/" class="btn btn--secondary">Read case study</a></div>
+            </div>
+          </div>
+          <div class="featured-row alt reveal">
+            <div class="featured-body">
+              <a href="/projects/safepulse/" class="work-title">SafePulse: Zero-Data Smart Wearable Compiler</a>
+              <p class="work-plain">A women's-safety wearable prototype where safety rules written in plain English are turned into logic the device can follow.</p>
+              <p class="work-summary">Prototyped a compiler that translates plain-English safety rules into executable neural-network logic using an LLM-based approach.</p>
+              <div class="work-tech"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">NLP</span><span class="chip">Streamlit</span></div>
+              <div class="work-actions"><a href="/projects/safepulse/" class="btn btn--secondary">Read case study</a></div>
+            </div>
+            <div class="featured-number">
+              <div class="card">
+                <span class="work-number">02</span>
+                <span class="chip chip--used">Hackathon prototype · INSPIRE Award</span>
+              </div>
+            </div>
+          </div>
+          <div class="featured-row reveal">
+            <div class="featured-number">
+              <div class="card">
+                <span class="work-number">03</span>
+                <span class="chip chip--exploring">Ongoing research and experiments</span>
+              </div>
+            </div>
+            <div class="featured-body">
+              <a href="/projects/weight-space-programming/" class="work-title">Weight Space Programming (WSP)</a>
+              <p class="work-plain">Research into directly editing and programming the weights of a neural network, documented so others can reproduce it.</p>
+              <p class="work-summary">Ongoing research and hands-on experiments on direct manipulation and structured programming of neural network weights.</p>
+              <div class="work-tech"><span class="chip">Python</span><span class="chip">Neural Networks</span><span class="chip">Experimental AI</span></div>
+              <div class="work-actions"><a href="/projects/weight-space-programming/" class="btn btn--secondary">Read case study</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr class="section-divider" aria-hidden="true">
+
+    <!-- 02 WHAT THESE PROJECTS SHARE -->
+    <section class="shared" aria-labelledby="shared-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">02 · What these projects share</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 id="shared-heading">What these projects share</h2>
+        <div class="card-grid">
+          <div class="card reveal">
+            <h3 class="card-title">Learn the idea first</h3>
+            <p>Each project starts with understanding the concept behind it.</p>
+          </div>
+          <div class="card reveal">
+            <h3 class="card-title">Build a working prototype</h3>
+            <p>I turn the idea into something I can test.</p>
+          </div>
+          <div class="card reveal">
+            <h3 class="card-title">Keep the record</h3>
+            <p>I document the approach so it can be reproduced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr class="section-divider" aria-hidden="true">
+
+    <!-- CLOSING CTA -->
+    <section class="closing" aria-labelledby="closing-heading">
+      <div class="container">
+        <div class="closing-cta reveal">
+          <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
+          <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
+          <div class="cta-buttons">
+            <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
+            <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <p class="cta-email">bharvadnidhi11@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT PAGE -->
+    <section class="next">
+      <div class="container">
+        <a href="/skills/" class="next-page reveal">
+          <span class="next-title">Next: Skills</span>
+          <span class="next-desc">Technologies I work with and concepts I explore.</span>
+          <span class="next-arrow">→</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER:START -->
@@ -168,10 +287,3 @@
   <!-- FLY:END -->
 </body>
 </html>
-
-
-
-
-
-
-
