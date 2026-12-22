@@ -3,8 +3,8 @@
    ==========================================================================
    Every colour in this file comes from the existing site palette:
 
-     plum #4C3B4D      plum-deep #2E232F      mint #C9EDDC
-     mint-pale #EAF7F0  sage #89B6A5           gray-green #82968C
+     beige #EFEFD0      steel-azure #004E89      tangerine #FF6B35
+     peach-glow #F7C59F  baltic-blue #1A659E          neutral #6A706E
      slate #6A706E
 
    Derived shades are made only with color-mix() or rgba() of those colours.
@@ -12,17 +12,17 @@
    ========================================================================== */
 
 :root {
-  /* ---- Existing palette (exact values from the previous site) ---- */
-  --bg: #C9EDDC;            /* mint — page background */
-  --surface: #EAF7F0;       /* mint-pale — card surface */
+  /* ---- New palette ---- */
+  --bg: #EFEFD0;            /* beige — page background */
+  --surface: #F7C59F;       /* peach glow — card surface */
   --surface-2: color-mix(in srgb, var(--surface) 86%, var(--border));
-  --border: #82968C;        /* gray-green */
+  --border: #1A659E;        /* baltic blue */
   --border-strong: color-mix(in srgb, var(--border) 72%, var(--text));
-  --text: #4C3B4D;          /* plum — primary text */
+  --text: #004E89;          /* steel azure — primary text */
   --muted: #6A706E;         /* slate — secondary text */
-  --accent: #89B6A5;        /* sage — accent */
+  --accent: #FF6B35;        /* atomic tangerine — accent */
   --accent-soft: color-mix(in srgb, var(--accent) 55%, var(--surface));
-  --accent-glow: rgba(137, 182, 165, 0.35);  /* sage at 0.35 alpha */
+  --accent-glow: rgba(255, 107, 53, 0.35);  /* tangerine at 0.35 alpha */
 
   /* ---- Spacing ---- */
   --space-4: 4px;
@@ -590,16 +590,7 @@ footer { border-top: 1px solid var(--border); margin-top: auto; }
 }
 .back-to-top:hover { text-decoration: underline; }
 
-/* ==========================================================================
-   Shared shell: butterflies
-   ========================================================================== */
-.butterflies {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 40;
-}
+
 .bf {
   position: absolute;
   top: 0;
@@ -660,7 +651,6 @@ footer { border-top: 1px solid var(--border); margin-top: auto; }
   .bf-2 { width: 22px; height: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .butterflies { display: none; }
   html { scroll-behavior: auto; }
   .status-dot { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }

@@ -17,7 +17,7 @@ Plain HTML/CSS/JS. No build tools, no frameworks, no dependencies. The site is d
 
 ## Shared shell
 
-The `<head>` block, the `<!-- NAV:START -->`…`<!-- NAV:END -->` block, the `<!-- FOOTER:START -->`…`<!-- FOOTER:END -->` block, and the `<!-- FLY:START -->`…`<!-- FLY:END -->` block are **byte-for-byte identical** on every page.
+The `<head>` block, the `<!-- NAV:START -->`…`<!-- NAV:END -->` block, and the `<!-- FOOTER:START -->`…`<!-- FOOTER:END -->` block are **byte-for-byte identical** on every page.
 
 To change the navbar or footer:
 1. Edit the block between the markers in `index.html`.
