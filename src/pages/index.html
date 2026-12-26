@@ -1,4 +1,117 @@
 <!-- FM: title="Nidhi Bharvad | AI/ML Developer (Vision and LLM tools)" desc="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." ogTitle="Nidhi Bharvad | AI/ML Developer (Vision and LLM tools)" ogDesc="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." canonical="https://bharvadnidhi9.github.io/" -->
+<style>
+  :root {
+    --hero-gradient: radial-gradient(at 30% 20%, #EAF7F0, #C9EDDC);
+    --grid-opacity: 0.02;
+  }
+  .hero {
+    background: var(--hero-gradient);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 20px,
+      rgba(137, 182, 165, var(--grid-opacity)),
+      rgba(137, 182, 165, var(--grid-opacity)) 40px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+  .skills-strip {
+    --strip-duration: 25s;
+    --strip-gap: 0.75rem;
+    --strip-padding: 1rem;
+    --strip-item-font: 0.72rem 'JetBrains Mono', ui-monospace, monospace;
+    --strip-item-color: var(--plum);
+    --strip-item-bg: var(--mint-pale);
+    --strip-item-border: 1px solid var(--sage);
+    --strip-item-radius: 6px;
+    --strip-mask: linear-gradient(90deg, var(--mint-pale) 0%, transparent 50%, var(--mint-pale) 100%);
+    overflow: hidden;
+    -webkit-mask-image: var(--strip-mask);
+    mask-image: var(--strip-mask);
+  }
+  .skills-strip__track {
+    display: flex;
+    align-items: center;
+    gap: var(--strip-gap);
+    padding: var(--strip-padding) var(--strip-padding) 0;
+    animation: var(--strip-duration) linear infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .skills-strip__track:hover .skills-strip__group,
+  .skills-strip__track:focus-visible .skills-strip__group {
+    animation-play-state: paused;
+  }
+  .skills-strip__group {
+    display: flex;
+    gap: var(--strip-gap);
+    align-items: center;
+  }
+  .skills-strip__group[aria-hidden="true"] {
+    position: absolute;
+    width: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .skills-strip__item {
+    font-family: var(--strip-item-font);
+    font-size: var(--strip-item-font);
+    font-weight: 600;
+    color: var(--strip-item-color);
+    background: var(--strip-item-bg);
+    border: var(--strip-item-border);
+    border-radius: var(--strip-item-radius);
+    padding: 0.22rem 0.6rem;
+    white-space: nowrap;
+  }
+  .proof-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .proof-chip {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--plum);
+    background: var(--mint-pale);
+    border: 1px solid var(--sage);
+    border-radius: 6px;
+    padding: 0.22rem 0.6rem;
+    white-space: nowrap;
+  }
+  .chevron-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1rem;
+    color: var(--sage);
+    filter: opacity(0.5);
+    transition: filter 0.15s ease;
+  }
+  .chevron-icon:hover,
+  .chevron-icon:focus-visible {
+    filter: opacity(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skills-strip__track {
+      animation: none;
+    }
+    .chevron-icon {
+      display: none;
+    }
+  }
+</style>
 <section class="hero" aria-labelledby="home-heading">
   <h2 id="home-heading" class="sr-only">Hero</h2>
   <div class="hero-text">
@@ -6,11 +119,42 @@
     <h1>Nidhi Bharvad</h1>
     <p class="hero-headline">I build vision and LLM-powered tools.</p>
     <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML internships and jobs.</p>
-    <div class="hero-ctas">
-      <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">Download Resume</a>
-      <a href="/projects.html" class="btn btn-sage-outline">Explore Projects</a>
+  </div>
+  <div class="hero-ctas">
+    <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" download class="btn btn-plum">Download Resume</a>
+    <a href="/projects.html" class="btn btn-sage-outline">Explore Projects</a>
+  </div>
+  <!-- Skills strip: two-IDENTICAL-groups flex track with fade masks -->
+  <div class="skills-strip" aria-label="Skills" role="region">
+    <div class="skills-strip__track">
+      <div class="skills-strip__group">
+        <span class="skills-strip__item">Python</span>
+        <span class="skills-strip__item">Machine Learning</span>
+        <span class="skills-strip__item">Computer Vision</span>
+        <span class="skills-strip__item">Deep Learning</span>
+        <span class="skills-strip__item">Generative AI</span>
+      </div>
+      <div class="skills-strip__group" aria-hidden="true">
+        <span class="skills-strip__item">Python</span>
+        <span class="skills-strip__item">Machine Learning</span>
+        <span class="skills-strip__item">Computer Vision</span>
+        <span class="skills-strip__item">Deep Learning</span>
+        <span class="skills-strip__item">Generative AI</span>
+      </div>
     </div>
   </div>
+  <!-- Proof row: compact mono-font chips with site facts -->
+  <div class="proof-row">
+    <span class="proof-chip">Diploma in Computer Engineering · Government Polytechnic Gandhinagar · CPI 9.40</span>
+    <span class="proof-chip">INSPIRE Award · Girl Develop It Virtual Hackathon</span>
+    <span class="proof-chip">Google Cloud Generative AI Leader Track</span>
+  </div>
+  <!-- Chevron icon: replace "Scroll ↓", hidden reduced-motion, links to next section -->
+  <a href="/projects.html" class="chevron-icon" aria-label="Go to projects section" focusable="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </a>
   <div class="hero-art">
     <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
       <title>Segmentation map — illustrative</title>
