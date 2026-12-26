@@ -5,62 +5,344 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Nidhi Bharvad's skills, grouped by how she actually uses them. No proficiency percentages." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/skills/" />
-  <meta name="theme-color" content="#004E89" />
+  <meta name="theme-color" content="#111111" />
   <meta property="og:title" content="Skills | Nidhi Bharvad" />
-  <meta property="og:description" content="Nidhi Bharvad's skills, grouped by how she actually uses them. No proficiency percentages." />
+  <meta property="og:description" content="Nidhi Bharvad's skills, grouped by how they are actually used. No proficiency percentages." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/skills/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Nidhi Bharvad" />
   <meta property="og:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Skills | Nidhi Bharvad" />
-  <meta name="twitter:description" content="Nidhi Bharvad's skills, grouped by how she actually uses them. No proficiency percentages." />
+  <meta name="twitter:description" content="Nidhi Bharvad's skills, grouped by how they are actually used. No proficiency percentages." />
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
+
   <title>Skills | Nidhi Bharvad</title>
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    /* ==========================================================================
+       Neo-Brutalist Design Tokens
+       ========================================================================== */
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+:root {
+  --color-frozen-lake: #6CD4FF;
+  --color-periwinkle: #8B80F9;
+  --color-cotton-rose: #EBBAB9;
+  --color-tropical-mint: #56E39F;
+  --color-granite: #5B6C5D;
+  --color-ink: #111111;
+  --color-paper: #FAF8F2;
 
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-  <script>(document.documentElement.classList.add('js'));</script>
-  <script src="/assets/js/main.js" defer></script>
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --radius-card: 8px;
+  --radius-pill: 6px;
+
+  --font-head: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 80px;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+*a, *:visited { color: var(--color-ink); }
+
+/* Page header */
+.page-header {
+  padding: var(--space-24, 24px) var(--space-24, 24px) var(--space-16, 16px);
+  background: var(--color-paper);
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.page-header .breadcrumb {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.page-header h1 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-8, 8px);
+}
+
+.page-header .intro {
+  color: var(--color-granite);
+  font-size: 1.125rem;
+}
+
+/* -------------------------------------------------------
+   Skills marquee
+   ------------------------------------------------------- */
+
+.skills-marquee {
+  --strip-speed: 30s;
+  overflow: hidden;
+  position: relative;
+  padding: var(--space-32, 32px) 0;
+}
+
+.skills-marquee__track {
+  display: flex;
+  gap: var(--space-12, 12px);
+  padding: var(--space-8, 8px) 0;
+  animation: scroll-strip var(--strip-speed) linear infinite;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.skills-marquee__track:hover .skills-marquee__group,
+.skills-marquee__track:focus-visible .skills-marquee__group {
+  animation-play-state: paused;
+}
+
+.skills-marquee__group { display: flex; gap: var(--space-12, 12px); min-width: max-content; }
+
+.skills-marquee__item {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  padding: var(--space-6, 6px) var(--space-12, 12px);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Reduced motion: static */
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee__track { animation: none; }
+}
+
+@keyframes scroll-strip {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* -------------------------------------------------------
+   Toolkit section
+   ------------------------------------------------------- */
+
+.toolkit-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.toolkit-section .section-header {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.toolkit-section h2 { margin-bottom: var(--space-16, 16px); }
+
+/* Honest grouping: used / understanding / exploring */
+.skill-group { margin-bottom: var(--space-32, 32px); }
+
+.skill-group .group-title {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.skill-group .chips { display: flex; gap: var(--space-8, 8px); flex-wrap: wrap; }
+
+.skill-chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4, 4px) var(--space-8, 8px);
+  white-space: nowrap;
+}
+
+/* "Used" - solid */
+.skill-chip--used { }
+
+/* "Understanding" - outline */
+.skill-chip--understanding {
+  background: transparent;
+  border-color: var(--color-granite);
+  color: var(--color-granite);
+}
+
+/* "Exploring" - dashed appearance via border styling */
+.skill-chip--exploring {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-granite);
+  text-decoration-style: dashed;
+  border: none;
+  background: none;
+  color: var(--color-granite);
+}
+
+/* -------------------------------------------------------
+   Coursework and concepts
+   ------------------------------------------------------- */
+
+.coursework-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.coursework-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.coursework-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.coursework-content { color: var(--color-granite); font-size: 1rem; line-height: 1.6; }
+
+/* Chip styles for coursework */
+.chip { 
+  font-family: var(--font-mono), ui-monospace, monospace; 
+  font-size: 0.75rem; 
+  font-weight: 600; 
+  color: var(--color-ink); 
+  background: var(--color-paper); 
+  border: 2px solid var(--color-ink); 
+  border-radius: var(--radius-pill); 
+  padding: var(--space-4, 4px) var(--space-8, 8px); 
+  white-space: nowrap; 
+}
+
+/* -------------------------------------------------------
+   How I learn
+   ------------------------------------------------------- */
+
+.learn-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.learn-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.learn-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.learn-content { color: var(--color-granite); font-size: 1rem; line-height: 1.6; }
+
+/* -------------------------------------------------------
+   Closing CTA
+   ------------------------------------------------------- */
+
+.closing-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+  background: var(--color-paper);
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.closing-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.closing-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.closing-section .cta-intro {
+  color: var(--color-granite);
+  font-size: 1.125rem;
+  margin-bottom: var(--space-24, 24px);
+}
+
+.cta-buttons { display: flex; gap: var(--space-16, 16px); flex-wrap: wrap; }
+
+.cta-buttons .btn { flex: 1; min-width: 180px; }
+
+/* -------------------------------------------------------
+   Next page link
+   ------------------------------------------------------- */
+
+.next-section {
+  padding: var(--space-24, 24px) 0;
+  text-align: center;
+  color: var(--color-granite);
+  font-size: 0.875rem;
+}
+
+.next-section a {
+  color: var(--color-frozen-lake);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  margin-top: var(--space-8, 8px);
+}
+
+/* -------------------------------------------------------
+   Shared: skip link & container
+   ------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: var(--space-8, 8px);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.max-width {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+  padding-right: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+}
+  </style>
 </head>
-<body id="top">
-  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- NAV:START -->
-  <header>
-    <div class="nav-wrap">
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/" class="nav-logo" aria-label="Nidhi Bharvad homepage">NB</a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/projects/" class="nav-link">Projects</a></li>
-          <li><a href="/about/" class="nav-link">About</a></li>
-          <li><a href="/skills/" class="nav-link" aria-current="page">Skills</a></li>
-          <li><a href="/contact/" class="nav-link">Contact</a></li>
-          <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
-        </ul>
-        <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
-          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-      </nav>
-      <div class="nav-mobile" id="nav-mobile">
-        <a href="/">Home</a>
-        <a href="/projects/">Projects</a>
-        <a href="/about/">About</a>
-        <a href="/skills/">Skills</a>
-        <a href="/contact/">Contact</a>
-        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a>
-      </div>
-    </div>
-  </header>
-  <!-- NAV:END -->
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <main id="main">
     <!-- PAGE HEADER -->
@@ -73,144 +355,119 @@
       </div>
     </header>
 
-    <!-- 01 TOOLKIT -->
-    <section class="toolkit" aria-labelledby="toolkit-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">01 · Toolkit</span>
-          <span class="section-line"></span>
+    <!-- SKILLS MARQUEE -->
+    <section class="skills-marquee" aria-label="Skills" role="region">
+      <div class="skills-marquee__track" role="marquee">
+        <div class="skills-marquee__group">
+          <span class="skills-marquee__item">Python</span>
+          <span class="skills-marquee__item">Machine Learning</span>
+          <span class="skills-marquee__item">Computer Vision</span>
+          <span class="skills-marquee__item">Deep Learning</span>
+          <span class="skills-marquee__item">Generative AI</span>
+          <span class="skills-marquee__item">Agentic AI</span>
+          <span class="skills-marquee__item">Prompt Engineering</span>
+          <span class="skills-marquee__item">Context Engineering</span>
+          <span class="skills-marquee__item">U-Net</span>
+          <span class="skills-marquee__item">Model Context Protocol</span>
         </div>
-        <h2 id="toolkit-heading">Toolkit</h2>
-        <div class="group-grid">
-          <div class="group-card card reveal">
-            <h3 class="group-title">Languages</h3>
-            <div class="group-chips">
-              <span class="chip chip--used">Python</span>
-              <span class="chip chip--used">C</span>
-              <span class="chip chip--used">Rust</span>
-              <span class="chip chip--used">Java</span>
-            </div>
+        <div class="skills-marquee__group" style="visibility: hidden; position: absolute; left: 0; top: 0;"> <span class="skills-marquee__item">Python</span> <span class="skills-marquee__item">Machine Learning</span> <span class="skills-marquee__item">Computer Vision</span> <span class="skills-marquee__item">Deep Learning</span> <span class="skills-marquee__item">Generative AI</span> <span class="skills-marquee__item">Agentic AI</span> <span class="skills-marquee__item">Prompt Engineering</span> <span class="skills-marquee__item">Context Engineering</span> <span class="skills-marquee__item">U-Net</span> <span class="skills-marquee__item">Model Context Protocol</span> </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section class="toolkit-section" aria-labelledby="toolkit-heading">
+      <div class="container">
+        <div class="section-header" id="toolkit-heading">01 · Toolkit</div>
+        <h2>Toolkit</h2>
+        <!-- Used -->
+        <div class="skill-group">
+          <div class="group-title">Used</div>
+          <div class="chips">
+            <span class="skill-chip skill-chip--used">Python</span>
+            <span class="skill-chip skill-chip--used">Machine Learning</span>
+            <span class="skill-chip skill-chip--used">Computer Vision</span>
+            <span class="skill-chip skill-chip--used">Deep Learning</span>
+            <span class="skill-chip skill-chip--used">Generative AI</span>
+            <span class="skill-chip skill-chip--used">Agentic AI</span>
+            <span class="skill-chip skill-chip--used">Prompt Engineering</span>
+            <span class="skill-chip skill-chip--used">Context Engineering</span>
+            <span class="skill-chip skill-chip--used">U-Net</span>
+            <span class="skill-chip skill-chip--used">Model Context Protocol</span>
           </div>
-          <div class="group-card card reveal">
-            <h3 class="group-title">AI and Machine Learning</h3>
-            <div class="group-chips">
-              <span class="chip chip--used">Supervised Learning</span>
-              <span class="chip chip--used">NLP</span>
-              <span class="chip chip--used">Neural Networks</span>
-              <span class="chip chip--used">Scikit-learn</span>
-              <span class="chip chip--used">Pandas</span>
-              <span class="chip chip--used">NumPy</span>
-              <span class="chip chip--used">TF-IDF</span>
-              <span class="chip chip--used">Computer Vision</span>
-              <span class="chip chip--used">Image Segmentation</span>
-              <span class="chip chip--used">U-Net</span>
-              <span class="chip chip--used">Python</span>
-            </div>
+        </div>
+        <!-- Understanding -->
+        <div class="skill-group">
+          <div class="group-title">Understanding</div>
+          <div class="chips">
+            <span class="skill-chip skill-chip--understanding">Supervised Learning</span>
+            <span class="skill-chip skill-chip--understanding">NLP</span>
+            <span class="skill-chip skill-chip--understanding">Neural Networks</span>
+            <span class="skill-chip skill-chip--understanding">Scikit-learn</span>
+            <span class="skill-chip skill-chip--used">Pandas</span>
+            <span class="skill-chip skill-chip--used">NumPy</span>
+            <span class="skill-chip skill-chip--used">TF-IDF</span>
+            <span class="skill-chip skill-chip--used">Computer Vision</span>
+            <span class="skill-chip skill-chip--used">Image Segmentation</span>
           </div>
-          <div class="group-card card reveal">
-            <h3 class="group-title">Generative and Agentic AI</h3>
-            <div class="group-chips">
-              <span class="chip chip--used">Large Language Models</span>
-              <span class="chip chip--used">Prompt Engineering</span>
-              <span class="chip chip--used">Context Engineering</span>
-              <span class="chip chip--used">AI Agent concepts</span>
-              <span class="chip chip--exploring">Model Context Protocol (MCP)</span>
-              <span class="chip chip--exploring">RAG</span>
-              <span class="chip chip--exploring">Agentic AI</span>
-            </div>
-          </div>
-          <div class="group-card card reveal">
-            <h3 class="group-title">Frameworks and Tools</h3>
-            <div class="group-chips">
-              <span class="chip chip--used">Streamlit</span>
-              <span class="chip chip--used">Git/GitHub</span>
-              <span class="chip chip--used">VS Code</span>
-              <span class="chip chip--exploring">eBPF</span>
-              <span class="chip chip--exploring">Sigma Rules</span>
-              <span class="chip chip--exploring">AST parsing</span>
-            </div>
+        </div>
+        <!-- Exploring -->
+        <div class="skill-group">
+          <div class="group-title">Exploring</div>
+          <div class="chips">
+            <span class="skill-chip skill-chip--exploring">Model Context Protocol (MCP)</span>
+            <span class="skill-chip skill-chip--exploring">RAG</span>
+            <span class="skill-chip skill-chip--exploring">Agentic AI</span>
           </div>
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 02 COURSEWORK AND CONCEPTS -->
-    <section class="coursework" aria-labelledby="course-heading">
+    <!-- COURSEWORK AND CONCEPTS -->
+    <section class="coursework-section" aria-labelledby="course-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">02 · Coursework and concepts</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="course-heading">Coursework and concepts</h2>
-        <div class="chips-row reveal">
+        <div class="section-header">02 · Coursework and concepts</div>
+        <h2>Coursework and concepts</h2>
+        <div class="chips-row">
           <span class="chip">Data Structures</span>
           <span class="chip">DBMS</span>
           <span class="chip">Object-Oriented Programming</span>
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 03 HOW I LEARN -->
-    <section class="learn" aria-labelledby="learn-heading">
+    <!-- HOW I LEARN -->
+    <section class="learn-section" aria-labelledby="learn-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">03 · How I learn</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="learn-heading">How I learn</h2>
-        <div class="learn-grid">
-          <div class="learn-card card reveal">
-            <span class="learn-number">01</span>
-            <h3 class="learn-title">Understand the concept</h3>
-            <p class="learn-text">I start by learning how an idea works beneath the surface.</p>
-          </div>
-          <div class="learn-card card reveal">
-            <span class="learn-number">02</span>
-            <h3 class="learn-title">Build something</h3>
-            <p class="learn-text">I test it in a practical project, even a rough one.</p>
-          </div>
-          <div class="learn-card card reveal">
-            <span class="learn-number">03</span>
-            <h3 class="learn-title">Document it</h3>
-            <p class="learn-text">I write down what I find so it can be reproduced and improved.</p>
-          </div>
+        <div class="section-header">03 · How I learn</div>
+        <h2>How I learn</h2>
+        <div class="learn-content">
+          I start by learning how an idea works beneath the surface. Then I test it in a practical project, even a rough one. I document what I find so it can be reproduced and improved.
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
     <!-- CLOSING CTA -->
-    <section class="closing" aria-labelledby="closing-heading">
+    <section class="closing-section" aria-labelledby="closing-heading">
       <div class="container">
-        <div class="closing-cta reveal">
-          <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
-          <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
-          <div class="cta-buttons">
-            <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
-            <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-          <p class="cta-email">bharvadnidhi11@gmail.com</p>
+        <div class="section-header">Let's Create Something Meaningful.</div>
+        <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
+        <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
+        <div class="cta-buttons">
+          <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
+          <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+        <p class="cta-email">bharvadnidhi11@gmail.com</p>
       </div>
     </section>
 
     <!-- NEXT PAGE -->
-    <section class="next">
-      <div class="container">
-        <a href="/about/" class="next-page reveal">
-          <span class="next-title">Next: About</span>
-          <span class="next-desc">My story, education, and recognition.</span>
-          <span class="next-arrow">→</span>
-        </a>
-      </div>
+    <section class="next-section">
+      <a href="/about/" class="next-page">Next: About →</a>
     </section>
   </main>
 
-  <!-- FOOTER:START -->
-  <footer>
+  <footer class="footer">
     <div class="container">
       <div class="footer-wordmark" aria-hidden="true">Nidhi Bharvad</div>
       <div class="footer-grid">
@@ -243,69 +500,5 @@
       </div>
     </div>
   </footer>
-
-  
-
-    <span class="bf bf-1"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-2"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-3"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-4"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-  </div>
 </body>
 </html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Not Found - Nidhi Bharvad portfolio" />
+  <link rel="canonical" href="https://bharvadnidhi9.github.io/404/" />
+  <meta name="theme-color" content="#111111" />
+  <title>404 | Nidhi Bharvad</title>
+
+  <style>
+    /* ==========================================================================
+       Neo-Brutalist Design Tokens
+       ========================================================================== */
+
+:root {
+  --color-frozen-lake: #6CD4FF;
+  --color-periwinkle: #8B80F9;
+  --color-cotton-rose: #EBBAB9;
+  --color-tropical-mint: #56E39F;
+  --color-granite: #5B6C5D;
+  --color-ink: #111111;
+  --color-paper: #FAF8F2;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --radius-card: 8px;
+  --radius-pill: 6px;
+
+  --font-head: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 80px;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+*a, *:visited { color: var(--color-ink); }
+
+/* Page header */
+.page-header {
+  padding: var(--space-24, 24px) var(--space-24, 24px) var(--space-16, 16px);
+  background: var(--color-paper);
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.page-header .breadcrumb {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.page-header h1 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-8, 8px);
+}
+
+.page-header .intro {
+  color: var(--color-granite);
+  font-size: 1.125rem;
+}
+
+/* -------------------------------------------------------
+   404 content
+   ------------------------------------------------------- */
+
+.notfound {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--space-32, 32px) 0;
+  text-align: center;
+}
+
+.notfound .notfound-code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1;
+  margin: var(--space-16, 16px) 0;
+  display: block;
+}
+
+.notfound h2 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-16, 16px);
+}
+
+.notfound p {
+  color: var(--color-granite);
+  font-size: 1.25rem;
+  margin: 0 0 var(--space-32, 32px);
+}
+
+/* CTA button */
+.notfound .btn {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: var(--space-16, 16px) var(--space-32, 32px);
+  background: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  color: var(--color-paper);
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Navigation pill */
+.nav-pill {
+  display: inline-block;
+  padding: var(--space-8, 8px) var(--space-16, 16px);
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-pill);
+  color: var(--color-granite);
+  font-size: 0.875rem;
+  text-decoration: none;
+  margin-top: var(--space-24, 24px);
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-pill:hover {
+  background: var(--color-granite);
+  color: var(--color-ink);
+}
+
+/* -------------------------------------------------------
+   Shared: skip link & container
+   ------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: var(--space-8, 8px);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.max-width {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+  padding-right: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+}
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <main id="main">
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <div class="container">
+        <div class="breadcrumb">Home / 404</div>
+        <h1>404</h1>
+        <p class="intro">Page not found.</p>
+      </div>
+    </header>
+
+    <!-- NOTFOUND -->
+    <section class="notfound">
+      <div class="container">
+        <div class="notfound-code">404</div>
+        <h2>Page not found</h2>
+        <p>The page you're looking for doesn't exist. Please head back home.</p>
+        <a href="/" class="btn">Back home</a>
+        <a href="/" class="nav-pill">Nidhi Bharvad</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">Nidhi Bharvad</div>
+      <div class="footer-grid">
+        <div class="footer-col footer-col-1">
+          <a href="/" class="footer-logo" aria-label="Nidhi Bharvad homepage">NB</a>
+          <a href="/" class="footer-name">Nidhi Bharvad</a>
+          <p>Computer Engineering student exploring AI, machine learning and computer vision.</p>
+        </div>
+        <div class="footer-col footer-col-2">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/skills/">Skills</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-3">
+          <ul>
+            <li><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" aria-label="Nidhi Bharvad on GitHub">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" aria-label="Nidhi Bharvad on LinkedIn">LinkedIn</a></li>
+            <li><a href="mailto:bharvadnidhi11@gmail.com">bharvadnidhi11@gmail.com</a></li>
+            <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; Nidhi Bharvad</p>
+        <a href="#top" class="back-to-top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,64 +3,490 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nidhi Bharvad — Diploma in Computer Engineering student focused on AI, machine learning, and software development." />
+  <meta name="description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/about/" />
-  <meta name="theme-color" content="#004E89" />
+  <meta name="theme-color" content="#111111" />
   <meta property="og:title" content="About | Nidhi Bharvad" />
-  <meta property="og:description" content="Nidhi Bharvad — Diploma in Computer Engineering student focused on AI, machine learning, and software development." />
+  <meta property="og:description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/about/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Nidhi Bharvad" />
   <meta property="og:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About | Nidhi Bharvad" />
-  <meta name="twitter:description" content="Nidhi Bharvad — Diploma in Computer Engineering student focused on AI, machine learning, and software development." />
+  <meta name="twitter:description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
+
   <title>About | Nidhi Bharvad</title>
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    /* ==========================================================================
+       Neo-Brutalist Design Tokens
+       ========================================================================== */
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+:root {
+  --color-frozen-lake: #6CD4FF;
+  --color-periwinkle: #8B80F9;
+  --color-cotton-rose: #EBBAB9;
+  --color-tropical-mint: #56E39F;
+  --color-granite: #5B6C5D;
+  --color-ink: #111111;
+  --color-paper: #FAF8F2;
 
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-  <script>(document.documentElement.classList.add('js'));</script>
-  <script src="/assets/js/main.js" defer></script>
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --radius-card: 8px;
+  --radius-pill: 6px;
+
+  --font-head: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 80px;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+*a, *:visited { color: var(--color-ink); }
+
+/* Hero name with hard offset shadow */
+.hero-name {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-shadow:
+    3px 3px 0 var(--color-granite),
+    -1px -1px 0 var(--color-granite),
+    1px -1px 0 var(--color-granite),
+    -1px 1px 0 var(--color-granite);
+}
+
+/* Tagline */
+.hero-tagline {
+  font-size: 1.25rem;
+  color: var(--color-granite);
+  margin: calc(var(--space-8) * 0) calc(var(--space-16)) 0;
+}
+
+/* -------------------------------------------------------
+   Page header
+   ------------------------------------------------------- */
+
+.page-header {
+  padding: var(--space-24, 24px) var(--space-24, 24px) var(--space-16, 16px);
+  background: var(--color-paper);
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.page-header .breadcrumb {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.page-header h1 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-8, 8px);
+}
+
+.page-header .intro {
+  color: var(--color-granite);
+  font-size: 1.125rem;
+}
+
+/* -------------------------------------------------------
+   Story section
+   ------------------------------------------------------- */
+
+.story-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.story-section .section-header {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.story-section h2 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2rem);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-16, 16px);
+}
+
+/* My story grid */
+.story-grid {
+  display: grid;
+  gap: var(--space-24, 24px);
+}
+
+.story-portrait {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-24, 24px);
+}
+
+.story-portrait .portrait-ring {
+  width: 80px;
+  height: 80px;
+  border: 4px solid var(--color-ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-16, 16px);
+}
+
+.story-portrait .portrait-name {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--color-ink);
+  text-align: center;
+  margin-bottom: var(--space-4, 4px);
+}
+
+.story-portrait .portrait-line {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--color-granite);
+  text-align: center;
+  margin-bottom: var(--space-16, 16px);
+}
+
+.story-portrait .portrait-facts {
+  display: grid;
+  gap: var(--space-8, 8px);
+}
+
+.story-portrait .fact-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--color-granite);
+}
+
+.story-portrait .label { font-weight: 600; }
+
+.story-chapters {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-24, 24px);
+}
+
+.story-chapter {
+  font-family: var(--font-body), system-ui, sans-serif;
+  margin-bottom: var(--space-24, 24px);
+}
+
+.story-chapter:last-child { margin-bottom: 0; }
+
+.story-chapter .chapter-number {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.story-chapter .chapter-title {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-8, 8px);
+}
+
+.story-chapter .chapter-text {
+  color: var(--color-granite);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------
+   Education section
+   ------------------------------------------------------- */
+
+.education-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.education-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.education-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.education-grid {
+  display: grid;
+  gap: var(--space-24, 24px);
+}
+
+.education-card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-card);
+  padding: var(--space-20, 20px);
+}
+
+.education-card .edu-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.education-card .edu-title {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin-bottom: var(--space-8, 8px);
+}
+
+.education-card .edu-text {
+  color: var(--color-granite);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Coursework chips */
+.coursework-chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4, 4px) var(--space-8, 8px);
+  margin-right: var(--space-8, 8px);
+  margin-bottom: var(--space-8, 8px);
+  display: inline-block;
+}
+
+/* -------------------------------------------------------
+   Experience section
+   ------------------------------------------------------- */
+
+.experience-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.experience-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.experience-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.exp-card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-card);
+  padding: var(--space-20, 20px);
+  margin-bottom: var(--space-24, 24px);
+}
+
+.exp-card:last-child { margin-bottom: 0; }
+
+.exp-card .exp-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.exp-card .exp-title {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin-bottom: var(--space-8, 8px);
+}
+
+.exp-card .exp-line {
+  color: var(--color-granite);
+  font-size: 1rem;
+  margin-bottom: var(--space-12, 12px);
+}
+
+.exp-card ul { margin: 0; padding-left: var(--space-24, 24px); }
+
+.exp-card li {
+  font-family: var(--font-body), system-ui, sans-serif;
+  margin-bottom: var(--space-8, 8px);
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------
+   Achievements section
+   ------------------------------------------------------- */
+
+.achievements-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.achievements-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.achievements-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.recognition-grid {
+  display: grid;
+  gap: var(--space-24, 24px);
+}
+
+.rec-card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-card);
+  padding: var(--space-20, 20px);
+}
+
+.rec-card .rec-year {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.rec-card .rec-title {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin-bottom: var(--space-8, 8px);
+}
+
+.rec-card .rec-line {
+  color: var(--color-granite);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------
+   Closing CTA
+   ------------------------------------------------------- */
+
+.closing-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+  background: var(--color-paper);
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.closing-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.closing-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.closing-section .cta-intro {
+  color: var(--color-granite);
+  font-size: 1.125rem;
+  margin-bottom: var(--space-24, 24px);
+}
+
+.cta-buttons { display: flex; gap: var(--space-16, 16px); flex-wrap: wrap; }
+
+.cta-buttons .btn {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* -------------------------------------------------------
+   Next page link
+   ------------------------------------------------------- */
+
+.next-section {
+  padding: var(--space-24, 24px) 0;
+  text-align: center;
+  color: var(--color-granite);
+  font-size: 0.875rem;
+}
+
+.next-section a {
+  color: var(--color-frozen-lake);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  margin-top: var(--space-8, 8px);
+}
+
+/* -------------------------------------------------------
+   Shared: skip link & container
+   ------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: var(--space-8, 8px);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.max-width {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+  padding-right: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+}
+  </style>
 </head>
+
 <body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
-
-  <!-- NAV:START -->
-  <header>
-    <div class="nav-wrap">
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/" class="nav-logo" aria-label="Nidhi Bharvad homepage">NB</a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/projects/" class="nav-link">Projects</a></li>
-          <li><a href="/about/" class="nav-link" aria-current="page">About</a></li>
-          <li><a href="/skills/" class="nav-link">Skills</a></li>
-          <li><a href="/contact/" class="nav-link">Contact</a></li>
-          <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
-        </ul>
-        <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
-          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-      </nav>
-      <div class="nav-mobile" id="nav-mobile">
-        <a href="/">Home</a>
-        <a href="/projects/">Projects</a>
-        <a href="/about/">About</a>
-        <a href="/skills/">Skills</a>
-        <a href="/contact/">Contact</a>
-        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a>
-      </div>
-    </div>
-  </header>
-  <!-- NAV:END -->
 
   <main id="main">
     <!-- PAGE HEADER -->
@@ -72,39 +498,34 @@
       </div>
     </header>
 
-    <!-- 01 MY STORY -->
-    <section class="mystory" aria-labelledby="story-heading">
+    <!-- MY STORY -->
+    <section class="story-section" aria-labelledby="story-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">01 · My story</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="story-heading">My story</h2>
-        <div class="mystory-grid">
+        <div class="section-header" id="story-heading">01 · My story</div>
+        <h2>My story</h2>
+        <div class="story-grid">
           <div class="story-portrait">
-            <div class="portrait-card card reveal">
-              <div class="portrait-ring" aria-hidden="true">NB</div>
-              <h2 class="portrait-name">Nidhi Bharvad</h2>
-              <p class="portrait-line">Computer Engineering Student · Aspiring AI Engineer</p>
-              <div class="portrait-facts">
-                <div class="fact-row"><span class="label">Education</span><span class="fact-value">Diploma in Computer Engineering</span></div>
-                <div class="fact-row"><span class="label">Focus</span><span class="fact-value">AI/ML, Computer Vision, Generative and Agentic AI</span></div>
-                <div class="fact-row"><span class="label">Experience</span><span class="fact-value">Self-driven machine learning practice since 2024</span></div>
-                <div class="fact-row"><span class="label">Recognition</span><span class="fact-value">INSPIRE Award</span></div>
-              </div>
+            <div class="portrait-ring" aria-hidden="true">NB</div>
+            <h2 class="portrait-name">Nidhi Bharvad</h2>
+            <p class="portrait-line">Computer Engineering Student · Aspiring AI Engineer</p>
+            <div class="portrait-facts">
+              <div class="fact-row"><span class="label">Education</span><span class="fact-value">Diploma in Computer Engineering</span></div>
+              <div class="fact-row"><span class="label">Focus</span><span class="fact-value">AI/ML, Computer Vision, Generative and Agentic AI</span></div>
+              <div class="fact-row"><span class="label">Experience</span><span class="fact-value">Self-driven machine learning practice since 2024</span></div>
+              <div class="fact-row"><span class="label">Recognition</span><span class="fact-value">INSPIRE Award</span></div>
             </div>
           </div>
           <div class="story-chapters">
-            <div class="chapter reveal">
+            <div class="chapter">
               <span class="chapter-number">01</span>
               <h3 class="chapter-title">Introduction</h3>
               <p class="chapter-text">Nidhi Bharvad is a <strong>Diploma in Computer Engineering student</strong> focused on AI, machine learning, and software development. She builds vision and LLM-powered tools and is open to AI/ML internships and jobs.</p>
             </div>
-            <div class="chapter reveal">
+            <div class="chapter">
               <span class="chapter-number">02</span>
               <h3 class="chapter-title">Technical Interests</h3>
               <p class="chapter-label">My primary areas of interest are:</p>
-              <ul class="list-dot reveal">
+              <ul class="list-dot">
                 <li>Artificial Intelligence</li>
                 <li>Machine Learning and Deep Learning</li>
                 <li>Computer Vision</li>
@@ -113,7 +534,7 @@
                 <li>Agentic AI</li>
               </ul>
             </div>
-            <div class="chapter reveal">
+            <div class="chapter">
               <span class="chapter-number">03</span>
               <h3 class="chapter-title">Career Direction</h3>
               <p class="chapter-text">I'm working towards becoming an AI Engineer with strong foundations in Computer Science and practical experience in developing intelligent applications.</p>
@@ -122,49 +543,45 @@
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 02 EDUCATION -->
-    <section class="education" aria-labelledby="edu-heading">
+    <!-- EDUCATION -->
+    <section class="education-section" aria-labelledby="edu-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">02 · Education</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="edu-heading">Education</h2>
-        <div class="edu-grid">
-          <div class="edu-card card reveal">
+        <div class="section-header">02 · Education</div>
+        <h2>Education</h2>
+        <div class="education-grid">
+          <div class="education-card">
             <span class="edu-label">2024 to Present</span>
             <h3 class="edu-title">Government Polytechnic Gandhinagar</h3>
             <p class="edu-text"><strong>Diploma in Computer Engineering · CPI 9.40</strong><br /><span>Gandhinagar, Gujarat</span></p>
           </div>
-          <div class="edu-card card reveal">
+          <div class="education-card">
             <span class="edu-label">2024</span>
             <h3 class="edu-title">Shree Swaminarayan Shishu Vidhyalaya</h3>
             <p class="edu-text"><strong>Percentage: 88%</strong><br /><span>Gandhinagar, Gujarat</span></p>
           </div>
-        </div>
-        <div class="coursework reveal">
-          <span class="label">Coursework</span>
-          <div class="chips-row"><span class="chip">Data Structures</span><span class="chip">DBMS</span><span class="chip">Object-Oriented Programming</span></div>
+          <div class="education-card coursework">
+            <span class="label">Coursework</span>
+            <div class="chips-row">
+              <span class="chip">Data Structures</span>
+              <span class="chip">DBMS</span>
+              <span class="chip">Object-Oriented Programming</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 03 EXPERIENCE -->
-    <section class="experience" aria-labelledby="exp-heading" id="experience">
+    <!-- EXPERIENCE -->
+    <section class="experience-section" aria-labelledby="exp-heading" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">03 · Experience</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="exp-heading">Experience</h2>
-        <div class="exp-card card reveal">
+        <div class="section-header">03 · Experience</div>
+        <h2>Experience</h2>
+        <div class="exp-card">
           <span class="exp-label">2024 to Present</span>
           <h3 class="exp-title">Machine Learning Practitioner (Self-Driven)</h3>
           <p class="exp-line">Python, Machine Learning and AI Developer · Remote</p>
-          <ul class="list-dot">
+          <ul>
             <li>Preprocessed and cleaned real-world text datasets with Pandas and NumPy, handling noise, formatting inconsistencies and text normalization.</li>
             <li>Built and tested classification models with Scikit-learn, using tokenization and TF-IDF feature extraction, and debugged edge-case inputs to improve prediction accuracy.</li>
             <li>Explored computer vision and deep learning workflows, including semantic image segmentation with U-Net.</li>
@@ -173,23 +590,19 @@
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 04 ACHIEVEMENTS -->
-    <section class="achievements" aria-labelledby="ach-heading" id="achievements">
+    <!-- ACHIEVEMENTS -->
+    <section class="achievements-section" aria-labelledby="ach-heading" id="achievements">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">04 · Achievements</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="ach-heading">Achievements</h2>
+        <div class="section-header">04 · Achievements</div>
+        <h2>Achievements</h2>
         <div class="recognition-grid">
-          <div class="rec-card card reveal">
+          <div class="rec-card">
             <span class="rec-year">2026</span>
             <h3 class="rec-title">INSPIRE Award hackathon</h3>
-            <p class="rec-line">Prototyped SafePulse, a zero-data smart wearable compiler for women's safety, using LLM-based logic generation and simulated wearable sensor inputs.</p>
+            <p class="rec-line">Prototyped SafePulse, a zero-data smart wearable compiler for women's safety, using LLM-based logic generation and simulated wearable sensor inputs.<strong>Attributed strictly to Girl Develop It (GDI) Virtual Hackathon.</strong></p>
           </div>
-          <div class="rec-card card reveal">
+          <div class="rec-card">
             <span class="rec-year">2026 · Google Cloud</span>
             <h3 class="rec-title">Google Cloud Generative AI Leader Track</h3>
             <p class="rec-line">Completed hands-on labs and guided learning modules on generative AI concepts, large language models and prompt-driven problem solving.</p>
@@ -197,38 +610,29 @@
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
     <!-- CLOSING CTA -->
-    <section class="closing" aria-labelledby="closing-heading">
+    <section class="closing-section" aria-labelledby="closing-heading">
       <div class="container">
-        <div class="closing-cta reveal">
-          <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
-          <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
-          <div class="cta-buttons">
-            <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
-            <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-          <p class="cta-email">bharvadnidhi11@gmail.com</p>
+        <div class="section-header">Let's Create Something Meaningful.</div>
+        <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
+        <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
+        <div class="cta-buttons">
+          <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
+          <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+        <p class="cta-email">bharvadnidhi11@gmail.com</p>
       </div>
     </section>
 
     <!-- NEXT PAGE -->
-    <section class="next">
-      <div class="container">
-        <a href="/contact/" class="next-page reveal">
-          <span class="next-title">Next: Contact</span>
-          <span class="next-desc">Get in touch — by email, GitHub, LinkedIn or résumé.</span>
-          <span class="next-arrow">→</span>
-        </a>
-      </div>
+    <section class="next-section">
+      <a href="/contact/" class="next-page">Next: Contact →</a>
     </section>
   </main>
 
-  <!-- FOOTER:START -->
-  <footer>
+  <footer class="footer">
     <div class="container">
       <div class="footer-wordmark" aria-hidden="true">Nidhi Bharvad</div>
       <div class="footer-grid">
@@ -261,71 +665,5 @@
       </div>
     </div>
   </footer>
-  <!-- FOOTER:END -->
-
-  
-
-    <span class="bf bf-1"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-2"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-3"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-4"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-  </div>
-  
 </body>
 </html>

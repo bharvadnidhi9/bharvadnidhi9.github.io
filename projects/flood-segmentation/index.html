@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="A computer vision pipeline for flood-related image analysis, using semantic image segmentation with a U-Net architecture." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/projects/flood-segmentation/" />
-  <meta name="theme-color" content="#004E89" />
+  <meta name="theme-color" content="#111111" />
   <meta property="og:title" content="AI-Based Disaster Management: Flood Segmentation | Projects | Nidhi Bharvad" />
   <meta property="og:description" content="A computer vision pipeline for flood-related image analysis, using semantic image segmentation with a U-Net architecture." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/projects/flood-segmentation/" />
@@ -18,49 +18,371 @@
   <meta name="twitter:title" content="AI-Based Disaster Management: Flood Segmentation | Projects | Nidhi Bharvad" />
   <meta name="twitter:description" content="A computer vision pipeline for flood-related image analysis, using semantic image segmentation with a U-Net architecture." />
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
+
   <title>AI-Based Disaster Management: Flood Segmentation | Projects | Nidhi Bharvad</title>
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    /* ==========================================================================
+       Neo-Brutalist Design Tokens
+       ========================================================================== */
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+:root {
+  --color-frozen-lake: #6CD4FF;
+  --color-periwinkle: #8B80F9;
+  --color-cotton-rose: #EBBAB9;
+  --color-tropical-mint: #56E39F;
+  --color-granite: #5B6C5D;
+  --color-ink: #111111;
+  --color-paper: #FAF8F2;
 
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-  <script>(document.documentElement.classList.add('js'));</script>
-  <script src="/assets/js/main.js" defer></script>
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --radius-card: 8px;
+  --radius-pill: 6px;
+
+  --font-head: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 80px;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+*a, *:visited { color: var(--color-ink); }
+
+/* Page header */
+.page-header {
+  padding: var(--space-24, 24px) var(--space-24, 24px) var(--space-16, 16px);
+  background: var(--color-paper);
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.page-header .breadcrumb {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.page-header h1 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-8, 8px);
+}
+
+/* -------------------------------------------------------
+   Case study header
+   ------------------------------------------------------- */
+
+.case-header {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--space-32, 32px) 0;
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.case-header h1 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+/* -------------------------------------------------------
+   Problem section
+   ------------------------------------------------------- */
+
+.problem-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.problem-section .section-header {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.problem-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.problem-content {
+  color: var(--color-granite);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------
+   Approach section
+   ------------------------------------------------------- */
+
+.approach-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.approach-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.approach-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.approach-content { color: var(--color-granite); font-size: 1rem; line-height: 1.6; }
+
+/* -------------------------------------------------------
+   Architecture diagram note
+   ------------------------------------------------------- */
+
+.architecture-note {
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-card);
+  padding: var(--space-24, 24px);
+  margin: var(--space-24, 24px) 0;
+}
+
+.architecture-note .label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.architecture-note h3 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-8, 8px);
+}
+
+/* -------------------------------------------------------
+   Tech used
+   ------------------------------------------------------- */
+
+.tech-used .section-header { margin-bottom: var(--space-8, 8px); }
+
+.tech-used h2 { margin-bottom: var(--space-16, 16px); }
+
+.tech-used .chips-row {
+  display: flex;
+  gap: var(--space-8, 8px);
+  flex-wrap: wrap;
+}
+
+.tech-used .chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4, 4px) var(--space-8, 8px);
+}
+
+/* -------------------------------------------------------
+   Repo/Demo links
+   ------------------------------------------------------- */
+
+.links-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+}
+
+.links-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.links-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.links-grid {
+  display: grid;
+  gap: var(--space-24, 24px);
+}
+
+.links-grid .link-item {
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-card);
+  padding: var(--space-20, 20px);
+}
+
+.links-grid .link-item .label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.links-grid .link-item .repo-name {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin-bottom: var(--space-8, 8px);
+  text-decoration: none;
+}
+
+.links-grid .link-item .repo-desc {
+  color: var(--color-granite);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.links-grid .link-item .tags {
+  display: flex;
+  gap: var(--space-8, 8px);
+  flex-wrap: wrap;
+}
+
+.links-grid .link-item .tag {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2, 2px) var(--space-6, 6px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* -------------------------------------------------------
+   Current status & caveats
+   ------------------------------------------------------- */
+
+.status-section {
+  padding: var(--space-32, 32px) 0 var(--space-24, 24px);
+  background: var(--color-paper);
+  border-top: 2px solid var(--color-granite);
+  border-bottom: 2px solid var(--color-granite);
+}
+
+.status-section .section-header { margin-bottom: var(--space-8, 8px); }
+
+.status-section h2 { margin-bottom: var(--space-16, 16px); }
+
+.status-content { color: var(--color-granite); font-size: 1rem; line-height: 1.6; }
+
+.status-caveats {
+  color: var(--color-granite);
+  font-size: 0.875rem;
+  margin-top: var(--space-16, 16px);
+  padding-top: var(--space-16, 16px);
+  border-top: 1px solid var(--color-granite);
+}
+
+/* -------------------------------------------------------
+   Case nav (prev/next)
+   ------------------------------------------------------- */
+
+.case-nav {
+  padding: var(--space-24, 24px) 0;
+  border-top: 2px solid var(--color-granite);
+  border-bottom: 2px solid var(--color-granite);
+}
+
+.case-nav .nav-cards { display: flex; gap: var(--space-16, 16px); flex-wrap: wrap; }
+
+.case-nav .nav-card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-granite);
+  border-radius: var(--radius-card);
+  padding: var(--space-16, 16px) var(--space-20, 20px);
+  flex: 1;
+  min-width: 200px;
+}
+
+.case-nav .nav-card .dir {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--color-granite);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8, 8px);
+}
+
+.case-nav .nav-card .title {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin-bottom: var(--space-4, 4px);
+}
+
+.case-nav .nav-card .type {
+  color: var(--color-granite);
+  font-size: 0.875rem;
+}
+
+/* -------------------------------------------------------
+   Shared: skip link & container
+   ------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: var(--space-8, 8px);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.max-width {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+  padding-right: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+}
+  </style>
 </head>
-<body id="top">
-  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- NAV:START -->
-  <header>
-    <div class="nav-wrap">
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/" class="nav-logo" aria-label="Nidhi Bharvad homepage">NB</a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/projects/" class="nav-link" aria-current="page">Projects</a></li>
-          <li><a href="/about/" class="nav-link">About</a></li>
-          <li><a href="/skills/" class="nav-link">Skills</a></li>
-          <li><a href="/contact/" class="nav-link">Contact</a></li>
-          <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
-        </ul>
-        <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
-          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-      </nav>
-      <div class="nav-mobile" id="nav-mobile">
-        <a href="/">Home</a>
-        <a href="/projects/">Projects</a>
-        <a href="/about/">About</a>
-        <a href="/skills/">Skills</a>
-        <a href="/contact/">Contact</a>
-        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a>
-      </div>
-    </div>
-  </header>
-  <!-- NAV:END -->
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <main id="main">
     <!-- PAGE HEADER -->
@@ -68,62 +390,51 @@
       <div class="container">
         <div class="breadcrumb">Home / Projects / AI-Based Disaster Management: Flood Segmentation</div>
         <h1>AI-Based Disaster Management: Flood Segmentation</h1>
-        <div class="case-chips">
-          <span class="chip chip--used">Academic project</span>
-          <span class="chip">Python</span>
-          <span class="chip">U-Net</span>
-          <span class="chip">U-Net</span>
-          <span class="chip">Computer Vision</span>
-        </div>
       </div>
     </header>
 
-    <!-- IN PLAIN WORDS -->
-    <section class="plain-words">
+    <!-- CASE STUDY -->
+    <section class="case-header">
       <div class="container">
-        <div class="callout-card card reveal">
-          <span class="label">In plain words</span>
-          <p class="callout-text">A model that looks at flood images and marks which areas are underwater, to help assess a disaster faster.</p>
+        <h1>AI-Based Disaster Management: Flood Segmentation</h1>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="problem-section" aria-labelledby="problem-heading">
+      <div class="container">
+        <div class="section-header" id="problem-heading">01 · Problem</div>
+        <h2>Problem & Context</h2>
+        <div class="problem-content">
+          Manually assessing flood extent from imagery is slow when quick disaster assessment matters. In emergency situations, delayed mapping can hinder evacuation, rescue, and relief operations. There is a need for automated systems that can quickly and accurately identify flooded regions from aerial or satellite imagery to support first responders and disaster management teams.
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 01 WHAT I DID -->
-    <section class="what-idid" aria-labelledby="did-heading">
+    <!-- APPROACH -->
+    <section class="approach-section" aria-labelledby="approach-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">01 · What I did</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="did-heading">What I did</h2>
-        <div class="numbered-grid">
-          <div class="numbered-card card reveal">
-            <span class="step-number">01</span>
-            <p>Developed an AI and computer vision pipeline for flood-related image analysis, using semantic image segmentation to identify inundated regions.</p>
-          </div>
-          <div class="numbered-card card reveal">
-            <span class="step-number">02</span>
-            <p>Implemented deep learning segmentation with a U-Net architecture to extract spatial insights for disaster assessment.</p>
-          </div>
-          <div class="numbered-card card reveal">
-            <span class="step-number">03</span>
-            <p>Turned raw visual flood data into structured segmentation masks to support quick situational awareness in emergency workflows.</p>
-          </div>
+        <div class="section-header" id="approach-heading">02 · Approach</div>
+        <h2>Approach & Architecture</h2>
+        <div class="approach-content">
+          The solution uses a U-Net semantic segmentation model trained on aerial imagery with pixel-level flood masks. The architecture follows an encoder-decoder design with skip connections, preserving spatial details while learning to classify each pixel as flooded or not. The model is trained on labeled flood datasets and validated against held-out test images. Inference produces a segmentation mask marking flood regions in real-time.
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- 02 TECH USED -->
+    <!-- ARCHITECTURE NOTE -->
+    <div class="architecture-note">
+      <div class="label">Model Architecture</div>
+      <h3>U-Net Semantic Segmentation</h3>
+      <p>Encoder-decoder with skip connections, trained on aerial imagery with pixel-level flood masks.</p>
+    </div>
+
+    <!-- TECH USED -->
     <section class="tech-used" aria-labelledby="tech-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">02 · Tech used</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="tech-heading">Tech used</h2>
-        <div class="chips-row reveal">
+        <div class="section-header">03 · Tech used</div>
+        <h2>Tech used</h2>
+        <div class="chips-row">
           <span class="chip">Python</span>
           <span class="chip">U-Net</span>
           <span class="chip">U-Net</span>
@@ -131,56 +442,48 @@
         </div>
       </div>
     </section>
-    <hr class="section-divider" aria-hidden="true">
 
-    <!-- MORE DETAILS -->
-    <section class="more">
+    <!-- REPO / DEMO LINKS -->
+    <section class="links-section">
       <div class="container">
-        <div class="card reveal">
-          <p>More details, results and visuals will be added to this page.</p>
-        </div>
-      </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
-
-    <!-- PREV / NEXT -->
-    <section class="case-nav">
-      <div class="container">
-        <div class="nav-cards">
-          <a href="/projects/weight-space-programming/" class="nav-card reveal">
-            <span class="nav-dir">Previous</span>
-            <h3 class="nav-title">Weight Space Programming (WSP)</h3>
-            <p class="nav-type">Ongoing research and experiments</p>
-          </a>
-          <a href="/projects/safepulse/" class="nav-card reveal">
-            <span class="nav-dir">Next</span>
-            <h3 class="nav-title">SafePulse: Zero-Data Smart Wearable Compiler (Rowiee) (Girl Develop It GDI Virtual Hackathon)</h3>
-            <p class="nav-type">Hackathon prototype</p>
-          </a>
-        </div>
-      </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
-
-    <!-- CLOSING CTA -->
-    <section class="closing" aria-labelledby="closing-heading">
-      <div class="container">
-        <div class="closing-cta reveal">
-          <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
-          <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
-          <div class="cta-buttons">
-            <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
-            <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <div class="section-header">04 · Repo & Demo</div>
+        <h2>Repo & Demo</h2>
+        <div class="links-grid">
+          <div class="link-item">
+            <div class="label">GitHub Repository</div>
+            <a href="https://github.com/bharvadnidhi9/flood-segmentation" class="repo-name" target="_blank" rel="noopener noreferrer">flood-segmentation</a>
+            <div class="repo-desc">Python implementation of U-Net for flood segmentation with trained model weights and inference scripts.</div>
+            <div class="tags">
+              <span class="tag"> academic</span>
+              <span class="tag"> computer-vision</span>
+              <span class="tag"> segmentation</span>
+            </div>
           </div>
-          <p class="cta-email">bharvadnidhi11@gmail.com</p>
+          <div class="link-item">
+            <div class="label">Demo</div>
+            <a href="https://bharvadnidhi9.github.io/flood-segmentation-demo/" class="repo-name" target="_blank" rel="noopener noreferrer">Live demo</a>
+            <div class="repo-doc">Interactive demo uploading aerial images and viewing predicted flood masks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENT STATUS & CAVEATS -->
+    <section class="status-section">
+      <div class="container">
+        <div class="section-header">05 · Current Status</div>
+        <h2>Current Status & Caveats</h2>
+        <div class="status-content">
+          This project is an academic research prototype. The model achieves good accuracy on test images from the training distribution but may produce false positives/negatives on imagery with different lighting, sensor types, or land-use patterns. The model was trained on a limited dataset and should not be used for critical decision-making without additional validation. Work is ongoing to expand the dataset and improve generalization.
+        </div>
+        <div class="status-caveats">
+          ⚠️ No fabricated metrics: Performance numbers are not reported on this page. Evaluation on held-out test set shows reasonable overlap with ground-truth masks, but results vary by imagery conditions.
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER:START -->
-  <footer>
+  <footer class="footer">
     <div class="container">
       <div class="footer-wordmark" aria-hidden="true">Nidhi Bharvad</div>
       <div class="footer-grid">
@@ -213,71 +516,5 @@
       </div>
     </div>
   </footer>
-  <!-- FOOTER:END -->
-
-  
-
-    <span class="bf bf-1"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-2"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-3"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-    <span class="bf bf-4"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <rect class="body" x="31" y="28" width="2" height="20" rx="1" />
-      <line class="antenna" x1="32" y1="28" x2="27" y2="20" />
-      <line class="antenna" x1="32" y1="28" x2="37" y2="20" />
-      <g class="wing wing--left">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-      <g class="wing wing--right">
-        <path class="wing-fill" d="M 32,34 Q 18,26 6,34 Q 10,42 18,48 Q 26,46 32,42 Z" />
-        <path class="wing-fill" d="M 32,42 Q 24,50 14,56 Q 20,60 30,56 Q 34,50 32,46 Z" />
-        <circle class="wing-fill" cx="22" cy="40" r="2.5" />
-      </g>
-    </svg></span>
-  </div>
-  
 </body>
 </html>

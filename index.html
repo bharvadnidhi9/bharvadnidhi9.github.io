@@ -5,424 +5,526 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <link rel="canonical" href="https://bharvadnidhi9.github.io/" />
-  <meta name="theme-color" content="#01161E" />
-  <meta property="og:title" content="Nidhi Bharvad — AI Developer Portfolio" />
+  <meta name="theme-color" content="#111111" />
+  <meta property="og:title" content="Nidhi Bharvad — AI/ML Developer Portfolio" />
   <meta property="og:description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <meta property="og:url" content="https://bharvadnidhi9.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Nidhi Bharvad" />
   <meta property="og:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nidhi Bharvad — AI Developer Portfolio" />
+  <meta name="twitter:title" content="Nidhi Bharvad — AI/ML Developer Portfolio" />
   <meta name="twitter:description" content="Nidhi Bharvad — Diploma in Computer Engineering student building vision and LLM-powered tools. Open to AI/ML internships and jobs." />
   <meta name="twitter:image" content="https://bharvadnidhi9.github.io/assets/og-image.svg" />
-  <title>Nidhi Bharvad — AI Developer Portfolio</title>
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <title>Nidhi Bharvad — AI/ML Developer Portfolio</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Neo-Brutalist Design Tokens
+       ========================================================================== */
 
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-  <script>(document.documentElement.classList.add('js'));</script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Nidhi Bharvad",
-      "url": "https://bharvadnidhi9.github.io",
-      "jobTitle": "Diploma in Computer Engineering student and Aspiring AI Engineer",
-      "sameAs": [
-        "https://github.com/bharvadnidhi9",
-        "https://www.linkedin.com/in/nidhi-bharvad-0520a1366"
-      ]
-    }
-  </script>
+:root {
+  --color-frozen-lake: #6CD4FF;
+  --color-periwinkle: #8B80F9;
+  --color-cotton-rose: #EBBAB9;
+  --color-tropical-mint: #56E39F;
+  --color-granite: #5B6C5D;
+  --color-ink: #111111;
+  --color-paper: #FAF8F2;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --radius-card: 8px;
+  --radius-pill: 6px;
+
+  --font-head: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 80px;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+/* -------------------------------------------------------
+   Neo-Brutalist: hard offset shadows, thick borders
+   ------------------------------------------------------- */
+
+*a, *: *visited { color: var(--color-ink); }
+
+/* Hero name with hard shadow */
+.hero-name {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-shadow:
+    3px 3px 0 var(--color-granite),
+    -1px -1px 0 var(--color-granite),
+    1px -1px 0 var(--color-granite),
+    -1px 1px 0 var(--color-granite);
+}
+
+/* Tagline */
+.hero-tagline {
+  font-size: 1.25rem;
+  color: var(--color-granite);
+  margin: --space-8 0 var space-16;
+}
+
+/ -------------------------------------------------------
+   Hero section
+   ------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding: var(--space-32) var(--space-24);
+  background: var(--color-paper);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(135deg, var(--color-frozen-lake) 0%, var(--color-periwinkle) 100%),
+    linear-gradient(135deg, var(--color-periwinkle) 0%, var(--color-frozen-lake) 100%);
+  background-size: 400% 400%;
+  animation: gradient-rotate 15s ease infinite;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: var(--radius-card);
+}
+
+@keyframes gradient-rotate {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-inner {
+  max-width: calc(var(--max-width) + var(--space-48));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-32);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* CTA buttons — Neo-Brutalist: thick borders, offset shadows */
+.btn {
+  display: inline-block;
+  padding: var(--space-10, 12px) var(--space-20, 20px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transition: background 0.15s, transform 0.08s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--color-granite);
+  transform: translateY(-2px);
+  border-color: var(--color-granite);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-frozen-lake);
+  outline-offset: 2px;
+}
+
+.btn--primary { --btn-bg: var(--color-ink); }
+.btn--secondary { --btn-bg: var(--color-granite); }
+
+/* Availability badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6, 6px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-frozen-lake);
+  background: var(--color-paper);
+  border: 2px solid var(--color-frozen-lake);
+  padding: var(--space-6, 6px) var(--space-12, 12px);
+  border-radius: var(--radius-pill);
+  margin-left: var(--space-16, 16px);
+}
+
+/* -------------------------------------------------------
+   Skills strip: dual-track horizontal auto-scrolling
+   ------------------------------------------------------- */
+
+.skills-strip {
+  --strip-speed: 30s;
+  overflow: hidden;
+  position: relative;
+}
+
+.skills-strip__track {
+  display: flex;
+  gap: var(--space-12, 12px);
+  padding: var(--space-8, 8px) 0;
+  animation: scroll-strip var(--strip-speed) linear infinite;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.skills-strip__track:hover .skills-strip__group,
+.skills-strip__track:focus-visible .skills-strip__group {
+  animation-play-state: paused;
+}
+
+.skills-strip__group {
+  display: flex;
+  gap: var(--space-12, 12px);
+  min-width: max-content;
+}
+
+.skills-strip__item {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  padding: var(--space-6, 6px) var(--space-12, 12px);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  /* duplicate for seamless loop */
+  flex-shrink: 0;
+}
+
+/* Duplicate group hidden, provides seamless loop */
+.skills-strip__group--hidden {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+}
+
+/* Reduced motion: static centered row */
+@media (prefers-reduced-motion: reduce) {
+  .skills-strip__track {
+    animation: none;
+  }
+  .skills-strip__group--hidden {
+    display: none;
+  }
+}
+
+@keyframes scroll-strip {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* -------------------------------------------------------
+   Featured project cards
+   ------------------------------------------------------- */
+
+.projects-intro {
+  margin: var(--space-32) 0;
+}
+
+.projects-intro h2 {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  color: var(--color-ink);
+  margin-bottom: var(--space-16, 16px);
+}
+
+/* STERN card — featured */
+.stern-card {
+  position: relative;
+  border: 3px solid var(--color-ink);
+  background: var(--color-paper);
+  overflow: hidden;
+  margin-bottom: var(--space-24, 24px);
+}
+
+.stern-card::before {
+  content: 'STERN';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-8, 8px) var(--space-12, 12px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-paper);
+  background: var(--color-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stern-card .card-body {
+  padding: var(--space-24, 24px);
+}
+
+.stern-card .card-title {
+  font-family: var(--font-head), Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--color-ink);
+  margin-bottom: var(--space-8, 8px);
+}
+
+.stern-card .card-meta {
+  color: var(--color-granite);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-16, 16px);
+}
+
+.stern-card .card-text {
+  color: var(--color-granite);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------
+   Compact footer (shared across pages)
+   ------------------------------------------------------- */
+
+.footer {
+  padding: var(--space-24, 24px) var(--space-24, 24px) var(--space-16, 16px);
+  color: var(--color-granite);
+  font-size: 0.875rem;
+  border-top: 3px solid var(--color-ink);
+}
+
+.footer a {
+  color: var(--color-frozen-lake);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--color-frozen-lake);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------
+   Shared: skip link
+   ------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: var(--space-8, 8px);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* -------------------------------------------------------
+   max-width container
+   ------------------------------------------------------- */
+
+.max-width {
+  max-width: calc(var(--max-width, 1200px) + var(--space-48));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+  padding-right: calc((100% - (var(--max-width, 1200px) + var(--space-48))) / 2);
+}
+  </style>
 </head>
 
-<body class="home-page" id="top">
+<body>
   <a href="#main" class="skip-link">Skip to content</a>
-
-  <!-- NAV:START -->
-  <header>
-    <div class="nav-wrap">
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/" class="nav-logo" aria-label="Nidhi Bharvad homepage">NB</a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/" class="nav-link" aria-current="page">Home</a></li>
-          <li><a href="/projects/" class="nav-link">Projects</a></li>
-          <li><a href="/about/" class="nav-link">About</a></li>
-          <li><a href="/skills/" class="nav-link">Skills</a></li>
-          <li><a href="/contact/" class="nav-link">Contact</a></li>
-          <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
-        </ul>
-        <button class="menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
-          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-      </nav>
-      <div class="nav-mobile" id="nav-mobile">
-        <a href="/">Home</a>
-        <a href="/projects/">Projects</a>
-        <a href="/about/">About</a>
-        <a href="/skills/">Skills</a>
-        <a href="/contact/">Contact</a>
-        <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a>
-      </div>
-    </div>
-  </header>
-  <!-- NAV:END -->
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div>
           <h1 id="hero-heading" class="hero-name">Nidhi Bharvad</h1>
           <p class="hero-tagline">I build vision and LLM-powered tools.</p>
           <p class="hero-tagline-secondary">Open to AI/ML internships and roles</p>
-          <div class="hero-ctas">
-            <a href="/projects/" class="btn btn--primary">Explore My Work</a>
-            <a href="/contact/" class="btn btn--secondary">Get in touch</a>
-            <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="btn btn--primary" target="_blank" rel="noopener noreferrer" download>Download Resume</a>
-          </div>
-          <div class="hero-chips">
-            <span class="chip">INSPIRE Award</span>
-            <span class="chip">Girl Develop It Virtual Hackathon</span>
-            <span class="chip">Diploma in Computer Engineering</span>
+          <a href="/contact/" class="btn btn--secondary">Get in touch</a>
+          <a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" class="btn btn--primary" target="_blank" rel="noopener noreferrer" download>Download Resume</a>
+          <span class="badge">Available for internships & jobs</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 440 300" role="img" aria-label="Illustrative semantic segmentation map of an aerial tile with flood regions highlighted" xmlns="http://www.w3.org/2000/svg">
+            <title>Segmentation map — illustrative</title>
+            <desc>An aerial tile split down the middle: left shows muted aerial photography (fields, river, roads, settlement), right shows the corresponding semantic segmentation mask with sage flood regions, plum built-up areas, gray-green vegetation and mint roads.</desc>
+            <defs>
+              <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EAF7F0" />
+                <stop offset="100%" stop-color="#C9EDDC" />
+              </linearGradient>
+              <clipPath id="hero-left"><rect x="4" y="4" width="212" height="292" rx="10" /></clipPath>
+              <clipPath id="hero-right"><rect x="224" y="4" width="212" height="292" rx="10" /></clipPath>
+            </defs>
+            <rect x="4" y="4" width="432" height="292" rx="10" fill="url(#tileGrad)" stroke="#89B6A5" stroke-width="2" />
+            <path d="M 220 4 L 220 300" fill="none" stroke="#89B6A5" stroke-width="2" stroke-dasharray="6 4" />
+
+            <!-- Left: aerial view (muted, natural-style map) -->
+            <g clip-path="url(#hero-left)">
+              <path d="M 10,270 Q 60,280 90,240 Q 120,200 160,170 Q 200,140 210,40" fill="none" stroke="#6A706E" stroke-width="9" stroke-linecap="round" />
+              <path d="M 4,150 L 216,150 M 100,4 L 100,300" fill="none" stroke="#82968C" stroke-width="2.5" opacity="0.7" />
+              <polygon points="30,40 100,30 110,80 40,90" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+              <polygon points="120,50 200,45 210,100 130,110" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+              <polygon points="40,140 150,130 160,190 50,200" fill="#EAF7F0" stroke="#82968C" stroke-width="1.5" />
+              <g fill="#4C3B4D">
+                <rect x="175" y="220" width="12" height="12" rx="2" />
+                <rect x="190" y="212" width="12" height="12" rx="2" />
+                <rect x="180" y="198" width="12" height="12" rx="2" />
+              </g>
+            </g>
+
+            <!-- Right: segmentation mask (flat class colors) -->
+            <g clip-path="url(#hero-right)">
+              <rect x="224" y="4" width="212" height="292" rx="10" fill="#82968C" fill-opacity="0.55" />
+              <path d="M 230,270 Q 280,280 310,240 Q 340,200 380,170 Q 420,140 430,40" fill="#89B6A5" fill-opacity="0.6" stroke="#89B6A5" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" />
+              <g fill="#4C3B4D">
+                <rect x="335" y="185" width="12" height="12" rx="2" aria-hidden="true" />
+                <rect x="350" y="178" width="12" height="12" rx="2" aria-hidden="true" />
+                <rect x="340" y="165" width="12" height="12" rx="2" aria-hidden="true" />
+                <rect x="355" y="160" width="12" height="12" rx="2" aria-hidden="true" />
+                <rect x="370" y="170" width="12" height="12" rx="2" aria-hidden="true" />
+              </g>
+              <path d="M 224,150 L 436,150 M 330,4 L 330,300" fill="none" stroke="#C9EDDC" stroke-width="2.5" opacity="0.8" aria-hidden="true" />
+            </g>
+
+            <text x="245" y="255" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">flood 0.93</text>
+            <text x="340" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#4C3B4D" font-weight="600" aria-hidden="true">built-up 0.88</text>
+          </svg>
+          <p class="art-caption">Illustrative semantic segmentation map of an aerial tile with flood regions highlighted.</p>
+          <div class="legend" aria-hidden="true">
+            <span><span class="legend-swatch" style="background:#89B6A5"></span>flood</span>
+            <span><span class="legend-swatch" style="background:#82968C"></span>vegetation</span>
+            <span><span class="legend-swatch" style="background:#4C3B4D"></span>built-up</span>
+            <span><span class="legend-swatch" style="background:#C9EDDC"></span>road</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS STRIP -->
-    <section class="skills-strip">
-      <div class="skills-strip__inner">
-        <div class="skills-strip__track">
-          <ul class="skills-strip__group">
-            <li class="skills-strip__item">Python</li>
-            <li class="skills-strip__item">Machine Learning</li>
-            <li class="skills-strip__item">Computer Vision</li>
-            <li class="skills-strip__item">Deep Learning</li>
-            <li class="skills-strip__item">Generative AI</li>
-            <li class="skills-strip__item">Agentic AI</li>
-            <li class="skills-strip__item">Prompt Engineering</li>
-            <li class="skills-strip__item">Context Engineering</li>
-            <li class="skills-strip__item">U-Net</li>
-            <li class="skills-strip__item">U-Net</li>
-            <li class="skills-strip__item">Model Context Protocol</li>
-          </ul>
-          <ul class="skills-strip__group aria-hidden="true">
-            <li class="skills-strip__item">Python</li>
-            <li class="skills-strip__item">Machine Learning</li>
-            <li class="skills-strip__item">Computer Vision</li>
-            <li class="skills-strip__item">Deep Learning</li>
-            <li class="skills-strip__item">Generative AI</li>
-            <li class="skills-strip__item">Agentic AI</li>
-            <li class="skills-strip__item">Prompt Engineering</li>
-            <li class="skills-strip__item">Context Engineering</li>
-            <li class="skills-strip__item">U-Net</li>
-            <li class="skills-strip__item">U-Net</li>
-            <li class="skills-strip__item">Model Context Protocol</li>
-          </ul>
+    <section class="skills-strip" aria-label="Skills" role="region">
+      <div class="skills-strip__track" role="marquee">
+        <div class="skills-strip__group">
+          <span class="skills-strip__item">Python</span>
+          <span class="skills-strip__item">Machine Learning</span>
+          <span class="skills-strip__item">Computer Vision</span>
+          <span class="skills-strip__item">Deep Learning</span>
+          <span class="skills-strip__item">Generative AI</span>
+          <span class="skills-strip__item">Agentic AI</span>
+          <span class="skills-strip__item">Prompt Engineering</span>
+          <span class="skills-strip__item">Context Engineering</span>
+          <span class="skills-strip__item">U-Net</span>
+          <span class="skills-strip__item">Model Context Protocol</span>
+        </div>
+        <div class="skills-strip__group skills-strip__group--hidden" aria-hidden="true">
+          <span class="skills-strip__item">Python</span>
+          <span class="skills-strip__item">Machine Learning</span>
+          <span class="skills-strip__item">Computer Vision</span>
+          <span class="skills-strip__item">Deep Learning</span>
+          <span class="skills-strip__item">Generative AI</span>
+          <span class="skills-strip__item">Agentic AI</span>
+          <span class="skills-strip__item">Prompt Engineering</span>
+          <span class="skills-strip__item">Context Engineering</span>
+          <span class="skills-strip__item">U-Net</span>
+          <span class="skills-strip__item">Model Context Protocol</span>
         </div>
       </div>
     </section>
 
-    <!-- WHO I AM -->
-    <section class="whoami">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">01 · Who I am</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="whoami-heading">Who I am</h2>
-        <div class="whoami-grid">
-          <div class="whoami-text reveal">
-            <p>Nidhi Bharvad is a <strong>Diploma in Computer Engineering student</strong> focused on AI, machine learning, and software development. She builds vision and LLM-powered tools and is open to AI/ML internships and jobs.</p>
-            <p>"I'm working towards becoming an AI Engineer with strong foundations in Computer Science and practical experience in developing intelligent applications."</p>
-            <a href="/about/" class="btn btn--secondary">More about me</a>
-          </div>
-          <div class="facts-card card reveal">
-            <div class="fact-row">
-              <span class="label">Education</span>
-              <span class="fact-value">Diploma in Computer Engineering</span>
-            </div>
-            <div class="fact-row">
-              <span class="label">Focus</span>
-              <span class="fact-value">AI/ML, Computer Vision, Generative and Agentic AI</span>
-            </div>
-            <div class="fact-row">
-              <span class="label">Experience</span>
-              <span class="fact-value">Self-driven machine learning practice since 2024</span>
-            </div>
-            <div class="fact-row">
-              <span class="label">Recognition</span>
-              <span class="fact-value">INSPIRE Award</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
-
-    <!-- 01 WHO I AM -->
-    <section class="whoami" aria-labelledby="whoami-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">01 · Who I am</span>
-          <span class="section-line"></span>
-        </div>
-        <h2 id="whoami-heading">Who I am</h2>
-        <div class="whoami-grid">
-          <div class="whoami-text reveal">
-            <p>Nidhi Bharvad is a <strong>Diploma in Computer Engineering student</strong> focused on AI, machine learning, and software development. She builds vision and LLM-powered tools and is open to AI/ML internships and jobs.</p>
-            <p>"I'm working towards becoming an AI Engineer with strong foundations in Computer Science and practical experience in developing intelligent applications."</p>
-            <a href="/about/" class="btn btn--secondary">More about me</a>
-          </div>
-          <div class="facts-card card reveal">
-            <div class="fact-row">
-              <span class="label">Education</span>
-              <span class="fact-value">Diploma in Computer Engineering</span>
-            </div>
-            <div class="fact-row">
-              <span class="label">Focus</span>
-              <span class="fact-value">AI/ML, Computer Vision, Generative and Agentic AI</span>
-            </div>
-            <div class="fact-row">
-              <span class="label">Experience</span>
-              <span class="fact-value">Self-driven machine learning practice since 2024</span>
-            </div>
-            <div class="fact-row">
-              <span class="label">Recognition</span>
-              <span class="fact-value">INSPIRE Award</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- PROJECTS & CASE STUDIES -->
+    <section class="projects-intro">
+      <h2>Featured work</h2>
+      <p>Selected projects and case studies</p>
     </section>
 
-    <!-- 02 WHAT I'M INTO -->
-    <section class="into" aria-labelledby="into-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">02 · What I'm into</span>
-          <span class="section-line"></span>
-        </h2>
-        <h2 id="into-heading">What I'm into</h2>
-        <div class="interest-grid">
-          <div class="interest-row reveal">
-            <div class="interest-number">01</div>
-            <div class="interest-body">
-              <h3 class="row-title">Artificial Intelligence and Machine Learning</h3>
-              <p class="row-line">Understanding how intelligent systems learn and make decisions.</p>
-              <div class="interest-chips"><span class="chip">AI</span><span class="chip">ML</span></div>
-            </div>
-          </div>
-          <div class="interest-row reveal">
-            <div class="interest-number">02</div>
-            <div class="interest-body">
-              <h3 class="row-title">Computer Vision and Deep Learning</h3>
-              <p class="row-line">Teaching models to read images, from flood maps to segmentation masks.</p>
-              <div class="interest-chips"><span class="chip">U-Net</span></div>
-            </div>
-          </div>
-          <div class="interest-row reveal">
-            <div class="interest-number">03</div>
-            <div class="interest-body">
-              <h3 class="row-title">Generative AI and Large Language Models</h3>
-              <p class="row-line">Using prompt and context engineering to build structured, interactive applications.</p>
-              <div class="interest-chips"><span class="chip">LLMs</span><span class="chip">Prompting</span></div>
-            </div>
-          </div>
-          <div class="interest-row reveal">
-            <div class="interest-number">04</div>
-            <div class="interest-body">
-              <h3 class="row-title">Agentic AI and Emerging Technologies</h3>
-              <p class="row-line">Exploring how AI systems can plan, use tools and work toward goals.</p>
-              <div class="interest-chips"><span class="chip">Agents</span><span class="chip">MCP</span></div>
-            </div>
-          </div>
-        </div>
+    <!-- STERN featured card -->
+    <article class="stern-card">
+      <div class="card-body">
+        <h3 class="card-title">AI-Based Disaster Management: Flood Segmentation</h3>
+        <div class="card-meta">Academic project · Computer Vision · U-Net</div>
+        <p class="card-text">A computer vision project that finds flooded regions in images using semantic segmentation. The model outputs masks marking flood regions to help assess disaster extent quickly. Trained on aerial imagery with labeled flood masks.</p>
+        <a href="/projects/flood-segmentation/" class="btn btn--secondary">Read case study →</a>
       </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
+    </article>
 
-    <!-- 03 SELECTED WORK -->
-    <section class="selected-work" aria-labelledby="work-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">03 · Selected work</span>
-          <span class="section-line"></span>
+    <!-- Other projects row -->
+    <section class="projects-grid">
+      <article class="card">
+        <div class="card-body">
+          <h3 class="card-title">SafePulse: Zero-Data Smart Wearable Compiler (Rowiee)</h3>
+          <div class="card-meta">Prototype · Python · LLM · Streamlit</div>
+          <p class="card-text">An experimental women's-safety prototype that turns plain-English safety rules into neural-network logic using an LLM. Exploring whether safety behavior can be specified in plain language instead of trained from large labeled datasets.</p>
+          <a href="/projects/safepulse/" class="btn btn--secondary">Read case study →</a>
         </div>
-        <h2 id="work-heading">Selected work</h2>
-        <div class="work-grid">
-          <div class="work-row">
-            <div class="work-number-panel card">
-              <span class="work-number">01</span>
-              <span class="chip chip--used">Academic project</span>
-            </div>
-            <div class="work-body">
-              <a href="/projects/flood-segmentation/" class="work-title">AI-Based Disaster Management: Flood Segmentation</a>
-              <p class="work-plain">A model that looks at flood images and marks which areas are underwater, to help assess a disaster faster.</p>
-              <div class="work-tech"><span class="chip">Python</span><span class="chip">U-Net</span><span class="chip">Computer Vision</span></div>
-              <a href="/projects/flood-segmentation/" class="btn btn--secondary">Read case study</a>
-            </div>
-          </div>
-          <div class="work-row">
-            <div class="work-number-panel card">
-              <span class="work-number">02</span>
-              <span class="chip chip--used">Hackathon prototype</span>
-            </div>
-            <div class="work-body">
-              <a href="/projects/safepulse/" class="work-title">SafePulse: Zero-Data Smart Wearable Compiler (Rowiee)</a>
-              <p class="work-plain">A women's-safety wearable prototype where safety rules written in plain English are turned into logic the device can follow.</p>
-              <div class="work-tech"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">NLP</span><span class="chip">Streamlit</span></div>
-              <a href="/projects/safepulse/" class="btn btn--secondary">Read case study</a>
-            </div>
-          </div>
-          <div class="work-row">
-            <div class="work-number-panel card">
-              <span class="work-number">03</span>
-              <span class="chip chip--exploring">Ongoing research and experiments</span>
-            </div>
-            <div class="work-body">
-              <a href="/projects/weight-space-programming/" class="work-title">Weight Space Programming (WSP)</a>
-              <p class="work-plain">Research into directly editing and programming the weights of a neural network, documented so others can reproduce it.</p>
-              <div class="work-tech"><span class="chip">Python</span><span class="chip">Neural Networks</span><span class="chip">Experimental AI</span></div>
-              <a href="/projects/weight-space-programming/" class="btn btn--secondary">Read case study</a>
-            </div>
-          </div>
-        </div>
-        <p style="margin-top: var(--space-24); text-align: center;"><a href="/projects/" class="btn btn--secondary">All projects</a></p>
-      </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
+      </article>
 
-    <!-- 04 RECOGNITION -->
-    <section class="recognition" aria-labelledby="rec-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">04 · Recognition</span>
-          <span class="section-line"></span>
+      <article class="card">
+        <div class="card-body">
+          <h3 class="card-title">Weight Space Programming (WSP)</h3>
+          <div class="card-meta">Experimental · Python · Neural Networks</div>
+          <p class="card-text">Research into directly editing and programming the weights of a neural network, documented so others can reproduce it. Explores whether a network's behavior can be specified by manipulating its weights instead of only training it.</p>
+          <a href="/projects/weight-space-programming/" class="btn btn--secondary">Read case study →</a>
         </div>
-        <h2 id="rec-heading">Recognition</h2>
-        <div class="recognition-grid">
-          <div class="rec-card card reveal">
-            <span class="rec-year">2026</span>
-            <h3 class="rec-title">INSPIRE Award hackathon</h3>
-            <p class="rec-line">Prototyped SafePulse, a zero-data smart wearable compiler for women's safety, using LLM-based logic generation and simulated wearable sensor inputs.</p>
-          </div>
-          <div class="rec-card card reveal">
-            <span class="rec-year">2026 · Google Cloud</h3>
-            <h3 class="rec-title">Google Cloud Generative AI Leader Track</h3>
-            <p class="rec-line">Completed hands-on labs and guided learning modules on generative AI concepts, large language models and prompt-driven problem solving.</p>
-          </div>
-        </div>
-        <p style="margin-top: var(--space-24); text-align: center;"><a href="/about/#achievements" class="btn btn--secondary">See my journey</a></p>
-      </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
-
-    <!-- 05 JOURNEY -->
-    <section class="journey" aria-labelledby="journey-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">05 · Journey</span>
-          <span class="section-line"></span>
-        </h2>
-        <h2 id="journey-heading">Journey</h2>
-        <div class="timeline">
-          <div class="timeline-entry reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card card">
-              <span class="timeline-label">2024</span>
-              <h3 class="timeline-title">Where it started</h3>
-              <p class="timeline-text">Began a Diploma in Computer Engineering and started self-driven machine learning practice with Python, Pandas, NumPy and Scikit-learn.</p>
-            </div>
-          </div>
-          <div class="timeline-entry reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card card">
-              <span class="timeline-label">Growing</span>
-              <h3 class="timeline-title">Computer vision and deep learning</h3>
-              <p class="timeline-text">Explored semantic image segmentation with U-Net, applied to flood-related image analysis.</p>
-            </div>
-          </div>
-          <div class="timeline-entry reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card card">
-              <span class="timeline-label">2026</span>
-              <h3 class="timeline-title">Recognition</h3>
-              <p class="timeline-text">Prototyped SafePulse and received the INSPIRE Award, and completed the Google Cloud Generative AI Leader Track.</p>
-            </div>
-          </div>
-          <div class="timeline-entry reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card card">
-              <span class="timeline-label">Next</span>
-              <h3 class="timeline-title">Keep building</h3>
-              <p class="timeline-text">Continuing research and projects in AI/ML, computer vision, generative AI and agentic AI, including the ongoing Weight Space Programming work.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <hr class="section-divider" aria-hidden="true">
-
-    <!-- CLOSING CTA -->
-    <section class="closing" aria-labelledby="closing-heading">
-      <div class="container">
-        <div class="closing-cta reveal">
-          <h2 id="closing-heading">Let's Create Something Meaningful.</h2>
-          <p class="cta-intro">I'm always interested in connecting with people who enjoy technology, building projects, exchanging ideas, and exploring what's next.</p>
-          <div class="cta-buttons">
-            <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary" data-copy-email>Copy email</a>
-            <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-          <p class="cta-email">bharvadnidhi11@gmail.com</p>
-        </div>
-      </div>
+      </article>
     </section>
   </main>
 
-  <!-- FOOTER:START -->
-  <footer>
-    <div class="container">
-      <div class="footer-wordmark" aria-hidden="true">Nidhi Bharvad</div>
-      <div class="footer-grid">
-        <div class="footer-col footer-col-1">
-          <a href="/" class="footer-logo" aria-label="Nidhi Bharvad homepage">NB</a>
-          <a href="/" class="footer-name">Nidhi Bharvad</a>
-          <p>Computer Engineering student exploring AI, machine learning and computer vision.</p>
-        </div>
-        <div class="footer-col footer-col-2">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/projects/">Projects</a></li>
-            <li><a href="/skills/">Skills</a></li>
-            <li><a href="/about/">About</a></li>
-            <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col footer-col-3">
-          <ul>
-            <li><a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" aria-label="Nidhi Bharvad on GitHub">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" aria-label="Nidhi Bharvad on LinkedIn">LinkedIn</a></li>
-            <li><a href="mailto:bharvadnidhi11@gmail.com">bharvadnidhi11@gmail.com</a></li>
-            <li><a href="/assets/resume/Nidhi-Bharvad-Resume.pdf" target="_blank" rel="noopener noreferrer" download>Resume</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-copy">&copy; Nidhi Bharvad</p>
-        <a href="#top" class="back-to-top">Back to top</a>
-      </div>
+  <footer class="footer">
+    <div class="max-width">
+      <p>&copy; <span id="year"></span> Nidhi Bharvad</p>
+      <p>Available for <a href="/contact/">internships and jobs</a> | <a href="/projects/">View all projects</a></p>
     </div>
   </footer>
-  <!-- FOOTER:END -->
 </body>
 </html>
