@@ -1,0 +1,26 @@
+---
+type alias ProjectRowProps = {
+  number: number;
+  title: string;
+  oneLiner: string;
+  problem: string;
+  built: string;
+  tech: string[];
+  statusChip: string;
+}
+---
+<div class="project-row">
+  <div class="number-panel">{{number}}</div>
+  <div class="project-body">
+    <h3 class="project-title">{{title}}</h3>
+    <p class="project-one-liner">{{oneLiner}}</p>
+    <div class="problem"><p>{{problem}}</p></div>
+    <div class="built"><p>{{built}}</p></div>
+    <div class="tech-chips">
+      {{#tech}}
+      <span class="chip tech">{{.}}</span>
+      {{/tech}}
+    </div>
+    <div class="status">{{statusChip}}</div>
+  </div>
+</div>

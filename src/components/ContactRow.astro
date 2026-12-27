@@ -1,0 +1,13 @@
+---
+type alias ContactRowProps = {
+  icon: string;
+  label: string;
+  value: string;
+  action?: 'mailto' | 'download';
+}
+---
+<div class="contact-row">
+  <span class="icon">{{icon}}</span>
+  <span class="label">{{label}}</span>
+  <span class="value">{{value}}</span>
+</div>

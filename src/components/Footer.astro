@@ -1,0 +1,28 @@
+---
+type alias FooterLink = { 
+  label: string; 
+  href: string; 
+  external?: boolean; 
+}
+---
+<footer class="bg-[var(--bark-deep)] text-[var(--paper)] py-12">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="font-fraunces text-lg mb-4">Nidhi Bharvad</h3>
+        <p class="text-opacity-60">Diploma in Computer Engineering student exploring AI, machine learning and computer vision.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4">Pages</h4>
+        <ul class="space-y-2">
+          {{#footerLinks}}
+          <li><a href="{href}" class="hover:text-[var(--espresso)]">{label}</a></li>
+          {{/footerLinks}}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-opacity-50 border-[var(--silver)]">
+      <p class="text-sm copyright">© {{ year }} Nidhi Bharvad</p>
+    </div>
+  </div>
+</footer>

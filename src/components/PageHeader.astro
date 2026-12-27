@@ -1,0 +1,13 @@
+---
+type alias PageHeaderProps = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+---
+<div class="page-header mb-12">
+  <p class="mb-2 text-[10px] font-medium uppercase tracking-wider taupe">{{eyebrow}}</h1>
+  <h1 class="text-4xl font-bold espresso">{{title}}</h1>
+  <p class="mt-2 text-opacity-60">{{subtitle}}</p>
+  <hr class="my-6 border-t border-[var(--silver)] border-opacity-50">
+</div>

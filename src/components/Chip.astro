@@ -1,0 +1,12 @@
+---
+type alias ChipProps = {
+  variant?: 'tech' | 'status';
+  disabled?: boolean;
+}
+---
+<span 
+  class="inline-flex items-center rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-wider"
+  {{#if disabled}}aria-disabled="true"{{/if}}
+>
+  {{text}}
+</span>

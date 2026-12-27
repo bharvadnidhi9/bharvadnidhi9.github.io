@@ -1,0 +1,16 @@
+---
+type alias ClosingBandProps = {
+  showResume?: boolean;
+  resumeFile?: string;
+  base?: string;
+}
+---
+<div class="closing-band py-12 bg-[var(--bark-deep)]">
+  <div class="container">
+    <p class="text-[var(--paper)] mb-4">Open to AI/ML internships and jobs.</p>
+    {{#if showResume}}
+    <a href="{base}assets/resume/{resumeFile}" class="btn btn-primary w-full mb-4" download>{resumeFile || 'Resume'}</a>
+    {{/if}}
+    <a href="/contact/" class="btn btn-tertiary w-full">Get in touch</a>
+  </div>
+</div>
