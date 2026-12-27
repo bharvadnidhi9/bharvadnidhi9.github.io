@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/main.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,weight@0,400;0,700;1,400;1,700&family=Instrument+Sans:ital,0@400;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+  </head>
+  <body class="font-body antialiased">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/skills/">Skills</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          {{#if showResume}}
+          <li><a href="/assets/resume/{resumeFile}" class="btn btn-resume" download>{resumeFile || 'Resume'}</a></li>
+          {{/if}}
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {{ content }}
+    </main>
+    <footer>
+      <div class="footer-content">
+        <span class="footer-name">Nidhi Bharvad</span>
+        <span class="footer-tagline">Diploma in Computer Engineering student exploring AI, machine learning and computer vision.</span>
+        <ul class="footer-links">
+          {{#if email}}<li><a href="mailto:{email}" class="footer-link">{email}</a></li>{{/if}}
+          {{#if githubUser}}<li><a href="{base}https://github.com/{githubUser}" class="footer-link" rel="noopener noreferrer">GitHub</a></li>{{/if}}
+          {{#if linkedinHandle}}<li><a href="https://linkedin.com/{linkedinHandle}" class="footer-link" rel="noopener noreferrer">LinkedIn</a></li>{{/if}}</li>{{/if}}
+        </ul>
+        <a href="#top" class="back-to-top">Back to top</a>
+        <p class="copyright">© {{ year }} Nidhi Bharvad</p>
+      </div>
+    </footer>
+    {{ scripts }}
+  </body>
+</html>
