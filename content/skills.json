@@ -1,0 +1,29 @@
+{
+  "skillsGroups": [
+    {
+      "name": "Programming Languages",
+      "skills": ["Python", "C", "Rust", "Java"]
+    },
+    {
+      "name": "Machine Learning",
+      "skills": ["Supervised Learning", "NLP (text classification, TF-IDF)"]
+    },
+    {
+      "name": "Deep Learning",
+      "skills": ["Neural Networks", "U-Net"]
+    },
+    {
+      "name": "Generative AI",
+      "skills": ["LLMs", "Prompt Engineering", "Context Engineering"]
+    },
+    {
+      "name": "Computer Vision",
+      "skills": ["Image Segmentation"]
+    },
+    {
+      "name": "Currently Exploring",
+      "skills": ["RAG", "Agentic AI", "MCP (Model Context Protocol)"]
+    }
+  ],
+  "note": "Grouped by how I actually use them. No proficiency percentages."
+}

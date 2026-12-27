@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "title": "Rowiee: Personal AI Teacher and Adaptive Learning System",
+      "oneLiner": "A personal AI learning companion that teaches through structured lessons, quizzes, revision, adaptive learning and weekly challenges.",
+      "problem": "Self-learners rarely get one system that plans what to study, checks understanding, and adjusts revision to how they are doing.",
+      "built": "curriculum and syllabus management; structured lessons; quizzes with assessment and evaluation; adaptive learning and revision; a Challenge of the Week; a web app (Web V1).",
+      "tech": ["Python", "FastAPI", "SQLAlchemy", "Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+      "statusChip": "Web V1 · in progress",
+      "statusText": "Web V1 is implemented. The AI teacher runs through a provider layer that has been verified with an offline fallback. Do not claim live LLM integration or production deployment.",
+      "repoUrl": ""
+    },
+    {
+      "title": "SafePulse: Zero-Data Smart Wearable Compiler",
+      "oneLiner": "An experimental women's-safety project that explores translating plain-English safety rules into neural-network logic through an LLM-based approach.",
+      "problem": "Exploring whether safety behaviour can be written in plain language instead of trained from large labelled datasets.",
+      "built": "natural-language safety rule interpretation; a rule-to-weight generation concept; a prototype workflow that needs no large labelled training dataset; simulated wearable inputs (heart rate, accelerometer values); an interactive Streamlit demonstration.",
+      "tech": ["Python", "LLMs", "NLP", "Streamlit"],
+      "statusChip": "Prototype",
+      "statusText": "a prototype, not a deployed wearable device. Recognition: INSPIRE Award, Girl Develop It Virtual Hackathon.",
+      "repoUrl": ""
+    },
+    {
+      "title": "AI-Based Disaster Management: Flood Segmentation",
+      "oneLiner": "An academic computer vision project that uses semantic image segmentation to identify flooded regions in images.",
+      "problem": "Assessing how far a flood has spread from images by hand is slow when quick disaster assessment matters.",
+      "built": "a U-Net semantic segmentation model that outputs masks marking flooded regions.",
+      "tech": ["Python", "Deep Learning", "U-Net", "Computer Vision"],
+      "statusChip": "Academic project",
+      "statusText": "No metrics, no backbone name.",
+      "repoUrl": ""
+    },
+    {
+      "title": "Weight Space Programming (WSP)",
+      "oneLiner": "An experimental exploration of programming and manipulating neural-network weights directly, with technical documentation and reproducible experiments.",
+      "problem": "Exploring whether a network's behaviour can be specified by editing its weights directly instead of only training it.",
+      "built": "experiments in direct weight manipulation and the resulting model behaviour; technical documentation.",
+      "tech": ["Python", "Neural Networks"],
+      "statusChip": "Experimental",
+      "statusText": "Experimental.",
+      "repoUrl": ""
+    }
+  ]
+}
