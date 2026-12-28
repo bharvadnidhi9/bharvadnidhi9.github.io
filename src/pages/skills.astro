@@ -1,43 +1,35 @@
-<h1>Skills</h1>
-<p class="role-line">Diploma in Computer Engineering student · Aspiring AI engineer</p>
+---
+import Base from '../layouts/Base.astro';
+import skillsData from '../data/skills.json';
+---
 
-<section class="section">
-<div class="grid-4">
-<div class="card">
-  <h3 class="card-title">Programming Languages</h3>
-  <div class="chips">
-<span class="chip">Python</span><span class="chip">C</span><span class="chip">Rust</span><span class="chip">Java</span>
-  </div>
-</div>
-<div class="card">
-  <h3 class="card-title">Machine Learning</h3>
-  <div class="chips">
-<span class="chip">Supervised Learning</span><span class="chip">NLP (text classification, TF-IDF)</span>
-  </div>
-</div>
-<div class="card">
-  <h3 class="card-title">Deep Learning</h3>
-  <div class="chips">
-<span class="chip">Neural Networks</span><span class="chip">U-Net</span>
-  </div>
-</div>
-<div class="card">
-  <h3 class="card-title">Generative AI</h3>
-  <div class="chips">
-<span class="chip">LLMs</span><span class="chip">Prompt Engineering</span><span class="chip">Context Engineering</span>
-  </div>
-</div>
-<div class="card">
-  <h3 class="card-title">Computer Vision</h3>
-  <div class="chips">
-<span class="chip">Image Segmentation</span>
-  </div>
-</div>
-<div class="card">
-  <h3 class="card-title">Currently Exploring</h3>
-  <div class="chips">
-<span class="chip">RAG</span><span class="chip">Agentic AI</span><span class="chip">MCP (Model Context Protocol)</span>
-  </div>
-</div>
-</div>
-</section>
+<Base title="Skills — Nidhi Bharvad" description="Programming, machine learning, deep learning, computer vision and generative AI skills.">
+  <section class="page-hero container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Skills and learning</p>
+    <h1>My toolkit<span>.</span></h1>
+    <p class="page-intro">A practical overview of the languages, concepts and tools I use or am currently exploring.</p>
+  </section>
+
+  <section class="section container page-section">
+    <div class="skills-grid">
+      {skillsData.skillsGroups.map((group, index) => (
+        <article class="skill-card">
+          <span class="skill-card-index">0{index + 1}</span>
+          <h2>{group.name}</h2>
+          <div class="chips">
+            {group.skills.map((skill) => <span class="chip">{skill}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="fine-print">{skillsData.note}</p>
+  </section>
+
+  <section class="closing-section">
+    <div class="container closing-inner">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Always learning</p>
+      <h2>Foundations first.<br /><span>Then depth.</span></h2>
+      <a href="/projects/" class="button button-primary">See my projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

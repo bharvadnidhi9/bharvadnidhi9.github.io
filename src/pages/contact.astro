@@ -1,12 +1,38 @@
-<h1>Contact</h1>
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
 
-<section class="section">
-<div class="card card--light">
-<div class="card-body">
-  <h2 class="card-title">Get in touch</h2>
-  <p>Email: <a href="mailto:bharvadnidhi11@gmail.com">bharvadnidhi11@gmail.com</a></p>
-  <p>GitHub: <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-  <p>LinkedIn: <a href="https://linkedin.com/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-</div>
-</div>
-</section>
+<Base title="Contact — Nidhi Bharvad" description="Contact Nidhi Bharvad about AI/ML internships, projects and opportunities.">
+  <section class="page-hero container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Contact</p>
+    <h1>Let's talk<span>.</span></h1>
+    <p class="page-intro">Open to AI/ML internships, meaningful projects and opportunities to learn from people building useful technology.</p>
+  </section>
+
+  <section class="section container contact-layout">
+    <div class="contact-copy">
+      <p class="eyebrow">Have an opportunity or idea?</p>
+      <h2>I'd like to<br /><span>hear about it.</span></h2>
+      <p>For internship opportunities, project discussions or collaboration, reach me through any of the channels below.</p>
+    </div>
+
+    <div class="contact-list">
+      <a class="contact-item" href={'mailto:' + site.email}>
+        <span class="contact-label">EMAIL</span>
+        <strong>{site.email}</strong>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-item" href={'https://github.com/' + site.githubUser} target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">GITHUB</span>
+        <strong>github.com/{site.githubUser}</strong>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-item" href={'https://www.linkedin.com/in/' + site.linkedinHandle} target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">LINKEDIN</span>
+        <strong>Connect professionally</strong>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</Base>

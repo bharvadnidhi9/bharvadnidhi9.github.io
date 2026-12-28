@@ -1,10 +1,46 @@
-<h1>About</h1>
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
 
-<section class="section">
-<div class="card card--light">
-<div class="card-body">
-  <h2 class="card-title">Who I am</h2>
-  <p>Nidhi Bharvad is a Diploma in Computer Engineering student focused on AI, machine learning, and software development. She builds vision and LLM-powered tools and is open to AI/ML internships and jobs.</p>
-</div>
-</div>
-</section>
+<Base title="About — Nidhi Bharvad" description={site.shortBio}>
+  <section class="page-hero container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> A little about me</p>
+    <h1>Curious by nature.<br /><span>Builder by practice.</span></h1>
+    <p class="page-intro">{site.shortBio}</p>
+  </section>
+
+  <section class="section container about-layout">
+    <div class="about-main">
+      <p class="eyebrow">01 / My direction</p>
+      <h2>Learning the fundamentals.<br />Building with purpose.</h2>
+      <p>{site.goalStatement}</p>
+      <p>My work sits at the intersection of computer science, machine learning and practical software. I learn by taking an idea, building a working version, testing its limits and improving it.</p>
+    </div>
+
+    <aside class="about-card">
+      <p class="eyebrow">At a glance</p>
+      <div class="detail-stat">
+        <span>EDUCATION</span>
+        <strong>Diploma in Computer Engineering</strong>
+      </div>
+      <div class="detail-stat">
+        <span>FOCUS</span>
+        <strong>AI · ML · Computer Vision · LLMs</strong>
+      </div>
+      <div class="detail-stat">
+        <span>BASED IN</span>
+        <strong>Ahmedabad, India</strong>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section container section-compact">
+    <p class="eyebrow"><span class="eyebrow-line"></span> What drives my work</p>
+    <div class="principle-grid">
+      <article><span>01</span><h3>Understand deeply</h3><p>Build strong foundations instead of depending on surface-level familiarity.</p></article>
+      <article><span>02</span><h3>Build practically</h3><p>Turn concepts into small, testable systems and learn from what breaks.</p></article>
+      <article><span>03</span><h3>Keep improving</h3><p>Document decisions, question assumptions and iterate on the result.</p></article>
+    </div>
+  </section>
+</Base>

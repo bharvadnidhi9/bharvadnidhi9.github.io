@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import projectsData from '../../data/projects.json';
+
+export function getStaticPaths() {
+  return projectsData.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const builtItems = project.built
+  .split(';')
+  .map((item) => item.trim())
+  .filter(Boolean);
+
+const recognition = project.slug === 'safepulse'
+  ? 'Recognition: INSPIRE Award, Girl Develop It Virtual Hackathon.'
+  : undefined;
+---
+
+<Base
+  title={project.title + ' — Nidhi Bharvad'}
+  description={project.oneLiner}
+>
+  <section class="page-hero container">
+    <a href="/projects/" class="back-link">← All projects</a>
+    <p class="eyebrow"><span class="eyebrow-line"></span> Project case study · {project.statusChip}</p>
+    <h1>{project.title}<span>.</span></h1>
+    <p class="page-intro">{project.oneLiner}</p>
+  </section>
+
+  <section class="section container detail-layout">
+    <div class="detail-main">
+      <div class="detail-block">
+        <p class="eyebrow">01 / The problem</p>
+        <h2>Why I explored this.</h2>
+        <p>{project.problem}</p>
+      </div>
+
+      <div class="detail-block">
+        <p class="eyebrow">02 / What I built</p>
+        <h2>From idea to implementation.</h2>
+        <ul class="detail-list">
+          {builtItems.map((item) => <li>{item}</li>)}
+        </ul>
+        {recognition && <p class="recognition-note">{recognition}</p>}
+      </div>
+
+      <div class="detail-block">
+        <p class="eyebrow">03 / Technology</p>
+        <h2>Tools and concepts.</h2>
+        <div class="chips">
+          {project.tech.map((item) => <span class="chip">{item}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail-aside">
+      <p class="eyebrow">Project snapshot</p>
+      <div class="detail-stat">
+        <span>STATUS</span>
+        <strong>{project.statusChip}</strong>
+      </div>
+      <div class="detail-stat">
+        <span>AREA</span>
+        <strong>{project.slug === 'flood-segmentation' ? 'Computer Vision' : project.slug === 'safepulse' ? 'Generative AI' : project.slug === 'rowiee' ? 'AI Learning Systems' : 'Neural Networks'}</strong>
+      </div>
+      <a href="/contact/" class="button button-secondary">Discuss this project <span aria-hidden="true">↗</span></a>
+    </aside>
+  </section>
+</Base>

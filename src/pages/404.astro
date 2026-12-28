@@ -1,18 +1,12 @@
-<h1>404</h1>
-<p>Page not found</p>
-<p>The page you're looking for doesn't exist.</p>
+---
+import Base from '../layouts/Base.astro';
+---
 
-<div class="ticker">
-<div class="ticker__track">
-<div class="ticker__group">
-<ul>
-<li>Projects</li>
-<li>Skills</li>
-<li>About</li>
-<li>Contact</li>
-</ul>
-</div>
-</div>
-</div>
-
-<a href="/" class="btn btn--primary">Go Home</a>
+<Base title="Page not found — Nidhi Bharvad" description="The requested page could not be found.">
+  <section class="not-found container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> 404 · Page not found</p>
+    <h1>This page took<br /><span>a wrong turn.</span></h1>
+    <p class="page-intro">The page may have moved or the link may be incorrect.</p>
+    <a href="/" class="button button-primary">Back to homepage <span aria-hidden="true">↗</span></a>
+  </section>
+</Base>

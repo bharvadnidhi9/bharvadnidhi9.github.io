@@ -1,1 +1,102 @@
-<h1>Nidhi Bharvad</h1>
+---
+import Base from '../layouts/Base.astro';
+import projectsData from '../data/projects.json';
+import skillsData from '../data/skills.json';
+import site from '../data/site.json';
+
+const projects = projectsData.projects;
+const skillGroups = skillsData.skillsGroups;
+---
+
+<Base
+  title="Nidhi Bharvad — AI/ML Portfolio"
+  description="Computer Engineering student building vision and LLM-powered tools. Explore projects in AI, machine learning, computer vision and generative AI."
+>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Computer Engineering · AI / ML</p>
+      <h1>Nidhi<br /><span>Bharvad.</span></h1>
+      <p class="hero-lead">{site.headline}</p>
+      <p class="availability"><span class="dot pulse"></span>{site.availability}</p>
+
+      <div class="hero-actions">
+        <a href="/projects/" class="button button-primary">Explore projects <span aria-hidden="true">↗</span></a>
+        <a href="/contact/" class="text-link">Get in touch <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <aside class="hero-aside" aria-label="Areas of focus">
+      <p class="aside-label">Current focus</p>
+      <div class="focus-list">
+        <div><span>01</span><p>Computer Vision</p></div>
+        <div><span>02</span><p>LLM Applications</p></div>
+        <div><span>03</span><p>Applied AI Systems</p></div>
+      </div>
+      <p class="aside-note">Learning by building, testing and refining real projects.</p>
+    </aside>
+
+    <div class="hero-index" aria-hidden="true">PORTFOLIO / 2026</div>
+  </section>
+
+  <section class="section container" aria-labelledby="projects-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Selected work</p>
+        <h2 id="projects-heading">Projects in progress<br />and in practice.</h2>
+      </div>
+      <a class="section-link" href="/projects/">All projects <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="project-grid">
+      {projects.map((project, index) => (
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-number">0{index + 1} / 04</span>
+            <span class="project-status">{project.statusChip}</span>
+          </div>
+          <div class:list={['project-art', 'project-art-' + (index + 1)]} aria-hidden="true">
+            <span class="art-mark">{['R', 'S', 'CV', 'W'][index]}</span>
+            <span class="art-caption">{['LEARNING SYSTEM', 'RULE → WEIGHT', 'IMAGE SEGMENTATION', 'WEIGHT SPACE'][index]}</span>
+          </div>
+          <div class="project-card-content">
+            <h3><a href={'/projects/' + project.slug + '/'}>{project.title}</a></h3>
+            <p>{project.oneLiner}</p>
+            <div class="chips">
+              {project.tech.slice(0, 4).map((item) => <span class="chip">{item}</span>)}
+            </div>
+            <a href={'/projects/' + project.slug + '/'} class="card-link">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-compact container" aria-labelledby="skills-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Toolkit</p>
+        <h2 id="skills-heading">What I work with.</h2>
+      </div>
+      <a class="section-link" href="/skills/">Explore skills <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="skill-overview">
+      {skillGroups.slice(0, 4).map((group) => (
+        <div class="skill-overview-row">
+          <h3>{group.name}</h3>
+          <div class="chips">
+            {group.skills.map((skill) => <span class="chip">{skill}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing-section">
+    <div class="container closing-inner">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Have something in mind?</p>
+      <h2>Let's build something<br /><span>useful.</span></h2>
+      <a href="/contact/" class="button button-primary">Contact me <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

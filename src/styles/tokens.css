@@ -1,20 +1,13 @@
 :root {
+  color-scheme: dark;
   --silver: #C4BBAF;
   --taupe: #A5978B;
   --bark: #5C4742;
   --clay: #8D5B4C;
   --espresso: #5A2A27;
-  --paper: #E6E2DD;
-  --paper-hi: #F2F0ED;
-  --ink: #321715;
-  --bark-deep: #392C29;
-  --clay-ink: #664237;
-}
-
-@media (prefers-color-scheme: dark) {
-  --paper: #1a1a1a;
+  --paper: #1A1A1A;
   --paper-hi: #252525;
-  --ink: #f0f0f0;
+  --ink: #F0F0F0;
   --bark-deep: #121212;
-  --clay-ink: #a07060;
+  --clay-ink: #A07060;
 }

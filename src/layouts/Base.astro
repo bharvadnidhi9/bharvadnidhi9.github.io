@@ -5,12 +5,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
 
-type NavItem = {
-  label: string;
-  href: string;
-  active?: boolean;
-};
-
 type FooterLink = {
   label: string;
   href: string;
@@ -22,9 +16,6 @@ type Props = {
   description?: string;
   canonical?: string;
   ogImage?: string;
-  showResume?: boolean;
-  resumeFile?: string;
-  navItems?: NavItem[];
   footerLinks?: FooterLink[];
 };
 
@@ -33,24 +24,12 @@ const {
   description = site.shortBio,
   canonical,
   ogImage,
-  showResume = false,
-  resumeFile = site.resumeFile,
-  navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Projects', href: '/projects/' },
-    { label: 'About', href: '/about/' },
-    { label: 'Skills', href: '/skills/' },
-    { label: 'Contact', href: '/contact/' },
-  ],
   footerLinks,
 } = Astro.props;
 
-const canonicalUrl = canonical ?? (
-  Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href
-);
-const socialImageUrl = ogImage ?? (
-  Astro.site ? new URL('/favicon.svg', Astro.site).toString() : '/favicon.svg'
-);
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const socialImageUrl = ogImage ?? new URL('/favicon.svg', Astro.site ?? Astro.url).toString();
+
 const links = footerLinks ?? [
   { label: 'Email', href: 'mailto:' + site.email },
   { label: 'GitHub', href: 'https://github.com/' + site.githubUser, external: true },
@@ -63,8 +42,10 @@ const links = footerLinks ?? [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#160f0e" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageUrl} />
@@ -78,13 +59,13 @@ const links = footerLinks ?? [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,weight@0,400;0,700;1,400;1,700&family=DM+Sans:ital,0@400;1,400;1,500;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="font-sans antialiased">
+  <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    <Header navItems={navItems} showResume={showResume} resumeFile={resumeFile} />
+    <Header />
     <main id="main">
       <slot />
     </main>

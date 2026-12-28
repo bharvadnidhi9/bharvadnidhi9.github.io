@@ -1,66 +1,42 @@
-<h1>Projects</h1>
-<p class="role-line">Diploma in Computer Engineering student · Aspiring AI engineer</p>
+---
+import Base from '../layouts/Base.astro';
+import projectsData from '../data/projects.json';
 
-<section class="section">
-<div class="grid-2">
-  <article class="card">
-<div class="media">
-  <div class="tag">Web V1 · in progress</div>
-</div>
-<div class="card-body">
-  <h3 class="card-title">Rowiee: Personal AI Teacher and Adaptive Learning System</h3>
-  <p class="card-lead">A personal AI learning companion that teaches through structured lessons, quizzes, revision, adaptive learning and weekly challenges.</p>
-  <div class="tech-chips chips">
-<span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">PostgreSQL</span>
-  </div>
-  <p class="status">Web V1 · in progress</p>
-  <a href="/projects/rowiee/" class="read-link btn btn--sm btn--primary">Read case study</a>
-</div>
-</article>
+const projects = projectsData.projects;
+---
 
-<article class="card">
-<div class="media">
-  <div class="tag">Prototype</div>
-</div>
-<div class="card-body">
-  <h3 class="card-title">SafePulse: Zero-Data Smart Wearable Compiler</h3>
-  <p class="card-lead">An experimental women's-safety project that explores translating plain-English safety rules into neural-network logic through an LLM-based approach.</p>
-  <div class="tech-chips chips">
-<span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">NLP</span><span class="chip">Streamlit</span>
-  </div>
-  <p class="status">Prototype</p>
-  <a href="/projects/safepulse/" class="read-link btn btn--sm btn--primary">Read case study</a>
-</div>
-</article>
+<Base
+  title="Projects — Nidhi Bharvad"
+  description="Selected AI, machine learning, computer vision and LLM projects by Nidhi Bharvad."
+>
+  <section class="page-hero container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Selected work</p>
+    <h1>Projects<span>.</span></h1>
+    <p class="page-intro">A collection of things I have built, explored and learned from across AI, machine learning and software development.</p>
+  </section>
 
-<article class="card">
-<div class="media">
-  <div class="tag">Academic project</div>
-</div>
-<div class="card-body">
-  <h3 class="card-title">AI-Based Disaster Management: Flood Segmentation</h3>
-  <p>An academic computer vision project that uses semantic image segmentation to identify flooded regions in images.</p>
-  <div class="tech-chips chips">
-<span class="chip">Python</span><span class="chip">Deep Learning</span><span class="chip">U-Net</span><span class="chip">Computer Vision</span>
-  </div>
-  <p class="status">Academic project</p>
-  <a href="/projects/disaster-management/" class="read-link btn btn--sm btn--primary">Read case study</a>
-</div>
-</article>
-
-<article class="card">
-<div class="media">
-  <div class="tag">Experimental</div>
-</div>
-<div class="card-body">
-  <h3 class="card-title">Weight Space Programming (WSP)</h3>
-  <p>An experimental exploration of programming and manipulating neural-network weights directly, with technical documentation and reproducible experiments.</p>
-  <div class="tech-chips chips">
-<span class="chip">Python</span><span class="chip">Neural Networks</span>
-  </div>
-  <p class="status">Experimental</p>
-  <a href="/projects/wsp/" class="read-link btn btn--sm btn--primary">Read case study</a>
-</div>
-</article>
-</div>
-</section>
+  <section class="section container page-section">
+    <div class="project-grid">
+      {projects.map((project, index) => (
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-number">0{index + 1} / 04</span>
+            <span class="project-status">{project.statusChip}</span>
+          </div>
+          <div class:list={['project-art', 'project-art-' + (index + 1)]} aria-hidden="true">
+            <span class="art-mark">{['R', 'S', 'CV', 'W'][index]}</span>
+            <span class="art-caption">{['LEARNING SYSTEM', 'RULE → WEIGHT', 'IMAGE SEGMENTATION', 'WEIGHT SPACE'][index]}</span>
+          </div>
+          <div class="project-card-content">
+            <h2><a href={'/projects/' + project.slug + '/'}>{project.title}</a></h2>
+            <p>{project.oneLiner}</p>
+            <div class="chips">
+              {project.tech.map((item) => <span class="chip">{item}</span>)}
+            </div>
+            <a href={'/projects/' + project.slug + '/'} class="card-link">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
