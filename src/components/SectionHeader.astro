@@ -1,15 +1,16 @@
 ---
-type alias SectionHeaderProps = {
+type Props = {
   eyebrow: string;
   title: string;
   subtitle?: string;
-}
+};
+
+const { eyebrow, title, subtitle } = Astro.props;
 ---
+
 <div class="mb-12">
-  <p class="mb-2 text-[10px] font-medium uppercase tracking-wider taupe">{{eyebrow}}</h1>
-  <h1 class="text-4xl font-bold espresso">{{title}}</h1>
-  {{#if subtitle}}
-  <p class="mt-2 text-opacity-60">{{subtitle}}</p>
-  {{/if}}
-  <hr class="my-6 border-t border-[var(--silver)] border-opacity-50">
-  </div>
+  <p class="mb-2 text-[10px] font-medium uppercase tracking-wider taupe">{eyebrow}</p>
+  <h2 class="text-4xl font-bold espresso">{title}</h2>
+  {subtitle && <p class="mt-2 text-opacity-60">{subtitle}</p>}
+  <hr class="my-6 border-t border-[var(--silver)] border-opacity-50" />
+</div>

@@ -1,13 +1,18 @@
 ---
-type alias ButtonProps = {
+type Props = {
   variant?: 'primary' | 'secondary' | 'tertiary';
   disabled?: boolean;
-}
+  type?: 'button' | 'submit' | 'reset';
+};
+
+const { variant = 'primary', disabled = false, type = 'button' } = Astro.props;
+const variantClass = variant === 'primary'
+  ? 'btn--primary'
+  : variant === 'secondary'
+    ? 'btn--secondary'
+    : 'btn--tertiary';
 ---
-<button 
-  class="px-4 py-2 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--clay-ink)] focus-visible:ring-offset-2"
-  {{#if disabled}}disabled{{/if}}
-  {{#if variant}}class="{{#if eq variant `primary`}}bg-[var(--espresso)] text-[var(--paper)] hover:bg-[var(--clay)]{{/if}}{{#if eq variant `secondary`}}hover:bg-[var(--paper-hi)]{{/if}}{{#if eq variant `tertiary`}}border border-[var(--espresso)] text-[var(--espresso)] hover:bg-[var(--paper-hi)]{{/if}}{{/if}}"
-  type="button">
-  {{text}}
+
+<button class:list={['btn', variantClass]} disabled={disabled} type={type}>
+  <slot />
 </button>

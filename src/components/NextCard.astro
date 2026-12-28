@@ -1,13 +1,19 @@
 ---
-type alias NextCardProps = {
+type Props = {
   title: string;
   href: string;
   label?: string;
-}
+};
+
+const { title, href, label = 'Read case study' } = Astro.props;
 ---
+
 <div class="next-card">
-  <a href="{{href}}" class="flex items-center gap-3">
-    <span class="">→</span>
-    <span>{{#if label}}{{label}}{{else}}Read case study{{/if}}</span>
+  <a href={href} class="flex items-center gap-3" aria-label={label + ': ' + title}>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span>
+      <span class="label">{label}</span>
+      <span class="title">{title}</span>
+    </span>
   </a>
 </div>

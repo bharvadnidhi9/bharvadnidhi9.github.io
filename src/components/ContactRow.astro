@@ -1,13 +1,27 @@
 ---
-type alias ContactRowProps = {
+type Props = {
   icon: string;
   label: string;
   value: string;
   action?: 'mailto' | 'download';
-}
+};
+
+const { icon, label, value, action } = Astro.props;
+const href = action === 'mailto'
+  ? 'mailto:' + value
+  : action === 'download'
+    ? value
+    : undefined;
 ---
+
 <div class="contact-row">
-  <span class="icon">{{icon}}</span>
-  <span class="label">{{label}}</span>
-  <span class="value">{{value}}</span>
+  <span class="icon" aria-hidden="true">{icon}</span>
+  <span class="label">{label}</span>
+  {href ? (
+    <a class="value" href={href} download={action === 'download' ? true : undefined}>
+      {value}
+    </a>
+  ) : (
+    <span class="value">{value}</span>
+  )}
 </div>
