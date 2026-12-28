@@ -1,16 +1,29 @@
 ---
-type alias ClosingBandProps = {
+type Props = {
   showResume?: boolean;
   resumeFile?: string;
   base?: string;
-}
+};
+
+const {
+  showResume = false,
+  resumeFile = 'Nidhi-Bharvad-Resume.pdf',
+  base = '/',
+} = Astro.props;
 ---
+
 <div class="closing-band py-12 bg-[var(--bark-deep)]">
   <div class="container">
     <p class="text-[var(--paper)] mb-4">Open to AI/ML internships and jobs.</p>
-    {{#if showResume}}
-    <a href="{base}assets/resume/{resumeFile}" class="btn btn-primary w-full mb-4" download>{resumeFile || 'Resume'}</a>
-    {{/if}}
-    <a href="/contact/" class="btn btn-tertiary w-full">Get in touch</a>
+    {showResume && (
+      <a
+        href={base + 'assets/resume/' + resumeFile}
+        class="btn btn--primary w-full mb-4"
+        download
+      >
+        {resumeFile.replace(/\.pdf$/i, '') || 'Resume'}
+      </a>
+    )}
+    <a href="/contact/" class="btn btn--secondary w-full">Get in touch</a>
   </div>
 </div>

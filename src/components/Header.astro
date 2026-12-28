@@ -1,68 +1,126 @@
 ---
-type alias NavItem = { 
-  label: string; 
-  href: string; 
-  active?: boolean; 
-}
+type NavItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+};
+
+type Props = {
+  navItems?: NavItem[];
+  showResume?: boolean;
+  resumeFile?: string;
+  base?: string;
+};
+
+const {
+  navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Skills', href: '/skills/' },
+    { label: 'Contact', href: '/contact/' },
+  ],
+  showResume = false,
+  resumeFile = 'Nidhi-Bharvad-Resume.pdf',
+  base = '/',
+} = Astro.props;
 ---
-<nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--paper-hi)] border-b border-[var(--silver)] backdrop-blur-sm border-opacity-50">
+
+<nav
+  class="fixed top-0 left-0 right-0 z-50 bg-[var(--paper-hi)] border-b border-[var(--silver)] backdrop-blur-sm border-opacity-50"
+  aria-label="Main navigation"
+>
   <div class="container flex items-center justify-between h-16">
     <a href="/" class="font-fraunces text-2xl font-bold tracking-wider espresso">NB</a>
-    <button 
-      id="menuBtn" 
+
+    <button
+      id="menuBtn"
       class="md:hidden p-2"
+      type="button"
       aria-label="Open menu"
       aria-expanded="false"
-      aria-controls="navLinks"
+      aria-controls="mobileMenu"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
-    <ul id="navLinks" class="hidden md:flex items-center gap-8">
-      {{#navItems}}
-      <li>
-        <a 
-          href="{href}" 
-          class="{{#if active}}active{{/if}} font-medium"
-          aria-current="{{#if active}}page{{/if}}"
-        >{label}</a>
-      </li>
-      {{/navItems}}
+
+    <ul class="hidden md:flex items-center gap-8">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['font-medium', item.active && 'active']}
+            aria-current={item.active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
-</div>
 
-<!-- Mobile menu overlay -->
-<div id="mobileMenu" class="fixed inset-0 bg-[var(--bark-deep)] z-40 hidden">
-  <div class="container h-full flex flex-col pt-20">
-    <button 
-      id="closeMenu" 
-      class="absolute top-4 right-4 p-2"
-      aria-label="Close menu"
-    >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="18" x2="18" y2="6"></line>
-      </svg>
-    </button>
-    <ul class="flex-1 flex flex-col gap-6">
-      {{#navItems}}
-      <li>
-        <a 
-          href="{href}" 
-          class="font-medium text-lg"
-          {{#if active}}aria-current="page"{{/if}}
-        >{label}</a>
-      </li>
-      {{/navItems}}
-    </ul>
-    <div class="mt-auto">
-      {{#if showResume}}
-      <a href="{base}assets/resume/{resumeFile}" class="btn btn-resume w-full" download>{resumeFile || 'Resume'}</a>
-      {{/if}}
+  <div id="mobileMenu" class="fixed inset-0 bg-[var(--bark-deep)] z-40 hidden" aria-hidden="true">
+    <div class="container h-full flex flex-col pt-20">
+      <button
+        id="closeMenu"
+        class="absolute top-4 right-4 p-2"
+        type="button"
+        aria-label="Close menu"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="flex-1 flex flex-col gap-6">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="font-medium text-lg"
+              aria-current={item.active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {showResume && (
+        <div class="mt-auto">
+          <a
+            href={base + 'assets/resume/' + resumeFile}
+            class="btn btn-resume w-full"
+            download
+          >
+            Download resume
+          </a>
+        </div>
+      )}
     </div>
   </div>
-</div>
+</nav>
+
+<script>
+  const menuButton = document.getElementById('menuBtn');
+  const closeButton = document.getElementById('closeMenu');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  const setMenuOpen = (open: boolean) => {
+    mobileMenu?.classList.toggle('hidden', !open);
+    mobileMenu?.setAttribute('aria-hidden', String(!open));
+    menuButton?.setAttribute('aria-expanded', String(open));
+  };
+
+  menuButton?.addEventListener('click', () => setMenuOpen(true));
+  closeButton?.addEventListener('click', () => setMenuOpen(false));
+
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

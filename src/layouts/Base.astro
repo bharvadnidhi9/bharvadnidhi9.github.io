@@ -1,61 +1,93 @@
 ---
-title: {{ title }}
-layout: ../../layouts/Base.astro
--->
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+type NavItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+};
+
+type FooterLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+type Props = {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  showResume?: boolean;
+  resumeFile?: string;
+  navItems?: NavItem[];
+  footerLinks?: FooterLink[];
+};
+
+const {
+  title = site.name + ' | AI/ML Portfolio',
+  description = site.shortBio,
+  canonical,
+  ogImage,
+  showResume = false,
+  resumeFile = site.resumeFile,
+  navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Skills', href: '/skills/' },
+    { label: 'Contact', href: '/contact/' },
+  ],
+  footerLinks,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? (
+  Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href
+);
+const socialImageUrl = ogImage ?? (
+  Astro.site ? new URL('/favicon.svg', Astro.site).toString() : '/favicon.svg'
+);
+const links = footerLinks ?? [
+  { label: 'Email', href: 'mailto:' + site.email },
+  { label: 'GitHub', href: 'https://github.com/' + site.githubUser, external: true },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/' + site.linkedinHandle, external: true },
+];
+---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="/css/main.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,weight@0,400;0,700;1,400;1,700&family=DM+Sans:ital,0@400;1,400;1,500;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-    <title>{{ title }}</title>
-    <meta name="description" content="{{ description }}">
-    <link rel="canonical" href="{{ canonical }}">
-    <meta property="og:title" content="{{ ogTitle }}"/>
-    <meta property="og:description" content="{{ ogDescription }}"/>
-    <meta property="og:image" content="{{ ogImage }}"/>
-    <meta property="og:url" content="{{ canonical }}"/>
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ ogTitle }}"/>
-    <meta name="twitter:description" content="{{ ogDescription }}"/>
-    <meta name="twitter:image" content="{{ ogImage }}"/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,weight@0,400;0,700;1,400;1,700&family=DM+Sans:ital,0@400;1,400;1,500;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="font-sans antialiased">
     <a href="#main" class="skip-link">Skip to main content</a>
-    <header>
-      <nav>
-        <ul class="nav-list">
-          <li><a href="/">Home</a></li>
-          <li><a href="/projects/">Projects</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/skills/">Skills</a></li>
-          <li><a href="/experience/">Experience</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          {{#if showResume}}
-          <li><a href="/assets/resume/{resumeFile}" class="btn btn-resume" download>{resumeFile || 'Resume'}</a></li>
-          {{/if}}
-        </ul>
-      </nav>
-    </header>
+    <Header navItems={navItems} showResume={showResume} resumeFile={resumeFile} />
     <main id="main">
-      {{ content }}
+      <slot />
     </main>
-    <footer>
-      <div class="footer-content">
-        <span class="footer-name">Nidhi Bharvad</span>
-        <span class="footer-tagline">Diploma in Computer Engineering student exploring AI, machine learning and computer vision.</span>
-        <ul class="footer-links">
-          {{#if email}}<li><a href="mailto:{email}" class="footer-link">{email}</a></li>{{/if}}
-          {{#if githubUser}}<li><a href="{base}https://github.com/{githubUser}" class="footer-link" rel="noopener noreferrer">GitHub</a></li>{{/if}}
-          {{#if linkedinHandle}}<li><a href="https://linkedin.com/{linkedinHandle}" class="footer-link" rel="noopener noreferrer">LinkedIn</a></li>{{/if}}</li>{{/if}}
-        </ul>
-        <a href="#top" class="back-to-top">Back to top</a>
-        <p class="copyright">© {{ year }} Nidhi Bharvad</p>
-      </div>
-    </footer>
+    <Footer footerLinks={links} />
   </body>
 </html>

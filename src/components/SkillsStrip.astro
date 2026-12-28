@@ -1,38 +1,54 @@
 ---
-type alias SkillsStripProps = {
-  groups: any[];
-  showResume?: boolean;
-  resumeFile?: string;
-  base?: string;
-}
+type SkillGroup = {
+  name: string;
+  skills: string[];
+};
+
+type Props = {
+  groups: SkillGroup[];
+};
+
+const { groups = [] } = Astro.props;
 ---
+
 <div class="skills-strip py-12 bg-[var(--silver)]">
-  {{#groups}}
-  <div class="skills-row {{#if @first}}row1{{else}}row2{{/if}}" role="group" aria-label="{{name}} skills">
-    <div class="skills-track" style="animation: scroll-{@key} 60s linear infinite">
-      {{#skills}}
-      <span class="pill">{{.}}</span>
-      {{/skills}}
+  {groups.map((group, index) => (
+    <div
+      class:list={['skills-row', index % 2 === 0 ? 'row1' : 'row2']}
+      role="group"
+      aria-label={group.name + ' skills'}
+    >
+      <div class="skills-track">
+        {[...group.skills, ...group.skills].map((skill) => (
+          <span class="pill">{skill}</span>
+        ))}
+      </div>
     </div>
-  </div>
-  {{/groups}}
+  ))}
 </div>
 
 <style>
-  @keyframes scroll-row1 { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @keyframes scroll-row2 { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-  
+  @keyframes scroll-row1 {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scroll-row2 {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
   .skills-strip .row1 .skills-track {
     display: flex;
     animation: scroll-row1 60s linear infinite;
   }
-  
+
   .skills-strip .row2 .skills-track {
     display: flex;
     animation: scroll-row2 55s linear infinite;
     direction: rtl;
   }
-  
+
   .skills-strip .pill {
     flex: 0 0 auto;
     background: var(--paper-hi);
@@ -44,16 +60,17 @@ type alias SkillsStripProps = {
     font-size: 13px;
     text-transform: uppercase;
   }
-  
+
   .skills-strip .row2 .pill {
     direction: ltr;
   }
-  
+
   @media (prefers-reduced-motion: reduce) {
     .skills-strip .row1 .skills-track,
     .skills-strip .row2 .skills-track {
       animation: none;
     }
+
     .skills-strip .pill {
       display: inline-block;
     }
