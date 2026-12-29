@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafePulse — Zero-Data Smart Wearable Compiler | Nidhi Bharvad</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--left">
+          <a href="/" class="nav__link" aria-label="Home">NB</a>
+        </li>
+        <li class="nav__item">
+          <a href="/" class="nav__link">Home</a>
+        </li>
+        <li class="nav__item">
+          <a href="/projects/" class="nav__link">Projects</a>
+        </li>
+        <li class="nav__item">
+          <a href="/about/" class="nav__link">About</a>
+        </li>
+        <li class="nav__item">
+          <a href="/skills/" class="nav__link">Skills</a>
+        </li>
+        <li class="nav__item">
+          <a href="/contact/" class="nav__link">Contact</a>
+        </li>
+      </ul>
+      <a href="/resume/" class="nav__resume" style="display: none">Resume</a>
+      <button class="nav__menu-btn" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <section class="section section--narrow" aria-label="Project case study">
+      <div class="sec-head">
+        <span class="sec-title">SafePulse — Zero-Data Smart Wearable Compiler</span>
+      </div>
+      <div class="grid-2">
+        <div class="media">
+          <svg viewBox="0 0 400 300" role="img" aria-label="SafePulse illustration">
+            <title>SafePulse — Zero-Data Smart Wearable Compiler illustration</title>
+            <rect width="400" height="300" fill="#111B2D" />
+            <path
+              d="M200 50 Q200 150 300 200 Q200 250 100 200 Q200 150 200 50 Z"
+              fill="#49D6C8"
+            />
+            <path
+              d="M200 100 Q250 150 300 100 Q250 50 200 0 Q150 50 100 100 Q150 150 200 100 Z"
+              fill="#9B8CFF"
+            />
+            <rect x="190" y="90" width="20" height "20" fill="#F4F7FA" rx="3" />
+            <rect x="290" y="90" width="20" height="20" fill="#F4F7FA" rx="3" />
+          </svg>
+        </div>
+        <div class="card">
+          <h2 class="card-title">About SafePulse</h2>
+          <dl class="dl-horizontal">
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Problem</dt>
+              <dd class="dl-horizontal__desc">
+                Women's safety devices often require existing sensor data or training
+                data that may not be available. There is a need to explore how
+                safety rules can be translated into neural-network logic without
+                requiring extensive training data or hardware deployments.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Zero-training-data concept</dt>
+              <dd class="dl-horizontal__desc">
+                The core idea is to explore how natural-language safety rules can
+                be interpreted and translated into neural-network weight patterns
+                using an LLM-based approach, without requiring traditional
+                model training on labeled safety data.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Rule interpretation</dt>
+              <dd class="dl-horizontal__desc">
+                Safety rules expressed in plain English are fed into an LLM, which
+                extracts structural constraints and logical relationships. These
+                are then mapped to patterns in neural-network weight space that
+                encode the safety criteria.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Weight-generation concept</dt>
+              <dd class="dl-horizontal__desc">
+                The LLM generates weight initializations or modifications that
+                embody the safety rules. These weight patterns can be inspected
+                and validated for logical consistency with the original rules.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Simulated wearable input</dt>
+              <dd class="dl-horizontal__desc">
+                A simple input pipeline simulates wearable sensor data patterns,
+                feeding them through the rule-encoded neural network to observe
+                safety rule activation and flag violations.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Prototype workflow</dt>
+              <dd class="dl-horizontal__desc">
+                1. Define safety rules in natural language. 2. Feed rules into
+                LLM for structural extraction. 3. Map extracted structures to
+                neural-network weight patterns. 4. Test weight patterns against
+                simulated inputs. 5. Iterate based on observed behavior.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Technical limitations</dt>
+              <dd class="dl-horizontal__desc">
+                This is an experimental concept prototype. No production-wearable
+                device exists. The LLM-based rule-to-weight translation has not
+                been validated for real-world correctness. Zero training data
+                means no ground-truth evaluation can be performed. This should
+                not be called a deployed wearable device.
+              </dd>
+            </div>
+          </dl>
+          <a
+            href="https://github.com/bharvadnidhi9/Rowiee"
+            class="btn btn--primary btn--block"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Related Work
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" aria-label="Footer">
+      <div class="footer__inner">
+        <p class="footer__copyright">© 2026 Nidhi Bharvad. All rights reserved.</p>
+        <ul class="footer__links">
+          <li>
+            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:bharvadnidhi11@gmail.com" class="footer__link">Email</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

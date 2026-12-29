@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rowiee — Personal AI Teacher | Nidhi Bharvad</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--left">
+          <a href="/" class="nav__link" aria-label="Home">NB</a>
+        </li>
+        <li class="nav__item">
+          <a href="/" class="nav__link">Home</a>
+        </li>
+        <li class="nav__item">
+          <a href="/projects/" class="nav__link">Projects</a>
+        </li>
+        <li class="nav__item">
+          <a href="/about/" class="nav__link">About</a>
+        </li>
+        <li class="nav__item">
+          <a href="/skills/" class="nav__link">Skills</a>
+        </li>
+        <li class="nav__item">
+          <a href="/contact/" class="nav__link">Contact</a>
+        </li>
+      </ul>
+      <a href="/resume/" class="nav__resume" style="display: none">Resume</a>
+      <button class="nav__menu-btn" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <section class="section section--narrow" aria-label="Project case study">
+      <div class="sec-head">
+        <span class="sec-title">Rowiee — Personal AI Teacher</span>
+      </div>
+      <div class="grid-2">
+        <div class="media">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Rowiee illustration">
+            <title>Rowiee — Personal AI Teacher illustration</title>
+            <rect width="400" height="300" fill="#111B2D" />
+            <path
+              d="M50 150 Q100 50 150 150 Q200 250 250 150 Q300 50 350 150 Q200 200 150 150 Q100 100 50 150 Z"
+              fill="#49D6C8"
+            />
+            <path
+              d="M100 80 Q150 40 200 80 Q250 60 300 80 Q250 100 200 120 Q150 100 100 80 Z"
+              fill="#9B8CFF"
+            />
+            <circle cx="150" cy="120" r="8" fill="#F4F7FA" />
+            <circle cx="200" cy="120" r="8" fill="#F4F7FA" />
+            <path d="M150 130 L200 130" stroke="#A7B1C2" stroke-width="1" />
+          </svg>
+        </div>
+        <div class="card">
+          <h2 class="card-title">About Rowiee</h2>
+          <dl class="dl-horizontal">
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Problem being addressed</dt>
+              <dd class="dl-horizontal__desc">
+                Learners struggle with fragmented study resources and lack structured
+                pathways for consistent progress. There is no unified platform that
+                guides them from lesson intake through test revision in one
+                coherent workflow.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Learning workflow</dt>
+              <dd class="dl-horizontal__desc">
+                The platform structures learning into four stages: Lessons → Tests →
+                Revision → Weekly challenges. Each stage feeds into the next,
+                creating a continuous loop of learn-test-revise-challenge that
+                reinforces retention and builds confidence over time.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Main features</dt>
+              <dd class="dl-horizontal__desc">
+                Structured lesson library with progress tracking; adaptive quizzes
+                that adjust difficulty based on performance; revision sessions that
+                surface previously missed concepts; weekly challenge cycles with
+                leaderboards and rewards; AI-generated practice questions tailored
+                to individual learning gaps.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Frontend</dt>
+              <dd class="dl-horizontal__desc">
+                Next.js with React, TypeScript, and Tailwind CSS for a responsive
+                and interactive user interface.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Backend</dt>
+              <dd class="dl-horizontal__desc">
+                FastAPI service serving as the API layer, handling authentication,
+                request validation, and AI orchestration.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Database</dt>
+              <dd class="dl-horizontal__desc">
+                PostgreSQL for relational data storage — users, lessons, progress,
+                test results, and challenge completions.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">AI integration architecture</dt>
+              <dd class="dl-horizontal__desc">
+                LLM-powered question generation and adaptive difficulty adjustment.
+                The system uses context engineering to tailor prompts based on
+                user performance history and current learning objectives. No
+                production-ready live LLM integration is claimed.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Current implementation status</dt>
+              <dd class="dl-horizontal__desc">
+                Web V1 — In progress. Core lesson and test functionality
+                implemented. Revision system and weekly challenges under
+                development. LLM integration planned for future phases.
+              </dd>
+            </div>
+          </dl>
+          <a href="https://github.com/bharvadnidhi9/Rowiee" class="btn btn--primary btn--block" target="_blank" rel="noopener noreferrer">
+            View GitHub Repository
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" aria-label="Footer">
+      <div class="footer__inner">
+        <p class="footer__copyright">© 2026 Nidhi Bharvad. All rights reserved.</p>
+        <ul class="footer__links">
+          <li>
+            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:bharvadnidhi11@gmail.com" class="footer__link">Email</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

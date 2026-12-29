@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flood Segmentation — AI-Based Disaster Management | Nidhi Bharvad</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--left">
+          <a href="/" class="nav__link" aria-label="Home">NB</a>
+        </li>
+        <li class="nav__item">
+          <a href="/" class="nav__link">Home</a>
+        </li>
+        <li class="nav__item">
+          <a href="/projects/" class="nav__link">Projects</a>
+        </li>
+        <li class="nav__item">
+          <a href="/about/" class="nav__link">About</a>
+        </li>
+        <li class="nav__item">
+          <a href="/skills/" class="nav__link">Skills</a>
+        </li>
+        <li class="nav__item">
+          <a href="/contact/" class="nav__link">Contact</a>
+        </li>
+      </ul>
+      <a href="/resume/" class="nav__resume" style="display: none">Resume</a>
+      <button class="nav__menu-btn" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <section class="section section--narrow" aria-label="Project case study">
+      <div class="sec-head">
+        <span class="sec-title">AI-Based Disaster Management — Flood Segmentation</span>
+      </div>
+      <div class="grid-2">
+        <div class="media">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Flood segmentation illustration">
+            <title>Flood Segmentation — AI-Based Disaster Management illustration</title>
+            <rect width="400" height="300" fill="#111B2D" />
+            <!-- Water region in teal -->
+            <path
+              d="M50 200 Q150 250 250 200 Q350 150 350 50 Q250 0 150 50 Q50 0 50 200 Z"
+              fill="#49D6C8"
+            />
+            <!-- Land regions -->
+            <path
+              d="M50 200 Q150 150 250 200 Q350 150 Q350 200 50 200 Z"
+              fill="#111B2D"
+            />
+            <path
+              d="M100 100 Q200 50 300 100 Q200 150 100 100 Z"
+              fill="#111B2D"
+            />
+            <!-- Segmentation mask overlay -->
+            <path
+              d="M100 150 Q200 200 300 150 Q200 100 100 150 Z"
+              fill="rgba(73, 214, 200, 0.3)"
+            />
+          </svg>
+        </div>
+        <div class="card">
+          <h2 class="card-title">About Flood Segmentation</h2>
+          <dl class="dl-horizontal">
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Flood detection problem</dt>
+              <dd class="dl-horizontal__desc">
+                Identifying flooded regions from aerial or satellite imagery is
+                critical for disaster response. Manual analysis is time-consuming
+                and subject to human error, especially in large-scale events.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Image segmentation</dt>
+              <dd class="dl-horizontal__desc">
+                The task is framed as semantic image segmentation: each pixel in
+                an input image is classified as either "flooded" or "not flooded,"
+                producing a binary mask that outlines flooded areas.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Binary masks</dt>
+              <dd class="dl-horizontal__desc">
+                The output is a binary mask where flooded pixels have a value of
+                1 and non-flooded pixels have a value of 0. The mask can be
+                superimposed on the original image for visualization and further
+                analysis.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Model architecture</dt>
+              <dd class="dl-horizontal__desc">
+                The project explores U-Net-based architecture for pixel-wise
+                classification. The encoder extracts multi-scale features from
+                input images, and the decoder combines these features with
+                skip connections to produce precise segmentation boundaries.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Encoder and decoder concepts</dt>
+              <dd class="dl-horizontal__desc">
+                The encoder network (typically a pre-trained CNN like ResNet)
+                downsamples the input feature maps while retaining semantic
+                information. The decoder upsamples the features back to the
+                original resolution, with skip connections concatenating encoder
+                features at each level to preserve spatial details.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Dataset</dt>
+              <dd class="dl-horizontal__desc">
+                The project uses publicly available flood imagery datasets.
+                Dataset contents include satellite images with corresponding
+                pixel-level flood masks for training and evaluation.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Evaluation concepts</dt>
+              <dd class="dl-horizontal__desc">
+                Standard segmentation evaluation metrics include Intersection-over-Union
+                (IoU), Pixel Accuracy, and Dice coefficient. The project
+                demonstrates qualitative evaluation through visual comparison of
+                predicted masks against ground-truth annotations.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Demonstration interface</dt>
+              <dd class="dl-horizontal__desc">
+                A web interface allows users to upload an image and receive a
+                real-time segmentation mask output. The model processes the input
+                and displays the binary mask overlay indicating flooded regions.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" aria-label="Footer">
+      <div class="footer__inner">
+        <p class="footer__copyright">© 2026 Nidhi Bharvad. All rights reserved.</p>
+        <ul class="footer__links">
+          <li>
+            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:bharvadnidhi11@gmail.com" class="footer__link">Email</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

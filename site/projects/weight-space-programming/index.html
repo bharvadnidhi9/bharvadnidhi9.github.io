@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weight Space Programming | Nidhi Bharvad</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--left">
+          <a href="/" class="nav__link" aria-label="Home">NB</a>
+        </li>
+        <li class="nav__item">
+          <a href="/" class="nav__link">Home</a>
+        </li>
+        <li class="nav__item">
+          <a href="/projects/" class="nav__link">Projects</a>
+        </li>
+        <li class="nav__item">
+          <a href="/about/" class="nav__link">About</a>
+        </li>
+        <li class="nav__item">
+          <a href="/skills/" class="nav__link">Skills</a>
+        </li>
+        <li class="nav__item">
+          <a href="/contact/" class="nav__link">Contact</a>
+        </li>
+      </ul>
+      <a href="/resume/" class="nav__resume" style="display: none">Resume</a>
+      <button class="nav__menu-btn" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <section class="section section--narrow" aria-label="Project case study">
+      <div class="sec-head">
+        <span class="sec-title">Weight Space Programming</span>
+      </div>
+      <div class="grid-2">
+        <div class="media">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Weight Space Programming illustration">
+            <title>Weight Space Programming illustration</title>
+            <rect width="400" height="300" fill="#111B2D" />
+            <!-- Weight space grid -->
+            <g stroke="#49D6C8" stroke-width="1">
+              <line x1="50" y1="50" x2="350" y2="50" />
+              <line x1="50" y1="100" x2="350" y2="100" />
+              <line x1="50" y1="150" x2="350" y2="150" />
+              <line x1="50" y1="200" x2="350" y2="200" />
+              <line x1="50" y1="250" x2="350" y2="250" />
+              <line x1="100" y1="50" x2="100" y2="250" />
+              <line x1="150" y1="50" x2="150" y2="250" />
+              <line x1="200" y1="50" x2="200" y2="250" />
+              <line x1="250" y1="50" x2="250" y2="250" />
+              <line x1="300" y1="50" x2="300" y2="250" />
+              <line x1="50" y1="50" x2="50" y2="250" />
+              <line x1="100" y1="50" x2="50" y2="100" />
+              <line x1="150" y1="50" x2="50" y2="150" />
+              <line x1="200" y1="50" x2="50" y2="200" />
+              <line x1="250" y1="50" x2="50" y2="250" />
+              <line x1="300" y1="50" x2="50" y2="300" />
+            </g>
+            <!-- Selected weight point -->
+            <circle cx="200" cy="150" r="6" fill="#9B8CFF" />
+            <circle cx="200" cy="150" r="2" fill="#0B1220" />
+            <!-- Arrow showing weight space exploration -->
+            <path d="M200 150 L220 130 L220 170 Z" fill="#9B8CFF" />
+          </svg>
+        </div>
+        <div class="card">
+          <h2 class="card-title">About Weight Space Programming</h2>
+          <dl class="dl-horizontal">
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Concept</dt>
+              <dd class="dl-horizontal__desc">
+                Weight space programming explores the possibility of programming neural
+                networks by directly manipulating weight values rather than through
+                traditional backpropagation-based training. The weight space is the
+                multidimensional space where each dimension corresponds to a network
+                weight, and movements in this space produce predictable changes in
+                network behavior.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Motivation</dt>
+              <dd class="dl-horizontal__desc">
+                Traditional training requires labeled data and suffers from issues
+                like local minima, mode collapse, and data efficiency. Direct
+                weight-space manipulation could enable more intuitive control over
+                network behavior, potentially allowing task-specific adjustments
+                without full retraining.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Weight-space exploration</dt>
+              <dd class="dl-horizontal__desc">
+                Experiments involve moving along specific dimensions of the weight
+                space and observing the resulting changes in network output. This
+                includes weight perturbation, directional interpolation, and
+                structured weight modifications. The goal is to identify
+                meaningful directions that correspond to interpretable behavior
+                changes.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Experiments</dt>
+              <dd class="dl-horizontal__desc">
+                - Perturbing individual weights and measuring output change
+                - Interpolating between weight vectors of different network
+                  configurations
+                - Applying structured masks to activate or deactivate subnetwork
+                  regions
+                - Visualizing weight space paths in 2D/3D projections
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Observations</dt>
+              <dd class="dl-horizontal__desc">
+                - Some weight directions produce consistent behavior changes
+                - The weight space exhibits nonlinear interactions between
+                  dimensions
+                - Small weight changes can have disproportionate effects in some
+                  network regions
+                - Certain directions correspond to semantically meaningful
+                  transformations
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Limitations</dt>
+              <dd class="dl-horizontal__desc">
+                - No claimed production readiness or generalized applicability
+                - Weight space is highly network-specific; findings don't transfer
+                - Experiment scope is limited to small network architectures
+                - Direct weight manipulation lacks the regularization guarantees
+                  of backpropagation-based training
+              </dd>
+            </div>
+          </dl>
+          <a
+            href="https://github.com/bharvadnidhi9/Test"
+            class="btn btn--primary btn--block"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Repository
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" aria-label="Footer">
+      <div class="footer__inner">
+        <p class="footer__copyright">© 2026 Nidhi Bharvad. All rights reserved.</p>
+        <ul class="footer__links">
+          <li>
+            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:bharvadnidhi11@gmail.com" class="footer__link">Email</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>
