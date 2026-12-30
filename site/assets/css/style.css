@@ -5,12 +5,12 @@
 /* Color palette */
 :root {
   --background: #0B1220;
-  --primary-text: #F4F7FA;
-  --secondary-text: #A7B1C2;
-  --teal-accent: #49D6C8;
+  --primary-text: #F5F7FA;
+  --secondary-text: #A7B4C7;
+  --teal-accent: #4FE3C1;
   --violet-accent: #9B8CFF;
-  --border: rgba(255, 255, 255, 0.10);
-  --card-background: #111B2D;
+  --border: rgba(167, 180, 199, 0.16);
+  --card-background: #111B2E;
   --muted-text: #6B7C8E;
 }
 
@@ -179,11 +179,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  transform: translateY(0);
 }
 
 .card:hover {
   border-color: var(--teal-accent);
+  transform: translateY(-4px);
 }
 
 /* ========================================
@@ -508,29 +510,32 @@ button {
    ======================================== */
 
 .nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   padding: 1rem 1.5rem;
-  background: var(--background);
+  background: rgba(var(--background-rgb), 0.8);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-  gap: 1rem;
+  z-index: 100;
+  transition: background 0.3s ease;
 }
 
 .nav__list {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
+  align-items: center;
 }
 
 .nav__item {
   flex: 1;
   min-width: 0;
-  text-align: left;
+  text-align: center;
 }
 
 .nav__item--left {
@@ -540,7 +545,7 @@ button {
 }
 
 .nav__link {
-  display: block;
+  display: inline-block;
   padding: 0.5rem 0;
   color: var(--secondary-text);
   font-size: 14px;
@@ -572,13 +577,19 @@ button {
   font-size: 13px;
   color: var(--secondary-text);
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav__resume:hover {
+  color: var(--teal-accent);
 }
 
 .nav__menu-btn {
   display: none;
   background: none;
   border: none;
-  cursor: padding: 0.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
   color: var(--secondary-text);
 }
 
@@ -662,7 +673,7 @@ button {
   }
 
   .nav__resume {
-    display: none;
+    display: block;
   }
 }
   padding: 3rem 0;
