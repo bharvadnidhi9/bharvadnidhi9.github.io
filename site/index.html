@@ -41,50 +41,38 @@
 
     <!-- Hero -->
     <header class="hero" aria-label="Hero section">
-      <div class="hero__content reveal">
-        <div class="hero__avatar">
-          <img src="/assets/img/avatar-nidhi.png" alt="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook" width="48" height="48" style="vertical-align: middle; object-fit: cover;" />
+      <div class="hero__wrapper">
+        <!-- Left column: name and intro -->
+        <div class="hero__content reveal">
+          <h1 class="hero__title">Nidhi Bharvad</h1>
+          <p class="hero__statement">
+            I build vision and LLM-powered tools.
+          </p>
+          <p class="hero__availability">
+            Open to AI/ML internships and jobs.
+          </p>
+          <div class="hero__buttons">
+            <a href="/projects/" class="btn btn--primary btn--lg">Explore Projects</a>
+            <a href="/contact/" class="btn btn--secondary btn--lg">Contact</a>
+            <a href="/resume/" class="btn btn--primary btn--lg" aria-label="Resume">Resume</a>
+          </div>
         </div>
-        <h1 class="hero__title">Nidhi Bharvad</h1>
-        <p class="hero__statement">
-          I build vision and LLM-powered tools.
-        </p>
-        <p class="hero__availability">
-          Open to AI/ML internships and jobs.
-        </p>
-        <div class="hero__buttons">
-          <a href="/projects/" class="btn btn--primary btn--lg">Explore Projects</a>
-          <a href="/contact/" class="btn btn--secondary btn--lg">Contact</a>
-          <a href="/resume/" class="btn btn--primary btn--lg" aria-label="Resume">Resume</a>
-        </div>
-      </div>
 
-      <!-- Abstract segmentation map visual -->
-      <div class="hero__visual" aria-hidden="true">
-        <svg viewBox="0 0 200 200" role="img">
-          <title>Abstract segmentation map — computer vision inspired</title>
-          <rect width="200" height="200" fill="#0B1220" />
-          <!-- Geometric contour regions -->
-          <path
-            d="M30 30 Q50 10 70 30 Q90 10 110 30 Q130 10 150 50 Q130 90 110 110 Q90 130 70 150 Q50 170 30 150 Q10 130 0 110 Q10 90 30 70 Q50 50 70 70 Q90 50 110 90 Q130 130 150 110 Q130 90 110 70 Q90 50 70 70 Q50 50 30 30"
-            fill="none"
-            stroke="#49D6C8"
-            stroke-width="1"
+        <!-- Right column: avatar -->
+        <div class="hero__avatar-wrapper">
+          <img
+            src="/assets/img/avatar-nidhi.png"
+            alt="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook"
+            width="360"
+            style="object-fit: contain; height: auto; max-width: 100%;"
+            aria="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook"
           />
-          <path
-            d="M60 60 Q80 40 100 60 Q120 40 140 80 Q120 120 140 140 Q120 160 100 180 Q60 180 20 160 Q40 160 20 120 Q60 100 80 80 Q100 60 120 80 Q140 100 140 140 Q120 120 100 120 Q80 120 60 100 Q40 80 20 60 Q30 40 50 60 Q70 40 90 60 Q110 60 130 80 Q120 100 140 100 Q130 80 130 60 Q130 40 110 60 Q90 60 70 80 Q50 80 30 60 Q30 60 50 60"
-            fill="none"
-            stroke="#9B8CFF"
-            stroke-width="1"
-          />
-          <circle cx="80" cy="100" r="3" fill="#49D6C8" />
-          <circle cx="120" cy="100" r="3" fill="#9B8CFF" />
-        </svg>
+        </div>
       </div>
     </header>
 
     <!-- Technical Focus -->
-    <section class="section" aria-label="Technical focus">
+    <section class="section" aria-label="Technical focus" id="technical-focus">
       <div class="reveal">
       <div class="sec-head">
         <span class="sec-title">Technical Focus</span>
@@ -127,7 +115,7 @@
     </section>
 
     <!-- Closing CTA -->
-    <section class="section section--cta" aria-label="Closing CTA">
+    <section class="section section--cta" aria-label="Closing CTA" id="closing-cta">
       <div class="reveal">
       <div class="sec-head">
         <h2 class="sec-title">Let's build something useful.</h2>

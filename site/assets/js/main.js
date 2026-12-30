@@ -24,6 +24,8 @@
     setupCopyEmail();
     setupActiveNav();
     setupRevealAnimations();
+    setupStaggeredReveals();
+    setupNavScrollSpy();
     setupFocusVisible();
   }
 
@@ -281,6 +283,60 @@
    * Focus Visible Enhancements
    * - Ensures focus indicators are visible
    */
+  function setupStaggeredReveals() {
+    // Staggered reveal for project cards and skill cards
+    const cards = document.querySelectorAll('.card.reveal:not(.in)');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('in');
+            }, index * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    cards.forEach((el) => {
+      observer.observe(el);
+    });
+  }
+
+  function setupNavScrollSpy() {
+    // Add active nav link based on scroll position
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav__link');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const sectionId = entry.target.getAttribute('id');
+          const correspondingLink = document.querySelector(`.nav__link[href="#${sectionId}"]`);
+
+          if (correspondingLink) {
+            navLinks.forEach((link) => link.classList.remove('active'));
+            if (entry.isIntersecting) {
+              correspondingLink.classList.add('active');
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.5,
+        rootMargin: '-20% 0px 0px 0px',
+      }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+  }
+
   function setupFocusVisible() {
     // Already handled in CSS via :focus-visible
     // This JS hook ensures skip-links and custom focus handling works

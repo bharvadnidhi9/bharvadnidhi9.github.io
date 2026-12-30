@@ -333,10 +333,13 @@ button {
 .hero {
   min-height: 80vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.5rem;
+  gap: 2rem;
   padding: 2rem 1.5rem;
+}
+
+.hero__content {
+  max-width: 600px;
+  text-align: left;
 }
 
 .hero__title {
@@ -358,17 +361,26 @@ button {
   margin-top: 0.5rem;
 }
 
-.hero__avatar {
-  display: inline-flex;
-  align-items: center;
+/* Avatar column */
+.hero__avatar-wrapper {
+  flex: 0 0 360px;
+  display: flex;
   justify-content: center;
-  margin-right: 12px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid var(--teal-accent);
-  flex-shrink: 0;
-  object-fit: cover;
+  align-items: center;
+}
+
+.hero__avatar-wrapper img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--teal-accent) 15%, transparent);
+}
+
+/* Reduced-motion: remove glow on motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero__avatar-wrapper img {
+    box-shadow: none;
+  }
 }
 
 /* Resume-only cursor sparkle - exclusive to .nav__resume */
