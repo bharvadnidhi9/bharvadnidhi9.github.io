@@ -20,7 +20,10 @@
             NB
           </a>
         </li>
-        <!-- Right: Links -->
+        <!-- Center: Nav links -->
+        <li class="nav__item">
+          <a href="/" class="nav__link">Home</a>
+        </li>
         <li class="nav__item">
           <a href="/projects/" class="nav__link">Projects</a>
         </li>
@@ -33,106 +36,203 @@
         <li class="nav__item">
           <a href="/contact/" class="nav__link">Contact</a>
         </li>
+        <!-- Right: Resume -->
+        <li class="nav__item">
+          <a href="mailto:bharvadnidhi11@gmail.com?subject=Resume%20Request" class="nav__resume" aria-label="Resume">
+            Resume
+          </a>
+        </li>
       </ul>
-      <a href="mailto:bharvadnidhi11@gmail.com?subject=Resume%20Request" class="nav__resume" aria-label="Resume">Resume</a>
-      <button class="nav__menu-btn" aria-label="Open navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </nav>
 
     <!-- Hero -->
     <header class="hero" aria-label="Hero section">
-      <div class="hero__content reveal">
-        <h1 class="hero__title">Nidhi Bharvad</h1>
-        <p class="hero__statement">
-          I build vision and LLM-powered tools.
-        </p>
-        <p class="hero__availability-badge">
-          <span>Open to AI/ML internships and jobs.</span>
-        </p>
-        <div class="hero__buttons">
-          <a href="/projects/" class="btn btn--primary btn--lg">Explore Projects</a>
-          <a href="/contact/" class="btn btn--secondary btn--lg">Contact</a>
-          <a href="mailto:bharvadnidhi11@gmail.com?subject=Resume%20Request" class="btn btn--primary btn--lg" aria-label="Resume">Resume</a>
+      <div class="hero__wrapper">
+        <!-- Left column: text content -->
+        <div class="hero__content reveal">
+          <h1 class="hero__title">Nidhi Bharvad</h1>
+          <p class="hero__statement">
+            I build vision and LLM-powered tools.
+          </p>
+          <p class="hero__availability-badge">
+            <span>Open to AI/ML internships and jobs.</span>
+          </p>
+          <div class="hero__buttons">
+            <a href="/projects/" class="btn btn--primary">Explore Projects</a>
+            <a href="/contact/" class="btn btn--secondary">Contact Me</a>
+          </div>
         </div>
-      </div>
 
-      <!-- Avatar with soft teal glow and floating motion -->
-      <div class="hero__avatar-float">
-        <img
-          src="/assets/img/avatar-nidhi.png"
-          alt="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook"
-          width="200"
-          style="object-fit: contain; height: auto; margin: 0 auto; display: block;"
-          aria="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook"
-        />
+        <!-- Right column: avatar -->
+        <div class="hero__avatar">
+          <img
+            src="/assets/img/avatar-cutout.png"
+            alt="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook"
+            width="280"
+            style="object-fit: contain; height: auto; margin: 0 auto; display: block;"
+            aria="Pixel-art avatar of Nidhi Bharvad holding a guitar and notebook"
+          />
+        </div>
       </div>
     </header>
 
-    <!-- Technical Focus -->
-    <section class="section" aria-label="Technical focus" id="technical-focus">
+    <!-- Side card: current work -->
+    <section class="section" aria-label="Current work">
       <div class="reveal">
       <div class="sec-head">
-        <span class="sec-title">Technical Focus</span>
+        <span class="sec-title">Current work</span>
       </div>
-      <div class="grid-2">
-        <div class="card reveal">
-          <h3 class="card-title">Programming</h3>
-          <div class="chips">
-            <span class="chip-badge">Python</span>
-            <span class="chip-badge">C</span>
-            <span class="chip-badge">Rust</span>
-            <span class="chip-badge">Java</span>
-          </div>
-        </div>
-        <div class="card reveal">
-          <h3 class="card-title">Machine Learning &amp; Deep Learning</h3>
-          <div class="chips">
-            <span class="chip-badge">Machine Learning</span>
-            <span class="chip-badge">Deep Learning</span>
-            <span class="chip-badge">Neural Networks</span>
-            <span class="chip-badge">Model Development</span>
-          </div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card reveal">
-          <h3 class="card-title">Computer Vision</h3>
-          <div class="chips">
-            <span class="chip-badge">Computer Vision</span>
-            <span class="chip-badge">Image Segmentation</span>
-          </div>
-        </div>
-        <div class="card reveal">
-          <h3 class="card-title">Generative AI &amp; LLM Systems</h3>
-          <div class="chips">
-            <span class="chip-badge">LLMs</span>
-            <span class="chip-badge">Prompt Engineering</span>
-            <span class="chip-badge">Context Engineering</span>
-          </div>
-        </div>
+      <div class="card">
+        <h3 class="card-title">Building Rowiee</h3>
+        <p>GDI Virtual Hackathon winner</p>
+        <p>CPI 9.40, Diploma in Computer Engineering</p>
       </div>
     </section>
 
-    <!-- Closing CTA -->
-    <section class="section section--cta" aria-label="Closing CTA" id="closing-cta">
+    <!-- Skills marquee -->
+    <section class="section" aria-label="Skills">
       <div class="reveal">
       <div class="sec-head">
-        <h2 class="sec-title">Let's build something useful.</h2>
+        <span class="sec-title">Skills</span>
       </div>
-      <div class="hero__buttons">
-        <a href="/contact/" class="btn btn--primary btn--lg">Contact</a>
-        <a href="mailto:bharvadnidhi11@gmail.com" class="btn btn--secondary btn--lg" style="margin-left: 12px">
-          bharvadnidhi11@gmail.com
-        </a>
-        <a href="https://github.com/bharvadnidhi9" class="btn btn--secondary btn--lg" style="margin-left: 12px">
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" class="btn btn--secondary btn--lg" style="margin-left: 12px">
-          LinkedIn
-        </a>
+      <p class="role-line">Diploma in Computer Engineering student · Aspiring AI engineer</p>
+      <div class="marquee-container">
+        <div class="marquee-inner">
+          <span class="skill-item">Python</span>
+          <span class="skill-item">C</span>
+          <span class="skill-item">Rust</span>
+          <span class="skill-item">Java</span>
+          <span class="skill-item">Machine Learning</span>
+          <span class="skill-item">Deep Learning</span>
+          <span class="skill-item">Computer Vision</span>
+          <span class="skill-item">Generative AI</span>
+          <span class="skill-item">LLMs</span>
+          <span class="skill-item">Currently Exploring</span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Four project cards -->
+    <section class="section" aria-label="Projects">
+      <div class="reveal">
+      <div class="sec-head">
+        <span class="sec-title">Projects</span>
+      </div>
+      <div class="grid-2">
+        <!-- Rowiee -->
+        <article class="card reveal">
+          <div class="media">
+            <div class="tag">Web V1 · In progress</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Rowiee — Personal AI Teacher</h3>
+            <p class="card-lead">A personal AI learning companion that teaches through structured lessons, quizzes, revision and weekly challenges.</p>
+            <div class="tech-chips chips">
+              <span class="chip">Python</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">SQLAlchemy</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">React</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">PostgreSQL</span>
+            </div>
+            <p class="status">Web V1 · In progress</p>
+            <a href="/projects/rowiee/" class="read-link btn btn--sm btn--primary">Read case study</a>
+          </div>
+        </article>
+
+        <!-- SafePulse -->
+        <article class="card reveal">
+          <div class="media">
+            <div class="tag">Prototype</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">SafePulse — Zero-Data Smart Wearable Compiler</h3>
+            <p class="card-lead">An experimental women's-safety project that explores translating plain-English safety rules into neural-network logic through an LLM-based approach.</p>
+            <div class="tech-chips chips">
+              <span class="chip">Python</span>
+              <span class="chip">LLMs</span>
+              <span class="chip">NLP</span>
+              <span class="chip">Streamlit</span>
+            </div>
+            <p class="status">Prototype</p>
+            <a href="/projects/safepulse/" class="read-link btn btn--sm btn--primary">Read case study</a>
+          </div>
+        </article>
+
+        <!-- Flood Segmentation -->
+        <article class="card reveal">
+          <div class="media">
+            <div class="tag">Academic project</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">AI-Based Disaster Management — Flood Segmentation</h3>
+            <p class="card-lead">An academic computer vision project that identifies flooded regions in images.</p>
+            <div class="tech-chips chips">
+              <span class="chip">Python</span>
+              <span class="chip">Deep Learning</span>
+              <span class="chip">U-Net</span>
+              <span class="chip">Computer Vision</span>
+            </div>
+            <p class="status">Academic project</p>
+            <a href="/projects/flood-segmentation/" class="read-link btn btn--sm btn--primary">Read case study</a>
+          </div>
+        </article>
+
+        <!-- Weight Space Programming -->
+        <article class="card reveal">
+          <div class="media">
+            <div class="tag">Experimental</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Weight Space Programming</h3>
+            <p class="card-lead">An experimental exploration of programming and manipulating neural-network weights directly.</p>
+            <div class="tech-chips chips">
+              <span class="chip">Python</span>
+              <span class="chip">Neural Networks</span>
+            </div>
+            <p class="status">Experimental</p>
+            <a href="/projects/weight-space-programming/" class="read-link btn btn--sm btn--primary">Read case study</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact section -->
+    <section class="section section--cta" aria-label="Contact">
+      <div class="reveal">
+      <div class="sec-head">
+        <h2 class="sec-title">Get in touch</h2>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Get in touch</h2>
+        <p class="card-lead">I'm open to AI/ML internships and jobs. Let's connect.</p>
+        <dl class="dl-horizontal">
+          <div class="dl-horizontal__row">
+            <dt class="dl-horizontal__term">Email</dt>
+            <dd class="dl-horizontal__desc">
+              <a href="mailto:bharvadnidhi11@gmail.com" class="email-link">bharvadnidhi11@gmail.com</a>
+            </dd>
+          </div>
+          <div class="dl-horizontal__row">
+            <dt class="dl-horizontal__term">GitHub</dt>
+            <dd class="dl-horizontal__desc">
+              <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer">https://github.com/bharvadnidhi9</a>
+            </dd>
+          </div>
+          <div class="dl-horizontal__row">
+            <dt class="dl-horizontal__term">LinkedIn</dt>
+            <dd class="dl-horizontal__desc">
+              <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/nidhi-bharvad-0520a1366</a>
+            </dd>
+          </div>
+          <div class="dl-horizontal__row">
+            <dt class="dl-horizontal__term">Internship availability</dt>
+            <dd class="dl-horizontal__desc">Open to AI/ML internships and jobs.</dd>
+          </div>
+        </dl>
       </div>
     </div>
     </section>
@@ -145,25 +245,13 @@
         </p>
         <ul class="footer__links">
           <li>
-            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="footer__link">
-              GitHub
-            </a>
+            <a href="https://github.com/bharvadnidhi9" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
           </li>
           <li>
-            <a
-              href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer__link"
-              >LinkedIn</a
-            >
+            <a href="https://www.linkedin.com/in/nidhi-bharvad-0520a1366" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a>
           </li>
           <li>
-            <a
-              href="mailto:bharvadnidhi11@gmail.com"
-              class="footer__link"
-              >Email</a
-            >
+            <a href="mailto:bharvadnidhi11@gmail.com" class="footer__link">Email</a>
           </li>
         </ul>
       </div>

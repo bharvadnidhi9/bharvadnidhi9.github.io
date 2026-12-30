@@ -4,14 +4,16 @@
 
 /* Color palette */
 :root {
-  --background: #0B1220;
-  --primary-text: #F5F7FA;
-  --secondary-text: #A7B4C7;
-  --teal-accent: #4FE3C1;
-  --violet-accent: #9B8CFF;
-  --border: rgba(167, 180, 199, 0.16);
-  --card-background: #111B2E;
-  --muted-text: #6B7C8E;
+  --background: #F6FBF2;
+  --primary-text: #2C497F;
+  --secondary-text: #808A9F;
+  --highlight: #CCF5AC;
+  --card-fill: #BAD29F;
+  --decoration: #808A9F;
+  --primary-button: #2C497F;
+  --primary-button-text: #FFFFFF;
+  --text-and-borders: #3D2B56;
+  --border: #3D2B56;
 }
 
 /* Fallback if CSS variables fail */
@@ -66,7 +68,7 @@ html {
 }
 
 body {
-  font: 500 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+  font: 500 16px/1.6 "Figtree", system-ui, -apple-system, sans-serif;
   color: var(--primary-text);
   background: var(--background);
   -webkit-font-smoothing: antialiased;
@@ -83,13 +85,14 @@ svg {
   height: auto;
 }
 
+/* Bricolage Grotesque for headings (system font fallback) */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Bricolage Grotesque", "-apple-system", "BlinkMacSystemFont", "Segoe UI", system-ui, "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 400;
   line-height: 1.08;
   color: var(--primary-text);
