@@ -369,4 +369,264 @@
       });
     });
   }
-})();
+
+  /* ========================================
+     TECH BACKGROUND
+     ======================================== */
+
+  function setupTechBackground() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    const canvas = document.getElementById('techBackground');
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const isMobile = /Mobi|Android|iPhone|iPad/.test(navigator.userAgent);
+    const particleCount = isMobile ? 12 : 30;
+
+    // Tech icons and labels
+    const techItems = [
+      { type: 'star', colors: ['#4FE3C1', '#9B8CFF'] },
+      { type: 'sparkle', colors: ['#4FE3C1', '#9B8CFF'] },
+      { type: 'laptop', colors: ['#4FE3C1'] },
+      { type: 'computer', colors: ['#4FE3C1'] },
+      { type: 'chip', colors: ['#4FE3C1'] },
+      { type: 'code-bracket', colors: ['#4FE3C1'] },
+      { type: 'CNN', colors: ['#9B8CFF'] },
+      { type: 'Transformer', colors: ['#9B8CFF'] },
+      { type: 'YOLO', colors: ['#9B8CFF'] },
+      { type: 'U-Net', colors: ['#9B8CFF'] },
+      { type: 'RAG', colors: ['#9B8CFF'] },
+      { type: 'LoRA', colors: ['#9B8CFF'] },
+      { type: 'Gradient Descent', colors: ['#9B8CFF'] },
+      { type: 'Backpropagation', colors: ['#9B8CFF'] },
+      { type: 'K-Means', colors: ['#9B8CFF'] },
+      { type: 'softmax', colors: ['#9B8CFF'] }
+    ];
+
+    // Resize canvas
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Create particles
+    const labels = ['CNN', 'Transformer', 'YOLO', 'U-Net', 'RAG', 'LoRA', 'Gradient Descent', 'Backpropagation', 'K-Means', 'softmax'];
+    const icons = ['star', 'sparkle', 'laptop', 'computer', 'chip', 'code-bracket'];
+
+    for (let i = 0; i < particleCount; i++) {
+      const type = Math.random() < 0.5 ? icons[Math.floor(Math.random() * icons.length)] : labels[Math.floor(Math.random() * labels.length)];
+      const color = Math.random() < 0.5 ? '#4FE3C1' : '#9B8CFF';
+      const opacity = 0.1 + Math.random() * 0.25;
+      const size = Math.random() * 20 + 5;
+
+      particles.push({
+        type,
+        color,
+        opacity,
+        size,
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - 0.5) * 0.01
+      });
+    }
+
+    let lastTick = 0;
+
+    function draw() {
+      const now = Date.now();
+      const dt = now - lastTick;
+      lastTick = now;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, i) => {
+        // Update position
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+
+        // Wrap around edges
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+
+        // Draw based on type
+        if (p.type === 'star') {
+          ctx.beginPath();
+          for (let i = 0; i < 5; i++) {
+            const angle = (Math.PI / 5) * i - Math.PI / 10;
+            ctx.lineTo(Math.cos(angle) * p.size, Math.sin(angle) * p.size);
+            ctx.lineTo(Math.cos(angle + Math.PI / 5) * (p.size * 0.5), Math.sin(angle + Math.PI / 5) * (p.size * 0.5));
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.type === 'sparkle') {
+          ctx.fillRect(-2, -2, 4, 4);
+        } else if (p.type === 'laptop') {
+          ctx.fillRect(-10, -15, 20, 30);
+          ctx.fillRect(-5, -5, 10, 10);
+        } else if (p.type === 'computer') {
+          ctx.fillRect(-15, -20, 30, 40);
+          ctx.fillRect(-8, -10, 16, 20);
+        } else if (p.type === 'chip') {
+          ctx.fillRect(-8, -8, 16, 16);
+        } else if (p.type === 'code-bracket') {
+          ctx.fillText('[]', 0, 0);
+        } else {
+          // Label text
+          ctx.fillStyle = p.color;
+          ctx.font = 'bold 11px Arial';
+          ctx.fillText(p.type, -ctx.measureText(p.type).width / 2, 0);
+        }
+
+        ctx.restore();
+      });
+
+      lastTick = now;
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  /* ========================================
+     RESUME SPARKLE EFFECT
+     ======================================== */
+
+  function setupResumeSparkle() {
+    const resumeLink = document.querySelector('.nav__resume');
+    if (!resumeLink) return;
+
+    // Disable on touch devices
+    if ('ontouchstart' in window) return;
+
+    // Respect reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const sparkleContainer = document.createElement('div');
+    sparkleContainer.style.position = 'absolute';
+    sparkleContainer.style.inset = '0';
+    sparkleContainer.style.pointerEvents = 'none';
+    sparkleContainer.style.zIndex = '1';
+    resumeLink.style.position = 'relative';
+    resumeLink.appendChild(sparkleContainer);
+
+    let particles = [];
+    let animationId = null;
+    let isHovering = false;
+
+    // Create initial particles
+    function createParticles() {
+      particles = [];
+      const colors = ['#4FE3C1', '#9B8CFF', '#FFFFFF'];
+      for (let i = 0; i < 5; i++) {
+        particles.push({
+          x: resumeLink.offsetLeft + resumeLink.clientWidth / 2,
+          y: resumeLink.offsetTop + resumeLink.clientHeight / 2,
+          size: Math.random() * 4 + 2,
+          speed: Math.random() * 2 + 1,
+          opacity: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    createParticles();
+
+    const enterHandler = () => {
+      isHovering = true;
+      if (animationId === null) {
+        animationId = requestAnimationFrame(animateSparkle);
+      }
+    };
+
+    const leaveHandler = () => {
+      isHovering = false;
+      if (sparkleContainer) {
+        sparkleContainer.innerHTML = '';
+      }
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    };
+
+    resumeLink.addEventListener('mouseenter', enterHandler);
+    resumeLink.addEventListener('mouseleave', leaveHandler);
+    resumeLink.addEventListener('focus', enterHandler);
+    resumeLink.addEventListener('blur', leaveHandler);
+
+    function animateSparkle() {
+      if (!isHovering) return;
+
+      const now = Date.now();
+      const elapsed = now - (animationStartTime || now);
+      const progress = Math.min(elapsed / 1000, 1);
+
+      createParticles();
+
+      sparkleContainer.innerHTML = '';
+      particles.forEach((p, i) => {
+        // Animate particles moving away from center
+        const angle = (Math.PI * 2 * i / particles.length) + (progress * Math.PI);
+        const distance = progress * 50;
+        p.x += Math.cos(angle) * p.speed;
+        p.y += Math.sin(angle) * p.speed;
+        p.opacity = 1 - progress;
+
+        const particleEl = document.createElement('div');
+        particleEl.style.position = 'absolute';
+        particleEl.style.left = p.x - p.size / 2 + 'px';
+        particleEl.style.top = p.y - p.size / 2 + 'px';
+        particleEl.style.width = p.size + 'px';
+        particleEl.style.height = p.size + 'px';
+        particleEl.style.background = p.color;
+        particleEl.style.borderRadius = '50%';
+        particleEl.style.opacity = p.opacity;
+        particleEl.style.transition = 'opacity 0.3s, left 0.3s, top 0.3s';
+        sparkleContainer.appendChild(particleEl);
+      });
+
+      animationStartTime = now;
+      if (isHovering && progress < 1) {
+        animationId = requestAnimationFrame(animateSparkle);
+      } else {
+        // Fade out
+        if (sparkleContainer) {
+          sparkleContainer.style.opacity = '0';
+          setTimeout(() => sparkleContainer.remove(), 300);
+        }
+      }
+    }
+
+    resumeLink.addEventListener('mouseenter', () => {
+      animationStartTime = Date.now();
+      animateSparkle();
+    });
+
+    resumeLink.addEventListener('mouseleave', () => {
+      if (sparkleContainer) {
+        sparkleContainer.style.opacity = '0';
+        setTimeout(() => sparkleContainer.remove(), 300);
+      }
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    });
+  }
+
+  })();
