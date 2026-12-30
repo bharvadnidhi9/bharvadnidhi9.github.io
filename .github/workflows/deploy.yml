@@ -15,40 +15,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      # Validate static files
-      - name: Run validation
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node scripts/check-integrity.mjs
+      - name: Validate static pages and local assets
+        run: python3 scripts/check_static_site.py
 
-      # Upload the site/ directory for GitHub Pages deployment
-      - uses: actions/upload-pages-artifact@v3
+      - name: Check JavaScript syntax
+        run: node --check site/assets/js/main.js
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site/
 
-      # Deploy to GitHub Pages
-      - uses: actions/deploy-pages@v4
-
-  # Run CI checks on pull requests
-  ci:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-
-      # Run validation script
-      - name: Run validation
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node scripts/check-integrity.mjs
-
-      # Verify site structure
-      - run: ls site/
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
