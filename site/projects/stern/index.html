@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TERN — Applied AI/ML System | Nidhi Bharvad</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--left">
+          <a href="/" class="nav__link" aria-label="Home">NB</a>
+        </li>
+        <li class="nav__item">
+          <a href="/" class="nav__link">Home</a>
+        </li>
+        <li class="nav__item">
+          <a href="/projects/" class="nav__link">Projects</a>
+        </li>
+        <li class="nav__item">
+          <a href="/about/" class="nav__link">About</a>
+        </li>
+        <li class="nav__item">
+          <a href="/skills/" class="nav__link">Skills</a>
+        </li>
+        <li class="nav__item">
+          <a href="/contact/" class="nav__link">Contact</a>
+        </li>
+      </ul>
+      <a href="mailto:bharvadnidhi11@gmail.com?subject=Resume%20Request" class="nav__resume" aria-label="Resume">Resume</a>
+      <button class="nav__menu-btn" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <section class="section section--narrow" aria-label="Project case study">
+      <div class="sec-head">
+        <span class="sec-title">TERN — Applied AI/ML System</span>
+      </div>
+      <div class="grid-2">
+        <div class="media">
+          <svg viewBox="0 0 400 300" role="img" aria-label="TERN illustration">
+            <title>TERN — Applied AI/ML System illustration</title>
+            <rect width="400" height="300" fill="#111B2D" />
+            <!-- Workflow diagram -->
+            <g stroke="#CCF5AC" stroke-width="1">
+              <line x1="100" y1="50" x2="300" y2="50" />
+              <line x1="100" y1="100" x2="300" y2="100" />
+              <line x1="100" y1="150" x2="300" y2="150" />
+              <line x1="100" y1="200" x2="300" y2="200" />
+              <line x1="100" y1="250" x2="300" y2="250" />
+              <line x1="150" y1="50" x2="250" y2="50" />
+              <line x1="150" y1="100" x2="250" y2="100" />
+              <line x1="150" y1="150" x2="250" y2="150" />
+              <line x1="150" y1="200" x2="250" y2="200" />
+              <line x1="150" y1="250" x2="250" y2="250" />
+              <line x1="50" y1="100" x2="50" y2="250" />
+              <line x1="50" y1="150" x2="50" y2="250" />
+              <line x1="50" y1="200" x2="50" y2="250" />
+            </g>
+            <!-- Data input -->
+            <rect x="30" y="30" width="40" height="40" fill="#8B80F9" />
+            <rect x="30" y="80" width="40" height="40" fill="#8B80F9" />
+            <!-- Processing -->
+            <rect x="150" y="30" width="80" height="180" fill="#8B80F9" />
+            <!-- Output -->
+            <rect x="280" y="30" width="60" height="100" fill="#8B80F9" />
+            <!-- Arrows -->
+            <line x1="70" y1="50" x2="130" y2="50" />
+            <line x1="70" y1="90" x2="130" y2="90" />
+            <line x1="70" y1="130" x2="130" y2="130" />
+            <line x1="70" y1="170" x2="130" y2="170" />
+            <line x1="70" y1="210" x2="130" y2="210" />
+            <line x1="130" y1="30" x2="250" y2="30" />
+            <line x1="130" y1="90" x2="250" y2="90" />
+            <line x1="130" y1="170" x2="250" y2="170" />
+            <line x1="130" y1="210" x2="250" y2="210" />
+          </svg>
+        </div>
+        <div class="card">
+          <h2 class="card-title">About TERN</h2>
+          <dl class="dl-horizontal">
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Problem & Context</dt>
+              <dd class="dl-horizontal__desc">
+                Machine learning application workflows face challenges with data
+                preprocessing, feature engineering, and model deployment pipeline
+                reliability. The journey from prototype to production-ready system
+                often breaks down due to inconsistent data schemas and unreliable
+                model serving infrastructure.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Approach</dt>
+              <dd class="dl-horizontal__desc">
+                TERN (Template-based Engine for Neural-network Regression) provides a
+                structured framework for end-to-end machine learning workflows. It
+                standardizes data preprocessing, model selection, and deployment
+                pipelines through configuration-driven specifications rather than
+                code customization.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Tech Stack</dt>
+              <dd class="dl-horizontal__desc">
+                Python, PyTorch, scikit-learn, MLflow, Docker, CI/CD pipelines.
+              </dd>
+            </div>
+            <div class="dl-horizontal__row">
+              <dt class="dl-horizontal__term">Implementation Details</dt>
+              <dd class="dl-horizontal__desc">
+                TERN uses a configuration-driven approach where pipeline stages are
+                defined in YAML files. Each stage (data validation, feature
+                engineering, model training, model serving) is executed as a
+                containerized job. Artifacts are tracked with MLflow Tracking, and
+                deployments are managed through Docker Compose for development
+                and Kubernetes for production.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
